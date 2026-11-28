@@ -10,8 +10,10 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/"/>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <!-- release-lastmod -->
   <url>
@@ -20,8 +22,10 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/"/>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <!-- release-lastmod -->
   <url>
@@ -30,8 +34,10 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/"/>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <!-- release-lastmod -->
   <url>
@@ -40,8 +46,34 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/"/>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <!-- release-lastmod -->
+  <url>
+    <loc>https://langhud.app/uk/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://langhud.app/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/"/>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <!-- release-lastmod -->
+  <url>
+    <loc>https://langhud.app/el/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://langhud.app/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/"/>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <!-- release-lastmod -->
   <url>
@@ -50,8 +82,10 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/changelog.html"/>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <!-- release-lastmod -->
   <url>
@@ -60,8 +94,10 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/changelog.html"/>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <!-- release-lastmod -->
   <url>
@@ -70,8 +106,10 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/changelog.html"/>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <!-- release-lastmod -->
   <url>
@@ -80,8 +118,34 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/changelog.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/changelog.html"/>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <!-- release-lastmod -->
+  <url>
+    <loc>https://langhud.app/uk/changelog.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://langhud.app/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/changelog.html"/>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <!-- release-lastmod -->
+  <url>
+    <loc>https://langhud.app/el/changelog.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://langhud.app/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/changelog.html"/>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://langhud.app/privacy.html</loc>
@@ -89,6 +153,8 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/privacy.html"/>
     <lastmod>2026-11-20</lastmod>
   </url>
@@ -98,6 +164,8 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/privacy.html"/>
     <lastmod>2026-11-20</lastmod>
   </url>
@@ -107,6 +175,8 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/privacy.html"/>
     <lastmod>2026-11-20</lastmod>
   </url>
@@ -116,6 +186,30 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/privacy.html"/>
+    <lastmod>2026-11-20</lastmod>
+  </url>
+  <url>
+    <loc>https://langhud.app/uk/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://langhud.app/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/privacy.html"/>
+    <lastmod>2026-11-20</lastmod>
+  </url>
+  <url>
+    <loc>https://langhud.app/el/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://langhud.app/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/privacy.html"/>
     <lastmod>2026-11-20</lastmod>
   </url>
@@ -125,6 +219,8 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/terms.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/terms.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/terms.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/terms.html"/>
     <lastmod>2026-10-25</lastmod>
   </url>
@@ -134,6 +230,8 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/terms.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/terms.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/terms.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/terms.html"/>
     <lastmod>2026-10-25</lastmod>
   </url>
@@ -143,6 +241,8 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/terms.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/terms.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/terms.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/terms.html"/>
     <lastmod>2026-10-25</lastmod>
   </url>
@@ -152,6 +252,30 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/terms.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/terms.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/terms.html"/>
+    <lastmod>2026-10-25</lastmod>
+  </url>
+  <url>
+    <loc>https://langhud.app/uk/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://langhud.app/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/terms.html"/>
+    <lastmod>2026-10-25</lastmod>
+  </url>
+  <url>
+    <loc>https://langhud.app/el/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://langhud.app/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://langhud.app/he/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://langhud.app/ru/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://langhud.app/ar/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://langhud.app/uk/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://langhud.app/el/terms.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://langhud.app/terms.html"/>
     <lastmod>2026-10-25</lastmod>
   </url>

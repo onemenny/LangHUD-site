@@ -5,6 +5,28 @@
     <description>LangHUD updates</description>
     <language>en</language>
     <item>
+      <title>LangHUD 0.2.2</title>
+      <pubDate>Sat, 28 Nov 2026 13:35:54 +0000</pubDate>
+      <sparkle:version>510</sparkle:version>
+      <sparkle:shortVersionString>0.2.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <description sparkle:format="markdown"><![CDATA[
+### Added
+
+- The download site now also comes in Ukrainian and Greek.
+
+### Changed
+
+- A shorter Settings window that fits small laptop screens.
+
+### Fixed
+
+- Moving with the arrow keys in Pages, Keynote and Numbers no longer brings back the reminder.
+- Auto-correct no longer loses text when macOS changes the word first.
+]]></description>
+      <enclosure url="https://github.com/onemenny/LangHUD-site/releases/download/v0.2.2/LangHUD.dmg" length="5448015" type="application/octet-stream" sparkle:edSignature="70ZLEB3QBdjTJ9OJ/UCjqtu7OcPsFYa0uSoL+xBh0f0DtwvGVPj4f5OSbgNCVhdMNOLaB3nzb/hLDYpncdx7Ag=="/>
+    </item>
+    <item>
       <title>LangHUD 0.2.1</title>
       <pubDate>Thu, 26 Nov 2026 12:52:22 +0000</pubDate>
       <sparkle:version>488</sparkle:version>

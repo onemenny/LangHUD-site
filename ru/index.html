@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LangHUD: исправляет текст не в той раскладке и называет язык ввода на Mac</title>
   <meta name="description" content="LangHUD — приложение в строке меню macOS для тех, кто печатает на двух языках. Называет язык клавиатуры и исправляет текст, набранный не в той раскладке. Не кейлогер: ничего не записывается.">
-  <meta name="langhud-languages" content="en,he,ru,ar">
+  <meta name="langhud-languages" content="en,he,ru,ar,uk,el">
   <link rel="canonical" href="https://langhud.app/ru/">
   <link rel="alternate" hreflang="en" href="https://langhud.app/">
   <link rel="alternate" hreflang="he" href="https://langhud.app/he/">
   <link rel="alternate" hreflang="ru" href="https://langhud.app/ru/">
   <link rel="alternate" hreflang="ar" href="https://langhud.app/ar/">
+  <link rel="alternate" hreflang="uk" href="https://langhud.app/uk/">
+  <link rel="alternate" hreflang="el" href="https://langhud.app/el/">
   <link rel="alternate" hreflang="x-default" href="https://langhud.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LangHUD">
@@ -18,6 +20,8 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:locale:alternate" content="he_IL">
   <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="el_GR">
   <meta property="og:title" content="LangHUD: исправляет текст не в той раскладке и называет язык ввода на Mac">
   <meta property="og:description" content="LangHUD — приложение в строке меню macOS для тех, кто печатает на двух языках. Называет язык клавиатуры и исправляет текст, набранный не в той раскладке. Не кейлогер: ничего не записывается.">
   <meta property="og:url" content="https://langhud.app/ru/">
@@ -43,7 +47,7 @@
     "url": "https://langhud.app/ru/",
     "downloadUrl": "https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg",
     "image": "https://langhud.app/og-image.jpg",
-    "softwareVersion": "0.2.1"
+    "softwareVersion": "0.2.2"
   }
   </script>
   <script src="../site.js"></script>
@@ -59,6 +63,8 @@
           <a href="../he/index.html" hreflang="he" lang="he" dir="rtl">עברית</a>
           <a href="index.html" hreflang="ru" lang="ru" dir="ltr" aria-current="true">Русский</a>
           <a href="../ar/index.html" hreflang="ar" lang="ar" dir="rtl">العربية</a>
+          <a href="../uk/index.html" hreflang="uk" lang="uk" dir="ltr">Українська</a>
+          <a href="../el/index.html" hreflang="el" lang="el" dir="ltr">Ελληνικά</a>
         </nav>
         <nav class="site-nav" aria-label="Главное меню">
           <a class="optional" href="#how-it-works">Как это работает</a>
@@ -90,7 +96,7 @@
           <a class="button button-primary" href="#download">Скачать для Mac</a>
           <a class="button button-secondary" href="#how-it-works">Как это работает</a>
         </div>
-        <p class="hero-meta">Версия <!-- version:start -->0.2.1<!-- version:end --> &middot; macOS 13 или новее &middot; Apple silicon или Intel</p>
+        <p class="hero-meta">Версия <!-- version:start -->0.2.2<!-- version:end --> &middot; macOS 13 или новее &middot; Apple silicon или Intel</p>
       </div>
     </section>
 
@@ -217,7 +223,7 @@
     <section class="section section-alt reveal" id="download">
       <div class="container">
         <p class="eyebrow">Скачать</p>
-        <h2>Скачать LangHUD <!-- version:start -->0.2.1<!-- version:end --></h2>
+        <h2>Скачать LangHUD <!-- version:start -->0.2.2<!-- version:end --></h2>
         <p class="section-lead">Один образ диска для Mac с Apple silicon или Intel и macOS 13 Ventura или новее. LangHUD скоро появится и в Mac App Store.</p>
         <div class="button-row">
           <a class="button button-primary" href="https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg">Скачать LangHUD.dmg</a>
@@ -261,15 +267,20 @@
         <div class="release-list" lang="en" dir="ltr">
         <!-- changelog-latest:start -->
     <section class="release">
-      <h3>Version 0.2.1</h3>
-      <p class="release-date"><time datetime="2026-11-26">2026-11-26</time></p>
+      <h3>Version 0.2.2</h3>
+      <p class="release-date"><time datetime="2026-11-28">2026-11-28</time></p>
       <h4>Added</h4>
       <ul>
-        <li>Click in a text box and the HUD shows your current keyboard language (optional, in Settings).</li>
+        <li>The download site now also comes in Ukrainian and Greek.</li>
+      </ul>
+      <h4>Changed</h4>
+      <ul>
+        <li>A shorter Settings window that fits small laptop screens.</li>
       </ul>
       <h4>Fixed</h4>
       <ul>
-        <li>The Settings window is no longer cut off at the sides on some Macs.</li>
+        <li>Moving with the arrow keys in Pages, Keynote and Numbers no longer brings back the reminder.</li>
+        <li>Auto-correct no longer loses text when macOS changes the word first.</li>
       </ul>
     </section>
         <!-- changelog-latest:end -->

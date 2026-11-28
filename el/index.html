@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LangHUD: διορθώνει κείμενο σε λάθος διάταξη και λέει τη γλώσσα πληκτρολογίου στο Mac</title>
+  <meta name="description" content="Το LangHUD είναι ιδιωτική εφαρμογή μενού του macOS για δίγλωσση πληκτρολόγηση. Λέει δυνατά τη γλώσσα πληκτρολογίου και διορθώνει κείμενο σε λάθος διάταξη. Όχι keylogger: δεν καταγράφει ό,τι γράφετε.">
+  <meta name="langhud-languages" content="en,he,ru,ar,uk,el">
+  <link rel="canonical" href="https://langhud.app/el/">
+  <link rel="alternate" hreflang="en" href="https://langhud.app/">
+  <link rel="alternate" hreflang="he" href="https://langhud.app/he/">
+  <link rel="alternate" hreflang="ru" href="https://langhud.app/ru/">
+  <link rel="alternate" hreflang="ar" href="https://langhud.app/ar/">
+  <link rel="alternate" hreflang="uk" href="https://langhud.app/uk/">
+  <link rel="alternate" hreflang="el" href="https://langhud.app/el/">
+  <link rel="alternate" hreflang="x-default" href="https://langhud.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LangHUD">
+  <meta property="og:locale" content="el_GR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:title" content="LangHUD: διορθώνει κείμενο σε λάθος διάταξη και λέει τη γλώσσα πληκτρολογίου στο Mac">
+  <meta property="og:description" content="Το LangHUD είναι ιδιωτική εφαρμογή μενού του macOS για δίγλωσση πληκτρολόγηση. Λέει δυνατά τη γλώσσα πληκτρολογίου και διορθώνει κείμενο σε λάθος διάταξη. Όχι keylogger: δεν καταγράφει ό,τι γράφετε.">
+  <meta property="og:url" content="https://langhud.app/el/">
+  <meta property="og:image" content="https://langhud.app/og-image.jpg">
+  <meta property="og:image:alt" content="Η υπενθύμιση του LangHUD με τη λέξη English πάνω από ένα πεδίο κειμένου">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LangHUD: διορθώνει κείμενο σε λάθος διάταξη και λέει τη γλώσσα πληκτρολογίου στο Mac">
+  <meta name="twitter:description" content="Το LangHUD είναι ιδιωτική εφαρμογή μενού του macOS για δίγλωσση πληκτρολόγηση. Λέει δυνατά τη γλώσσα πληκτρολογίου και διορθώνει κείμενο σε λάθος διάταξη. Όχι keylogger: δεν καταγράφει ό,τι γράφετε.">
+  <meta name="twitter:image" content="https://langhud.app/og-image.jpg">
+  <meta name="twitter:image:alt" content="Η υπενθύμιση του LangHUD με τη λέξη English πάνω από ένα πεδίο κειμένου">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LangHUD",
+    "description": "Μια εφαρμογή γραμμής μενού του macOS που δείχνει και λέει δυνατά την ενεργή γλώσσα πληκτρολογίου καθώς πληκτρολογείτε, και μετατρέπει επιλεγμένο κείμενο που γράφτηκε σε λάθος διάταξη. Το κείμενο διαβάζεται στο Mac σας και δεν στέλνεται ποτέ πουθενά.",
+    "inLanguage": "el",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 13 ή νεότερο",
+    "url": "https://langhud.app/el/",
+    "downloadUrl": "https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg",
+    "image": "https://langhud.app/og-image.jpg",
+    "softwareVersion": "0.2.2"
+  }
+  </script>
+  <script src="../site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img src="../icon.png" alt="" width="28" height="28">LangHUD</a>
+      <div class="header-end">
+        <nav class="lang-menu" aria-label="Γλώσσα">
+          <a href="../index.html" hreflang="en" lang="en" dir="ltr">English</a>
+          <a href="../he/index.html" hreflang="he" lang="he" dir="rtl">עברית</a>
+          <a href="../ru/index.html" hreflang="ru" lang="ru" dir="ltr">Русский</a>
+          <a href="../ar/index.html" hreflang="ar" lang="ar" dir="rtl">العربية</a>
+          <a href="../uk/index.html" hreflang="uk" lang="uk" dir="ltr">Українська</a>
+          <a href="index.html" hreflang="el" lang="el" dir="ltr" aria-current="true">Ελληνικά</a>
+        </nav>
+        <nav class="site-nav" aria-label="Κύριο μενού">
+          <a class="optional" href="#how-it-works">Πώς λειτουργεί</a>
+          <a class="optional" href="#features">Δυνατότητες</a>
+          <a class="optional" href="#faq">Ερωτήσεις</a>
+          <a class="optional" href="#pricing">Τιμή</a>
+          <a href="#download">Λήψη</a>
+          <a href="changelog.html">Τι νέο υπάρχει</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <img class="hero-icon" src="../icon.png" alt="Εικονίδιο της εφαρμογής LangHUD" width="104" height="104">
+        <h1>Πληκτρολογήστε στη σωστή γλώσσα <span class="gradient-text">Κι αν όχι, διορθώστε το</span></h1>
+        <div class="hud-stage" aria-hidden="true">
+          <div class="hud-demo">
+            <div class="hud hud-face" data-cycle="en"><span class="badge" lang="en">EN</span><span>Αγγλικά</span></div>
+            <div class="hud hud-face" data-cycle="he"><span class="badge" lang="he">עב</span><span>Εβραϊκά</span></div>
+          </div>
+          <div class="hud-field"><span class="hud-caret"></span><span class="hud-ghost"></span><span class="hud-ghost hud-ghost-short"></span></div>
+        </div>
+        <p class="lead">Το LangHUD είναι μια μικρή εφαρμογή της γραμμής μενού για όσους πληκτρολογούν σε περισσότερες από μία γλώσσες. Σας λέει ποια γλώσσα πληκτρολογίου είναι ενεργή μόλις αρχίσετε να γράφετε, και με ένα πάτημα πλήκτρου μετατρέπει το κείμενο που γράφτηκε σε λάθος διάταξη σε αυτό που θέλατε να πείτε.</p>
+        <p class="hero-privacy">Απόρρητο εκ σχεδιασμού: το κείμενό σας διαβάζεται στο Mac σας και δεν στέλνεται ποτέ πουθενά. Το LangHUD δεν είναι keylogger.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#download">Λήψη για Mac</a>
+          <a class="button button-secondary" href="#how-it-works">Δείτε πώς λειτουργεί</a>
+        </div>
+        <p class="hero-meta">Έκδοση <!-- version:start -->0.2.2<!-- version:end --> &middot; macOS 13 ή νεότερο &middot; Apple silicon ή Intel</p>
+      </div>
+    </section>
+
+    <section class="section section-alt reveal" id="how-it-works">
+      <div class="container">
+        <p class="eyebrow">Πώς λειτουργεί</p>
+        <h2>Ένας διακριτικός βοηθός, ακριβώς εκεί που πληκτρολογείτε</h2>
+        <p class="section-lead">Το LangHUD μένει στη γραμμή μενού και μιλά μόνο όταν χρειάζεται.</p>
+        <ol class="grid steps">
+          <li class="card">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>Εγκαταστήστε και επιτρέψτε την Προσβασιμότητα</h3>
+            <p>Σύρετε το LangHUD στις Εφαρμογές και ενεργοποιήστε την άδεια Προσβασιμότητας (Accessibility), που του επιτρέπει να βλέπει το πεδίο κειμένου όπου γράφετε.</p>
+          </li>
+          <li class="card">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>Αρχίστε να πληκτρολογείτε</h3>
+            <p>Όταν κάνετε κλικ σε ένα πεδίο, αλλάζετε εφαρμογή ή επιστρέφετε μετά από μια παύση, το LangHUD λέει δυνατά τη γλώσσα του πληκτρολογίου και τη δείχνει σε μια μικρή κάρτα.</p>
+          </li>
+          <li class="card">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>Γράψατε σε λάθος γλώσσα; Διορθώστε το</h3>
+            <p>Επιλέξτε το κείμενο και πατήστε τη συντόμευση. Το LangHUD το μετατρέπει στην άλλη διάταξη και αλλάζει αντίστοιχα το πληκτρολόγιό σας.</p>
+          </li>
+        </ol>
+        <!-- Demo video: static/media/demo.mp4 (H.264, muted); the poster image shows until it loads. -->
+        <figure class="demo">
+          <video muted autoplay loop playsinline preload="metadata" poster="../media/demo-poster.svg" aria-label="Παρουσίαση του LangHUD">
+            <source src="../media/demo.mp4" type="video/mp4">
+          </video>
+          <figcaption class="demo-caption">Η παρουσίαση έρχεται σύντομα</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section reveal" id="features">
+      <div class="container">
+        <p class="eyebrow">Δυνατότητες</p>
+        <h2>Δύο πράγματα που το LangHUD κάνει καλύτερα από όλα</h2>
+        <div class="feature-pair">
+          <article class="card feature-highlight">
+            <h3>Διόρθωση κειμένου που γράφτηκε σε λάθος διάταξη</h3>
+            <p>Γράψατε ολόκληρη πρόταση με εβραϊκά γράμματα ενώ θέλατε αγγλικά; Επιλέξτε την και πατήστε τη συντόμευση. Το LangHUD μετατρέπει το επιλεγμένο κείμενο στην άλλη διάταξη πληκτρολογίου και αλλάζει το πληκτρολόγιό σας, ώστε να συνεχίσετε να γράφετε. Πατήστε ξανά για να το επαναφέρετε. Δεν έχετε επιλέξει τίποτα; Μετατρέπει τη γραμμή που μόλις γράψατε.</p>
+            <p class="feature-example" dir="ltr"><span lang="he" dir="rtl">יקךךם &#39;םרךג</span> <span aria-hidden="true">&rarr;</span> <span lang="en">hello world</span></p>
+          </article>
+          <article class="card feature-highlight">
+            <h3>Ακούστε σε ποια γλώσσα γράφετε</h3>
+            <p>Μια σύντομη φωνητική αναγγελία λέει τη γλώσσα του πληκτρολογίου, για παράδειγμα «Αγγλικά» ή «Εβραϊκά», όταν αρχίζετε να γράφετε, αλλάζετε εφαρμογή ή επιστρέφετε μετά από μια παύση. Το ξέρετε χωρίς να κοιτάξετε και μπορείτε να την απενεργοποιήσετε οποιαδήποτε στιγμή.</p>
+            <p class="feature-example"><span aria-hidden="true">&#128264;</span> «Αγγλικά»</p>
+          </article>
+        </div>
+        <div class="grid feature-more">
+          <article class="card">
+            <h3>Υπενθύμιση στην οθόνη</h3>
+            <p>Μια μικρή κάρτα δείχνει τη γλώσσα όταν αρχίζετε να γράφετε και μετά εξαφανίζεται.</p>
+          </article>
+          <article class="card">
+            <h3>Η γλώσσα στη γραμμή μενού</h3>
+            <p>Το εικονίδιο στη γραμμή μενού δείχνει με μια ματιά την τρέχουσα διάταξη, όπως EN ή ע.</p>
+          </article>
+          <article class="card">
+            <h3>Απόρρητο και όχι keylogger</h3>
+            <p>Το κείμενο και τα πλήκτρα διαβάζονται μόνο στο Mac σας. Τίποτα από όσα πληκτρολογείτε δεν καταγράφεται ούτε στέλνεται πουθενά. Οι εφαρμογές που χρησιμοποιείτε δεν στέλνονται ποτέ, και το LangHUD δεν ζητά άδεια Παρακολούθησης εισόδου (Input Monitoring).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt reveal" id="faq">
+      <div class="container narrow">
+        <p class="eyebrow">Ερωτήσεις</p>
+        <h2>Ερωτήσεις και απαντήσεις</h2>
+        <div class="faq-list">
+          <details>
+            <summary><h3>Είναι το LangHUD keylogger;</h3></summary>
+            <p>Όχι. Το LangHUD δεν καταγράφει ό,τι πληκτρολογείτε και δεν ζητά την άδεια Παρακολούθησης εισόδου (Input Monitoring) που χρειάζονται τα keylogger. Κοιτάζει το πεδίο κειμένου όπου εργάζεστε για να καταλάβει ότι αρχίσατε να γράφετε και για να μετατρέψει το κείμενο που επιλέγετε (ή, αν δεν έχετε επιλέξει τίποτα, τη γραμμή που μόλις γράψατε), και, όσο η αυτόματη διόρθωση είναι ενεργή, τα πλήκτρα της λέξης που γράφετε και των λίγων λέξεων πριν από αυτήν. Τίποτα δεν αποθηκεύεται: αυτά τα πλήκτρα και οι λέξεις που αντικατέστησε μια διόρθωση υπάρχουν μόνο στη μνήμη, για λίγο (το πολύ ένα λεπτό), και δεν γράφονται ποτέ στον δίσκο, δεν καταγράφονται σε αρχείο καταγραφής και δεν στέλνονται πουθενά (το ίδιο ισχύει και για μια λέξη που αναιρέσατε: κρατιέται μόνο στη μνήμη, ώστε να μη διορθωθεί ξανά). Το μόνο που μένει στον δίσκο είναι η λίστα «να μη διορθώνονται» στο Mac σας.</p>
+          </details>
+          <details>
+            <summary><h3>Φεύγει το κείμενό μου από το Mac μου;</h3></summary>
+            <p>Ποτέ. Η πληκτρολόγησή σας, το κείμενό σας και οι εφαρμογές που χρησιμοποιείτε δεν στέλνονται ποτέ: χωρίς λογαριασμό, χωρίς αναλυτικά στοιχεία, χωρίς αναφορές σφαλμάτων. Το LangHUD στέλνει έναν έλεγχο άδειας (κλειδί, αναγνωριστικό ενεργοποίησης, έκδοση εφαρμογής), ζητά από το langhud.app ενημερώσεις και στέλνει αναφορά σχολίων μόνο όταν την γράψετε και πατήσετε Send.</p>
+          </details>
+          <details>
+            <summary><h3>Γιατί χρειάζεται την άδεια Προσβασιμότητας;</h3></summary>
+            <p>Το macOS επιτρέπει σε μια εφαρμογή να βλέπει σε ποιο πεδίο κειμένου βρίσκεστε και να αντικαθιστά το επιλεγμένο κείμενο μόνο μέσω της Προσβασιμότητας. Το LangHUD το εξηγεί στην πρώτη εκκίνηση και ανοίγει για εσάς τη σωστή σελίδα των Ρυθμίσεων συστήματος. Χωρίς αυτήν, το εικονίδιο στη γραμμή μενού συνεχίζει να λειτουργεί.</p>
+          </details>
+          <details>
+            <summary><h3>Πώς διορθώνω κείμενο που γράφτηκε σε λάθος γλώσσα;</h3></summary>
+            <p>Επιλέξτε το κείμενο και πατήστε τη συντόμευση που φαίνεται στις Ρυθμίσεις του LangHUD. Η επιλογή μετατρέπεται στην άλλη διάταξη πληκτρολογίου και το πληκτρολόγιο αλλάζει αντίστοιχα. Αν δεν έχετε επιλέξει τίποτα, μετατρέπεται η γραμμή που μόλις γράψατε.</p>
+          </details>
+          <details>
+            <summary><h3>Μπορώ να απενεργοποιήσω τη φωνητική αναγγελία;</h3></summary>
+            <p>Ναι. Η φωνητική αναγγελία, η υπενθύμιση στην οθόνη και η συντόμευση έχουν από έναν δικό τους διακόπτη στις Ρυθμίσεις.</p>
+          </details>
+          <details>
+            <summary><h3>Λειτουργεί σε όλες τις εφαρμογές;</h3></summary>
+            <p>Στις περισσότερες, ναι. Ορισμένες εφαρμογές σχεδιάζουν μόνες τους το κείμενο με τρόπο που το macOS δεν μπορεί να περιγράψει σε άλλες εφαρμογές· το LangHUD παραθέτει αυτές που γνωρίζει στο παράθυρο «Γνωστοί περιορισμοί».</p>
+          </details>
+          <details>
+            <summary><h3>Ποια Mac υποστηρίζονται;</h3></summary>
+            <p>Κάθε Mac, Apple silicon ή Intel, με macOS 13 Ventura ή νεότερο και δύο ή περισσότερες ενεργοποιημένες γλώσσες πληκτρολογίου.</p>
+          </details>
+          <details>
+            <summary><h3>Πόσο κοστίζει;</h3></summary>
+            <p>Το HUD είναι δωρεάν. Υπάρχει δοκιμαστική περίοδος 14 ημερών για τις επί πληρωμή λειτουργίες (η φωνητική αναγγελία και η διόρθωση κειμένου), και μετά $10 εφάπαξ. Μία άδεια καλύπτει έως και 3 από τα Mac σας, με δωρεάν ενημερώσεις σε όλη την έκδοση 1.x.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="pricing">
+      <div class="container narrow">
+        <p class="eyebrow">Τιμή</p>
+        <h2>Δωρεάν HUD</h2>
+        <div class="card pricing-card">
+          <p class="section-lead price-lead">Το HUD είναι δωρεάν, πάντα. Η φωνητική αναγγελία και η διόρθωση κειμένου χρειάζονται άδεια μετά τη δοκιμαστική περίοδο 14 ημερών: $10 εφάπαξ, μία άδεια για έως και 3 από τα Mac σας.</p>
+          <p class="section-lead">Δωρεάν ενημερώσεις σε όλη την έκδοση 1.x. Δοκιμάστε τα πάντα δωρεάν για 14 ημέρες πριν πληρώσετε.</p>
+          <p class="button-row">
+            <a class="button button-primary" id="buy" href="https://buy.polar.sh/polar_cl_NYMgdDzqyoY5HOzjG1NMYR5UtOABEoy1f4r3j02YFUn" rel="noopener noreferrer">Αγορά</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt reveal" id="download">
+      <div class="container">
+        <p class="eyebrow">Λήψη</p>
+        <h2>Αποκτήστε το LangHUD <!-- version:start -->0.2.2<!-- version:end --></h2>
+        <p class="section-lead">Μία εικόνα δίσκου για Mac με Apple silicon ή Intel και macOS 13 Ventura ή νεότερο. Το LangHUD έρχεται σύντομα και στο Mac App Store.</p>
+        <div class="button-row">
+          <a class="button button-primary" href="https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg">Λήψη του LangHUD.dmg</a>
+          <!-- Mac App Store slot: replace with Apple's official badge and the listing link once LangHUD is on the App Store. -->
+          <span class="button button-store" role="link" aria-disabled="true" title="Το LangHUD έρχεται σύντομα στο Mac App Store">Mac App Store <small>(δεν είναι ακόμη διαθέσιμο)</small></span>
+        </div>
+        <div class="grid setup">
+          <div class="note" id="install">
+            <h3>1. Εγκατάσταση</h3>
+            <ol>
+              <li>Ανοίξτε το <strong>LangHUD.dmg</strong> από τον φάκελο Λήψεις.</li>
+              <li>Σύρετε το <strong>LangHUD</strong> στον φάκελο <strong>Εφαρμογές</strong> στο παράθυρο που ανοίγει.</li>
+            </ol>
+          </div>
+          <div class="note" id="how-to-open">
+            <h3>2. Άνοιγμα για πρώτη φορά</h3>
+            <ol>
+              <li>Ανοίξτε το LangHUD από τις Εφαρμογές. Το macOS θα πει ότι δεν μπορεί να επαληθεύσει τον προγραμματιστή· κλείστε το μήνυμα.</li>
+              <li>Ανοίξτε <strong>Ρυθμίσεις συστήματος &gt; Απόρρητο και ασφάλεια</strong>, κάντε κύλιση προς τα κάτω και πατήστε <strong>Άνοιγμα ούτως ή άλλως</strong> δίπλα στο LangHUD.</li>
+              <li>Επιβεβαιώστε με <strong>Άνοιγμα</strong> (ίσως ζητηθεί ο κωδικός σας).</li>
+            </ol>
+            <p>Σε παλαιότερες εκδόσεις του macOS: κάντε δεξί κλικ (ή Control-κλικ) στο LangHUD στις Εφαρμογές, επιλέξτε <strong>Άνοιγμα</strong> και μετά ξανά <strong>Άνοιγμα</strong>.</p>
+          </div>
+          <div class="note" id="permissions">
+            <h3>3. Ενεργοποιήστε την Προσβασιμότητα</h3>
+            <ol>
+              <li>Στην πρώτη εκκίνηση το LangHUD εξηγεί γιατί χρειάζεται την Προσβασιμότητα και προσφέρεται να ανοίξει τις Ρυθμίσεις συστήματος.</li>
+              <li>Στις <strong>Ρυθμίσεις συστήματος &gt; Απόρρητο και ασφάλεια &gt; Προσβασιμότητα</strong>, ενεργοποιήστε το <strong>LangHUD</strong>.</li>
+            </ol>
+            <p>Αν μετά από μια ενημέρωση το LangHUD σταματήσει να αντιλαμβάνεται ότι πληκτρολογείτε, απενεργοποιήστε και ενεργοποιήστε ξανά τον διακόπτη Προσβασιμότητάς του.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="changelog">
+      <div class="container narrow">
+        <p class="eyebrow">Τι νέο υπάρχει</p>
+        <h2>Τι νέο υπάρχει</h2>
+        <!-- Release notes stay in English in every language. Generated from CHANGELOG.md by Scripts/update-site.sh (newest release only); edit CHANGELOG.md, not this block. -->
+        <div class="release-list" lang="en" dir="ltr">
+        <!-- changelog-latest:start -->
+    <section class="release">
+      <h3>Version 0.2.2</h3>
+      <p class="release-date"><time datetime="2026-11-28">2026-11-28</time></p>
+      <h4>Added</h4>
+      <ul>
+        <li>The download site now also comes in Ukrainian and Greek.</li>
+      </ul>
+      <h4>Changed</h4>
+      <ul>
+        <li>A shorter Settings window that fits small laptop screens.</li>
+      </ul>
+      <h4>Fixed</h4>
+      <ul>
+        <li>Moving with the arrow keys in Pages, Keynote and Numbers no longer brings back the reminder.</li>
+        <li>Auto-correct no longer loses text when macOS changes the word first.</li>
+      </ul>
+    </section>
+        <!-- changelog-latest:end -->
+        </div>
+        <p><a href="changelog.html">Δείτε όλες τις εκδόσεις στο πλήρες ιστορικό αλλαγών</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; 2026 LangHUD</span>
+      <span>LangHUD by ENJENIUM</span>
+      <nav class="footer-links" aria-label="Μενού υποσέλιδου">
+        <a href="changelog.html">Τι νέο υπάρχει</a>
+        <a href="privacy.html">Απόρρητο</a>
+        <a href="terms.html">Όροι</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LangHUD: виправляє текст не в тій розкладці й озвучує мову, якою ви друкуєте, на Mac</title>
+  <meta name="description" content="LangHUD — приватний застосунок у рядку меню macOS для двомовного набору. Озвучує мову клавіатури й виправляє текст у хибній розкладці. Не кейлогер: набране не записується й не надсилається.">
+  <meta name="langhud-languages" content="en,he,ru,ar,uk,el">
+  <link rel="canonical" href="https://langhud.app/uk/">
+  <link rel="alternate" hreflang="en" href="https://langhud.app/">
+  <link rel="alternate" hreflang="he" href="https://langhud.app/he/">
+  <link rel="alternate" hreflang="ru" href="https://langhud.app/ru/">
+  <link rel="alternate" hreflang="ar" href="https://langhud.app/ar/">
+  <link rel="alternate" hreflang="uk" href="https://langhud.app/uk/">
+  <link rel="alternate" hreflang="el" href="https://langhud.app/el/">
+  <link rel="alternate" hreflang="x-default" href="https://langhud.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LangHUD">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta property="og:title" content="LangHUD: виправляє текст не в тій розкладці й озвучує мову, якою ви друкуєте, на Mac">
+  <meta property="og:description" content="LangHUD — приватний застосунок у рядку меню macOS для двомовного набору. Озвучує мову клавіатури й виправляє текст у хибній розкладці. Не кейлогер: набране не записується й не надсилається.">
+  <meta property="og:url" content="https://langhud.app/uk/">
+  <meta property="og:image" content="https://langhud.app/og-image.jpg">
+  <meta property="og:image:alt" content="Підказка LangHUD з написом English над текстовим полем">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LangHUD: виправляє текст не в тій розкладці й озвучує мову, якою ви друкуєте, на Mac">
+  <meta name="twitter:description" content="LangHUD — приватний застосунок у рядку меню macOS для двомовного набору. Озвучує мову клавіатури й виправляє текст у хибній розкладці. Не кейлогер: набране не записується й не надсилається.">
+  <meta name="twitter:image" content="https://langhud.app/og-image.jpg">
+  <meta name="twitter:image:alt" content="Підказка LangHUD з написом English над текстовим полем">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LangHUD",
+    "description": "Застосунок у рядку меню macOS: показує й озвучує мову клавіатури, коли ви друкуєте, і конвертує виділений текст, набраний не в тій розкладці. Текст читається на вашому Mac і ніколи нікуди не надсилається.",
+    "inLanguage": "uk",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 13 або новіша",
+    "url": "https://langhud.app/uk/",
+    "downloadUrl": "https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg",
+    "image": "https://langhud.app/og-image.jpg",
+    "softwareVersion": "0.2.2"
+  }
+  </script>
+  <script src="../site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img src="../icon.png" alt="" width="28" height="28">LangHUD</a>
+      <div class="header-end">
+        <nav class="lang-menu" aria-label="Мова">
+          <a href="../index.html" hreflang="en" lang="en" dir="ltr">English</a>
+          <a href="../he/index.html" hreflang="he" lang="he" dir="rtl">עברית</a>
+          <a href="../ru/index.html" hreflang="ru" lang="ru" dir="ltr">Русский</a>
+          <a href="../ar/index.html" hreflang="ar" lang="ar" dir="rtl">العربية</a>
+          <a href="index.html" hreflang="uk" lang="uk" dir="ltr" aria-current="true">Українська</a>
+          <a href="../el/index.html" hreflang="el" lang="el" dir="ltr">Ελληνικά</a>
+        </nav>
+        <nav class="site-nav" aria-label="Головне меню">
+          <a class="optional" href="#how-it-works">Як це працює</a>
+          <a class="optional" href="#features">Можливості</a>
+          <a class="optional" href="#faq">Запитання</a>
+          <a class="optional" href="#pricing">Ціна</a>
+          <a href="#download">Завантажити</a>
+          <a href="changelog.html">Що нового</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <img class="hero-icon" src="../icon.png" alt="Значок застосунку LangHUD" width="104" height="104">
+        <h1>Друкуйте потрібною мовою <span class="gradient-text">А якщо ні, виправте</span></h1>
+        <div class="hud-stage" aria-hidden="true">
+          <div class="hud-demo">
+            <div class="hud hud-face" data-cycle="en"><span class="badge" lang="en">EN</span><span>Англійська</span></div>
+            <div class="hud hud-face" data-cycle="he"><span class="badge" lang="he">עב</span><span>Іврит</span></div>
+          </div>
+          <div class="hud-field"><span class="hud-caret"></span><span class="hud-ghost"></span><span class="hud-ghost hud-ghost-short"></span></div>
+        </div>
+        <p class="lead">LangHUD — невеликий застосунок у рядку меню для тих, хто друкує кількома мовами. Він повідомляє, яка мова клавіатури ввімкнена, щойно ви починаєте друкувати, і одним натисканням клавіші перетворює текст, набраний не в тій розкладці, на те, що ви хотіли написати.</p>
+        <p class="hero-privacy">Конфіденційність закладено в основу: ваш текст читається на вашому Mac і ніколи нікуди не надсилається. Це не кейлогер.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#download">Завантажити для Mac</a>
+          <a class="button button-secondary" href="#how-it-works">Як це працює</a>
+        </div>
+        <p class="hero-meta">Версія <!-- version:start -->0.2.2<!-- version:end --> &middot; macOS 13 або новіша &middot; Apple silicon або Intel</p>
+      </div>
+    </section>
+
+    <section class="section section-alt reveal" id="how-it-works">
+      <div class="container">
+        <p class="eyebrow">Як це працює</p>
+        <h2>Тихий помічник просто там, де ви друкуєте</h2>
+        <p class="section-lead">LangHUD живе в рядку меню й озивається лише тоді, коли це потрібно.</p>
+        <ol class="grid steps">
+          <li class="card">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>Установіть і дозвольте Доступність</h3>
+            <p>Перетягніть LangHUD у «Програми» та ввімкніть для нього Доступність (Accessibility): цей дозвіл дає йому бачити текстове поле, в якому ви перебуваєте.</p>
+          </li>
+          <li class="card">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>Починайте друкувати</h3>
+            <p>Коли ви клацаєте в полі, перемикаєтеся між застосунками або повертаєтеся після паузи, LangHUD називає мову клавіатури вголос і показує її в невеликій картці.</p>
+          </li>
+          <li class="card">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>Набрали не в тій розкладці? Виправте</h3>
+            <p>Виділіть текст і натисніть гарячу клавішу. LangHUD конвертує його в іншу розкладку й відповідно перемикає клавіатуру.</p>
+          </li>
+        </ol>
+        <!-- Demo video: static/media/demo.mp4 (H.264, muted); the poster image shows until it loads. -->
+        <figure class="demo">
+          <video muted autoplay loop playsinline preload="metadata" poster="../media/demo-poster.svg" aria-label="Демонстрація LangHUD">
+            <source src="../media/demo.mp4" type="video/mp4">
+          </video>
+          <figcaption class="demo-caption">Відео з’явиться незабаром</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section reveal" id="features">
+      <div class="container">
+        <p class="eyebrow">Можливості</p>
+        <h2>Дві речі, які LangHUD робить найкраще</h2>
+        <div class="feature-pair">
+          <article class="card feature-highlight">
+            <h3>Виправлення тексту, набраного не в тій розкладці</h3>
+            <p>Набрали ціле речення івритськими літерами, а хотіли англійською? Виділіть його й натисніть гарячу клавішу. LangHUD конвертує виділений текст в іншу розкладку й перемикає клавіатуру, щоб ви могли друкувати далі. Натисніть ще раз, щоб конвертувати назад. Нічого не виділено? Тоді він конвертує рядок, який ви щойно набрали.</p>
+            <p class="feature-example" dir="ltr"><span lang="he" dir="rtl">יקךךם &#39;םרךג</span> <span aria-hidden="true">&rarr;</span> <span lang="en">hello world</span></p>
+          </article>
+          <article class="card feature-highlight">
+            <h3>Чуйте, якою мовою ви друкуєте</h3>
+            <p>Коротке озвучення називає мову клавіатури, наприклад «Англійська» чи «Іврит», коли ви починаєте друкувати, перемикаєтеся між застосунками або повертаєтеся після паузи. Ви знаєте мову, не дивлячись на екран, і можете вимкнути озвучення будь-коли.</p>
+            <p class="feature-example"><span aria-hidden="true">&#128264;</span> «Англійська»</p>
+          </article>
+        </div>
+        <div class="grid feature-more">
+          <article class="card">
+            <h3>Підказка на екрані</h3>
+            <p>Невелика картка показує мову, коли ви починаєте друкувати, а потім зникає.</p>
+          </article>
+          <article class="card">
+            <h3>Мова в рядку меню</h3>
+            <p>Значок у рядку меню одразу показує поточну розкладку, наприклад EN або ע.</p>
+          </article>
+          <article class="card">
+            <h3>Конфіденційність, і це не кейлогер</h3>
+            <p>Текст і клавіші читаються лише на вашому Mac. Нічого з набраного не записується й нікуди не надсилається. Список застосунків, якими ви користуєтесь, ніколи не надсилається. LangHUD не просить дозволу «Контроль вводу» (Input Monitoring).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt reveal" id="faq">
+      <div class="container narrow">
+        <p class="eyebrow">Запитання</p>
+        <h2>Запитання та відповіді</h2>
+        <div class="faq-list">
+          <details>
+            <summary><h3>LangHUD — це кейлогер?</h3></summary>
+            <p>Ні. LangHUD не записує, що ви друкуєте, і не просить дозволу «Контроль вводу» (Input Monitoring), який потрібен кейлогерам. Він дивиться на поле, в якому ви працюєте, щоб помітити, що ви почали друкувати, і щоб конвертувати виділений текст (а якщо нічого не виділено — рядок, який ви щойно набрали), а коли ввімкнено автовиправлення — ще й на клавіші слова, яке ви друкуєте, та кількох слів перед ним. Нічого не зберігається: ці клавіші й слова, які замінило виправлення, існують лише в пам’яті, недовго (щонайбільше хвилину), і ніколи не записуються на диск, у журнал і нікуди не надсилаються (так само й слово, виправлення якого ви скасували, щоб не виправляти його знову). Єдине, що зберігається на диску, — список «ніколи не виправляти» на вашому Mac.</p>
+          </details>
+          <details>
+            <summary><h3>Мій текст залишає Mac?</h3></summary>
+            <p>Ніколи. Те, що ви набираєте, ваш текст і застосунки, якими ви користуєтесь, не надсилаються: ні облікового запису, ні аналітики, ні звітів про збої. LangHUD надсилає перевірку ліцензії (ключ, ідентифікатор активації, версію застосунку), запитує в langhud.app оновлення й надсилає відгук лише тоді, коли ви його написали й натиснули Send.</p>
+          </details>
+          <details>
+            <summary><h3>Навіщо йому Доступність?</h3></summary>
+            <p>macOS дозволяє застосунку бачити, в якому текстовому полі ви перебуваєте, і замінювати виділений текст лише через Доступність. LangHUD пояснює це під час першого запуску й сам відкриває потрібний розділ Системних параметрів. Без цього дозволу значок у рядку меню все одно працює.</p>
+          </details>
+          <details>
+            <summary><h3>Як виправити текст, набраний не тією мовою?</h3></summary>
+            <p>Виділіть текст і натисніть гарячу клавішу, указану в налаштуваннях LangHUD. Виділене конвертується у вашу іншу розкладку, а клавіатура відповідно перемикається. Якщо нічого не виділено, конвертується рядок, який ви щойно набрали.</p>
+          </details>
+          <details>
+            <summary><h3>Чи можна вимкнути озвучення?</h3></summary>
+            <p>Так. Озвучення, підказка на екрані та гаряча клавіша мають окремі перемикачі в налаштуваннях.</p>
+          </details>
+          <details>
+            <summary><h3>Чи працює він в усіх застосунках?</h3></summary>
+            <p>У більшості — так. Кілька застосунків самі малюють текст так, що macOS не може описати його іншим застосункам. LangHUD перелічує ті з них, які знає, у вікні «Відомі обмеження».</p>
+          </details>
+          <details>
+            <summary><h3>Які Mac підтримуються?</h3></summary>
+            <p>Будь-який Mac, Apple silicon або Intel, з macOS 13 Ventura або новішою та щонайменше двома ввімкненими мовами клавіатури.</p>
+          </details>
+          <details>
+            <summary><h3>Скільки це коштує?</h3></summary>
+            <p>HUD безкоштовний. Платні функції (озвучення та виправлення тексту) можна пробувати 14 днів, далі — $10 одноразово. Одна ліцензія покриває до 3 ваших Mac і включає безкоштовні оновлення всіх версій 1.x.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="pricing">
+      <div class="container narrow">
+        <p class="eyebrow">Ціна</p>
+        <h2>HUD безкоштовно</h2>
+        <div class="card pricing-card">
+          <p class="section-lead price-lead">HUD безкоштовний, завжди. Для озвучення та виправлення тексту потрібна ліцензія після 14-денного пробного періоду: $10 одноразово. Одна ліцензія покриває до 3 ваших Mac.</p>
+          <p class="section-lead">Безкоштовні оновлення всіх версій 1.x. Спробуйте все безкоштовно 14 днів, перш ніж платити.</p>
+          <p class="button-row">
+            <a class="button button-primary" id="buy" href="https://buy.polar.sh/polar_cl_NYMgdDzqyoY5HOzjG1NMYR5UtOABEoy1f4r3j02YFUn" rel="noopener noreferrer">Купити</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt reveal" id="download">
+      <div class="container">
+        <p class="eyebrow">Завантажити</p>
+        <h2>Завантажити LangHUD <!-- version:start -->0.2.2<!-- version:end --></h2>
+        <p class="section-lead">Один образ диска для Mac з Apple silicon або Intel і macOS 13 Ventura або новішою. LangHUD незабаром з’явиться й у Mac App Store.</p>
+        <div class="button-row">
+          <a class="button button-primary" href="https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg">Завантажити LangHUD.dmg</a>
+          <!-- Mac App Store slot: replace with Apple's official badge and the listing link once LangHUD is on the App Store. -->
+          <span class="button button-store" role="link" aria-disabled="true" title="LangHUD незабаром з’явиться в Mac App Store">Mac App Store <small>(поки недоступно)</small></span>
+        </div>
+        <div class="grid setup">
+          <div class="note" id="install">
+            <h3>1. Установлення</h3>
+            <ol>
+              <li>Відкрийте <strong>LangHUD.dmg</strong> із папки «Завантаження».</li>
+              <li>Перетягніть <strong>LangHUD</strong> на папку <strong>Програми</strong> у вікні, що відкриється.</li>
+            </ol>
+          </div>
+          <div class="note" id="how-to-open">
+            <h3>2. Перший запуск</h3>
+            <ol>
+              <li>Відкрийте LangHUD із папки «Програми». macOS повідомить, що не може перевірити розробника; закрийте повідомлення.</li>
+              <li>Відкрийте <strong>Системні параметри &gt; Приватність і безпека</strong>, прокрутіть униз і натисніть <strong>Все одно відкрити</strong> поруч із LangHUD.</li>
+              <li>Підтвердьте кнопкою <strong>Відкрити</strong> (може знадобитися пароль).</li>
+            </ol>
+            <p>У старіших версіях macOS: клацніть LangHUD у папці «Програми» правою кнопкою (або з натиснутою клавішею Control), виберіть <strong>Відкрити</strong>, а потім ще раз <strong>Відкрити</strong>.</p>
+          </div>
+          <div class="note" id="permissions">
+            <h3>3. Увімкніть Доступність</h3>
+            <ol>
+              <li>Під час першого запуску LangHUD пояснює, навіщо йому Доступність, і пропонує відкрити Системні параметри.</li>
+              <li>У <strong>Системні параметри &gt; Приватність і безпека &gt; Доступність</strong> увімкніть <strong>LangHUD</strong>.</li>
+            </ol>
+            <p>Якщо після оновлення LangHUD перестав помічати набір, вимкніть і знову ввімкніть його перемикач Доступності.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="changelog">
+      <div class="container narrow">
+        <p class="eyebrow">Що нового</p>
+        <h2>Що нового</h2>
+        <!-- Release notes stay in English in every language. Generated from CHANGELOG.md by Scripts/update-site.sh (newest release only); edit CHANGELOG.md, not this block. -->
+        <div class="release-list" lang="en" dir="ltr">
+        <!-- changelog-latest:start -->
+    <section class="release">
+      <h3>Version 0.2.2</h3>
+      <p class="release-date"><time datetime="2026-11-28">2026-11-28</time></p>
+      <h4>Added</h4>
+      <ul>
+        <li>The download site now also comes in Ukrainian and Greek.</li>
+      </ul>
+      <h4>Changed</h4>
+      <ul>
+        <li>A shorter Settings window that fits small laptop screens.</li>
+      </ul>
+      <h4>Fixed</h4>
+      <ul>
+        <li>Moving with the arrow keys in Pages, Keynote and Numbers no longer brings back the reminder.</li>
+        <li>Auto-correct no longer loses text when macOS changes the word first.</li>
+      </ul>
+    </section>
+        <!-- changelog-latest:end -->
+        </div>
+        <p><a href="changelog.html">Усі версії — у повному списку змін</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; 2026 LangHUD</span>
+      <span>LangHUD by ENJENIUM</span>
+      <nav class="footer-links" aria-label="Нижнє меню">
+        <a href="changelog.html">Що нового</a>
+        <a href="privacy.html">Конфіденційність</a>
+        <a href="terms.html">Умови</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
