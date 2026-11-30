@@ -5,6 +5,30 @@
     <description>LangHUD updates</description>
     <language>en</language>
     <item>
+      <title>LangHUD 0.2.4</title>
+      <pubDate>Mon, 30 Nov 2026 12:37:01 +0000</pubDate>
+      <sparkle:version>557</sparkle:version>
+      <sparkle:shortVersionString>0.2.4</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <description sparkle:format="markdown"><![CDATA[
+### Added
+
+- LangHUD now speaks your Mac's language: Settings, the menu and the setup, license and feedback windows show in English, Hebrew, Russian, Arabic, Ukrainian or Greek. The translations are machine-made; if a word reads wrong, tell us with Send Feedback.
+
+### Changed
+
+- LangHUD uses less memory: it gives back what it no longer needs when you stop typing or close Settings.
+
+### Fixed
+
+- With three or more keyboards on, a word with a letter on the . , or ; key is now fixed as a whole word.
+- Greek auto-correct writes the word with its accent when there is only one right place for it.
+- Settings > Speak now says the spoken cue is on by default, as it is.
+- In Terminal, cmux and other terminals the shortcut no longer types the conversion after the selected word (or twice); it beeps and changes nothing.
+]]></description>
+      <enclosure url="https://github.com/onemenny/LangHUD-site/releases/download/v0.2.4/LangHUD.dmg" length="5739101" type="application/octet-stream" sparkle:edSignature="l4Ft2phPglHScDhDfKLlW6Kd4revE0K2yJ6JVMflGgadBVPGyglhAtPX4KqOTH8XFYYkqm34sSWLWg2PwRUtBg=="/>
+    </item>
+    <item>
       <title>LangHUD 0.2.3</title>
       <pubDate>Sat, 28 Nov 2026 22:08:06 +0000</pubDate>
       <sparkle:version>529</sparkle:version>
