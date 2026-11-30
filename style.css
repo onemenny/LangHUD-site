@@ -124,8 +124,16 @@ html {
   scroll-padding-block-start: 80px;
 }
 
+/* Guard: nothing may widen the page past the screen. On a phone an overflowing child widens the
+   layout viewport, and an RTL page then anchors to the right and looks shifted and blank.
+   clip, not hidden, so the sticky header still sticks. */
+html {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
+  max-width: 100%;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
@@ -1171,7 +1179,7 @@ html[dir="rtl"] .v-speaker {
 }
 
 .step-visual .v-big .v-field-big {
-  width: 560px;
+  width: min(560px, 100%);
   max-width: 100%;
   min-height: 110px;
   padding-inline: 24px;
@@ -1408,6 +1416,7 @@ html[dir="rtl"] .v-speaker {
 /* How it works: one wide card per step, a big drawing in the middle, a small caption pill under it. */
 .steps-wide {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   margin: 36px 0 0;
   padding: 0;
@@ -1416,6 +1425,8 @@ html[dir="rtl"] .v-speaker {
 
 .step-wide {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   justify-items: center;
   gap: 10px;
   padding: 32px 28px 28px;
@@ -1456,6 +1467,11 @@ html[dir="rtl"] .v-speaker {
   padding: 34px 18px;
   border-radius: 16px;
   background: linear-gradient(160deg, #fff8dc, #fdf0c4);
+}
+
+.step-visual > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .v-big {
@@ -2213,6 +2229,8 @@ html[dir="rtl"] .v-speaker {
 
   .macbook-base {
     height: 10px;
+    /* The base overhangs the lid; on a phone keep the overhang inside the side gutter. */
+    margin-inline: max(-6.5%, -12px);
   }
 
   .macbook-screen {
@@ -2284,6 +2302,53 @@ html[dir="rtl"] .v-speaker {
 
   .price-amount bdi {
     font-size: 52px;
+  }
+}
+
+/* The narrowest phones (320-375 px): the header's brand, language button and buy button must fit
+   on one row in every language; the buy button drops its app icon (the brand icon sits beside it). */
+@media (max-width: 380px) {
+  .site-header .container {
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 6px;
+    font-size: 17px;
+  }
+
+  .brand img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .header-end {
+    gap: 6px;
+  }
+
+  .header-cta {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  .header-cta img {
+    display: none;
+  }
+
+  .cta-price {
+    padding-inline-start: 8px;
+  }
+
+  /* Step 1's big field: a long language name ("Українська") must not push the HUD past the card. */
+  .step-visual {
+    padding-inline: 10px;
+  }
+
+  .step-visual .v-big .v-field-big {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline: 12px;
+    font-size: 24px;
   }
 }
 
