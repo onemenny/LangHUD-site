@@ -124,6 +124,11 @@ html {
   scroll-padding-block-start: 80px;
 }
 
+/* The home page's sticky block is the strip plus the header, so a section link lands below both. */
+html:has(.site-top) {
+  scroll-padding-block-start: 128px;
+}
+
 /* Guard: nothing may widen the page past the screen. On a phone an overflowing child widens the
    layout viewport, and an RTL page then anchors to the right and looks shifted and blank.
    clip, not hidden, so the sticky header still sticks. */
@@ -262,6 +267,20 @@ code {
   display: inline-block;
   margin-inline: 8px;
   color: var(--promo-star);
+}
+
+/* Top block (home page): the holiday strip and the header stick to the top together, the strip
+   above the header. One sticky box, so the header always sits right under the strip whatever height
+   the strip wraps to; the header inside it is no longer sticky on its own. */
+
+.site-top {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+}
+
+.site-top .site-header {
+  position: relative;
 }
 
 /* Header: logo at the start, section links in the middle, language and Buy at the end. */
@@ -593,8 +612,8 @@ html[dir="rtl"] .card-tag {
 
 .hero-demo {
   min-width: 0;
-  /* Clears the sticky header when the hero button jumps here. */
-  scroll-margin-block-start: 96px;
+  /* The page's scroll padding already clears the sticky strip and header; no extra gap here. */
+  scroll-margin-block-start: 0;
 }
 
 .macbook {
@@ -1649,6 +1668,33 @@ html[dir="rtl"] .v-speaker {
   color: var(--button-text);
 }
 
+/* Side by side, the two cards share one row grid: row N of "before" has the same top and height as
+   row N of "after", so the divider lines stay level when one text wraps to more lines. Each card spans
+   the heading row plus six rows, and its list spans the six, both as subgrids. Stacked on a phone, and
+   in a browser without subgrid, each card keeps its own natural rows. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 761px) {
+    .ba-grid {
+      grid-template-rows: auto repeat(6, auto);
+      row-gap: 0;
+    }
+
+    .ba-card {
+      display: grid;
+      grid-row: span 7;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+
+    .ba-card ul {
+      display: grid;
+      grid-row: span 6;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
+}
+
 /* Price card */
 
 .pricing-card {
@@ -2248,6 +2294,17 @@ html[dir="rtl"] .v-speaker {
 }
 
 @media (max-width: 520px) {
+  /* Phone: a compact strip so the sticky strip and header stay short (one line where it fits). */
+  .promo-strip {
+    padding: 6px 8px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .promo-spark::before {
+    margin-inline: 5px;
+  }
+
   .cta-long {
     display: none;
   }
