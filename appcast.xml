@@ -5,6 +5,23 @@
     <description>LangHUD updates</description>
     <language>en</language>
     <item>
+      <title>LangHUD 0.2.5</title>
+      <pubDate>Mon, 30 Nov 2026 17:20:04 +0000</pubDate>
+      <sparkle:version>617</sparkle:version>
+      <sparkle:shortVersionString>0.2.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <description sparkle:format="markdown"><![CDATA[
+### Added
+
+- A new app icon.
+
+### Changed
+
+- Tap Shift twice to fix the line you are on (or the selected text). It is on from the start; turn it off or pick another key in Settings.
+]]></description>
+      <enclosure url="https://github.com/onemenny/LangHUD-site/releases/download/v0.2.5/LangHUD.dmg" length="5782195" type="application/octet-stream" sparkle:edSignature="we4pTtvSm2W/Tbow90bc/aCZwPeBzavLOoP+4qoheUWPHcQg1snAiHG6NBhA3ZVz466PHwBKRndMk4fWLNAaDQ=="/>
+    </item>
+    <item>
       <title>LangHUD 0.2.4</title>
       <pubDate>Mon, 30 Nov 2026 12:37:01 +0000</pubDate>
       <sparkle:version>557</sparkle:version>

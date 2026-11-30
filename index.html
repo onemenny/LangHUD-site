@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LangHUD: fix wrong-keyboard text and hear your typing language on Mac</title>
-  <meta name="description" content="LangHUD is a private macOS menu bar app for bilingual typing. It speaks the keyboard language as you type and fixes text typed in the wrong layout. Not a keylogger: nothing typed is recorded or sent.">
+  <title>LangHUD: fix text typed in the wrong keyboard layout on Mac</title>
+  <meta name="description" content="Typing in the wrong language on your Mac? LangHUD shows and says your keyboard language and turns wrong-layout gibberish into the words you meant.">
   <meta name="langhud-languages" content="en,he,ru,ar,uk,el">
   <link rel="canonical" href="https://langhud.app/">
   <link rel="alternate" hreflang="en" href="https://langhud.app/">
@@ -22,19 +22,20 @@
   <meta property="og:locale:alternate" content="ar_AR">
   <meta property="og:locale:alternate" content="uk_UA">
   <meta property="og:locale:alternate" content="el_GR">
-  <meta property="og:title" content="LangHUD: fix wrong-keyboard text and hear your typing language on Mac">
-  <meta property="og:description" content="LangHUD is a private macOS menu bar app for bilingual typing. It speaks the keyboard language as you type and fixes text typed in the wrong layout. Not a keylogger: nothing typed is recorded or sent.">
+  <meta property="og:title" content="LangHUD: fix text typed in the wrong keyboard layout on Mac">
+  <meta property="og:description" content="Typing in the wrong language on your Mac? LangHUD shows and says your keyboard language and turns wrong-layout gibberish into the words you meant.">
   <meta property="og:url" content="https://langhud.app/">
   <meta property="og:image" content="https://langhud.app/og-image.jpg">
   <meta property="og:image:alt" content="The LangHUD reminder showing English above a text field">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="LangHUD: fix wrong-keyboard text and hear your typing language on Mac">
-  <meta name="twitter:description" content="LangHUD is a private macOS menu bar app for bilingual typing. It speaks the keyboard language as you type and fixes text typed in the wrong layout. Not a keylogger: nothing typed is recorded or sent.">
+  <meta name="twitter:title" content="LangHUD: fix text typed in the wrong keyboard layout on Mac">
+  <meta name="twitter:description" content="Typing in the wrong language on your Mac? LangHUD shows and says your keyboard language and turns wrong-layout gibberish into the words you meant.">
   <meta name="twitter:image" content="https://langhud.app/og-image.jpg">
   <meta name="twitter:image:alt" content="The LangHUD reminder showing English above a text field">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
+  <script src="consent.js" data-ga-id="G-G4T422RRR8" defer></script>
   <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -47,242 +48,310 @@
     "url": "https://langhud.app/",
     "downloadUrl": "https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg",
     "image": "https://langhud.app/og-image.jpg",
-    "softwareVersion": "0.2.4"
+    "softwareVersion": "0.2.5"
   }
   </script>
   <script src="site.js"></script>
+  <script src="demo.js" defer></script>
 </head>
 <body>
+  <p class="promo-strip"><span class="promo-spark" aria-hidden="true"></span><span>Holiday price $10 · $14.99 from January 1</span> <a href="#pricing">See the price</a><span class="promo-spark" aria-hidden="true"></span></p>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container">
       <a class="brand" href="index.html"><img src="icon.png" alt="" width="28" height="28">LangHUD</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="changelog.html">Changelog</a>
+      </nav>
       <div class="header-end">
-        <nav class="lang-menu" aria-label="Language">
+        <details class="lang-picker">
+          <summary aria-label="Language"><svg class="globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="lang-code">en</span></summary>
+          <nav class="lang-menu" aria-label="Language">
           <a href="index.html" hreflang="en" lang="en" dir="ltr" aria-current="true">English</a>
           <a href="he/index.html" hreflang="he" lang="he" dir="rtl">עברית</a>
           <a href="ru/index.html" hreflang="ru" lang="ru" dir="ltr">Русский</a>
           <a href="ar/index.html" hreflang="ar" lang="ar" dir="rtl">العربية</a>
           <a href="uk/index.html" hreflang="uk" lang="uk" dir="ltr">Українська</a>
           <a href="el/index.html" hreflang="el" lang="el" dir="ltr">Ελληνικά</a>
-        </nav>
-        <nav class="site-nav" aria-label="Main">
-          <a class="optional" href="#how-it-works">How it works</a>
-          <a class="optional" href="#features">Features</a>
-          <a class="optional" href="#faq">FAQ</a>
-          <a class="optional" href="#pricing">Pricing</a>
-          <a href="#download">Download</a>
-          <a href="changelog.html">Changelog</a>
-        </nav>
+          </nav>
+        </details>
+        <a class="header-cta" id="buy-header" data-buy href="https://buy.polar.sh/polar_cl_NYMgdDzqyoY5HOzjG1NMYR5UtOABEoy1f4r3j02YFUn" rel="noopener noreferrer"><img src="icon.png" alt="" width="24" height="24"><span class="cta-long">Get LangHUD</span><span class="cta-short">Get</span><span class="cta-price">$10</span></a>
       </div>
     </div>
   </header>
 
   <main id="main">
     <section class="hero">
-      <div class="container">
-        <img class="hero-icon" src="icon.png" alt="LangHUD app icon" width="104" height="104">
-        <h1>Type in the right language <span class="gradient-text">Fix it when you don&#39;t</span></h1>
-        <div class="hud-stage" aria-hidden="true">
-          <div class="hud-demo">
-            <div class="hud hud-face" data-cycle="en"><span class="badge" lang="en">EN</span><span>English</span></div>
-            <div class="hud hud-face" data-cycle="he"><span class="badge" lang="he">עב</span><span>Hebrew</span></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">For Macs that type in more than one language</p>
+          <h1>Typed in the wrong language? <span class="accent-text">LangHUD <span class="accent-brown">just fixes it</span></span></h1>
+          <p class="lead">Type on the wrong keyboard and LangHUD turns the gibberish into the word you meant, while you type. Hebrew, Russian, Ukrainian, Bulgarian, Greek and Arabic, with English.</p>
+          <div class="hero-actions">
+            <a class="button button-primary button-buy" id="buy-hero" data-buy href="https://buy.polar.sh/polar_cl_NYMgdDzqyoY5HOzjG1NMYR5UtOABEoy1f4r3j02YFUn" rel="noopener noreferrer">Buy LangHUD <span class="buy-sep" aria-hidden="true">&middot;</span> <span class="buy-price">$10</span></a>
+            <a class="button button-secondary" href="https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg">Download 14-day free trial</a>
           </div>
-          <div class="hud-field"><span class="hud-caret"></span><span class="hud-ghost"></span><span class="hud-ghost hud-ghost-short"></span></div>
+          <p class="hero-meta">Version <!-- version:start -->0.2.5<!-- version:end --> &middot; macOS 13 or later &middot; Apple silicon or Intel</p>
         </div>
-        <p class="lead">LangHUD is a small menu bar app for people who type in more than one language. It tells you which keyboard language is on as you start typing, and turns text typed in the wrong one into what you meant, with one key press.</p>
-        <p class="hero-privacy">Private by design: your text is read on your Mac and never sent anywhere. Not a keylogger.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#download">Download for Mac</a>
-          <a class="button button-secondary" href="#how-it-works">See how it works</a>
-        </div>
-        <p class="hero-meta">Version <!-- version:start -->0.2.4<!-- version:end --> &middot; macOS 13 or later &middot; Apple silicon or Intel</p>
-      </div>
-    </section>
 
-    <section class="section section-alt reveal" id="how-it-works">
-      <div class="container">
-        <p class="eyebrow">How it works</p>
-        <h2>A quiet helper, right where you type</h2>
-        <p class="section-lead">LangHUD sits in the menu bar and speaks up only when it matters.</p>
-        <ol class="grid steps">
-          <li class="card">
-            <span class="step-number" aria-hidden="true">1</span>
-            <h3>Install and allow Accessibility</h3>
-            <p>Drag LangHUD into Applications and turn on its Accessibility permission, which lets it see the text field you are in.</p>
-          </li>
-          <li class="card">
-            <span class="step-number" aria-hidden="true">2</span>
-            <h3>Start typing</h3>
-            <p>When you click into a field, switch apps or come back after a pause, LangHUD says the keyboard language out loud and shows it in a small card.</p>
-          </li>
-          <li class="card">
-            <span class="step-number" aria-hidden="true">3</span>
-            <h3>Typed in the wrong one? Fix it</h3>
-            <p>Select the text and press the hot key. LangHUD converts it to the other layout and switches your keyboard to match.</p>
-          </li>
-        </ol>
-        <!-- Demo video: static/media/demo.mp4 (H.264, muted); the poster image shows until it loads. -->
-        <figure class="demo">
-          <video muted autoplay loop playsinline preload="metadata" poster="media/demo-poster.svg" aria-label="LangHUD demo recording">
-            <source src="media/demo.mp4" type="video/mp4">
-          </video>
-          <figcaption class="demo-caption">Demo recording on its way</figcaption>
-        </figure>
+        <div class="hero-demo" id="live-demo">
+          <div class="macbook" role="group" aria-label="Live demo: words typed on the wrong keyboard are fixed when Space is pressed">
+            <div class="macbook-lid">
+              <div class="macbook-screen">
+                <div class="mac-menubar" aria-hidden="true">
+                  <span class="mac-menubar-dots"><i></i><i></i><i></i></span>
+                  <span class="mac-menubar-layout" data-demo-layout>EN</span>
+                </div>
+                <div class="mac-window">
+                  <div class="mac-window-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="mac-window-title">Notes</span></div>
+                  <div class="demo-chips" role="group" aria-label="Your other language">
+                    <button type="button" class="demo-chip" data-lang="he" aria-pressed="false" lang="he" dir="rtl">עברית</button>
+                    <button type="button" class="demo-chip" data-lang="ru" aria-pressed="false" lang="ru">Русский</button>
+                    <button type="button" class="demo-chip" data-lang="ar" aria-pressed="false" lang="ar" dir="rtl">العربية</button>
+                    <button type="button" class="demo-chip" data-lang="el" aria-pressed="false" lang="el">Ελληνικά</button>
+                  </div>
+                  <label class="demo-field" data-demo-box="he">
+                    <span class="demo-field-label">Meant Hebrew, typed on English</span>
+                    <textarea rows="2" dir="auto" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type here on the wrong keyboard, then press Space" data-sample="שלום מה נשמע" data-lang="he">שלום מה נשמע</textarea>
+                  </label>
+                  <label class="demo-field" data-demo-box="ru">
+                    <span class="demo-field-label">Meant Russian, typed on English</span>
+                    <textarea rows="2" dir="auto" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type here on the wrong keyboard, then press Space" data-sample="Привет как дела" data-lang="ru">Привет как дела</textarea>
+                  </label>
+                  <div class="hud demo-hud" data-demo-hud aria-live="polite"><span class="badge" data-demo-badge></span><span data-demo-name></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="macbook-base" aria-hidden="true"></div>
+          </div>
+          <p class="demo-hint">Try it: the demo runs in your browser.</p>
+          <div hidden data-demo-words
+               data-card-en="English" data-card-he="עברית" data-card-ru="Русский" data-card-ar="العربية" data-card-el="Ελληνικά"
+               data-badge-en="EN" data-badge-he="עב" data-badge-ru="RU" data-badge-ar="ع" data-badge-el="EL"
+               data-meant-he="Meant Hebrew, typed on English" data-meant-ru="Meant Russian, typed on English" data-meant-ar="Meant Arabic, typed on English" data-meant-el="Meant Greek, typed on English"
+               data-sample-he="שלום מה נשמע" data-sample-ru="Привет как дела" data-sample-ar="السلام عليكم" data-sample-el="Καλημέρα τι κάνεις"></div>
+        </div>
+        <ul class="hero-keys">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h7M3 18h13M3 22h9"/><path d="M17 2.5l1.3 2.7 2.7 1.3-2.7 1.3L17 10.5l-1.3-2.7L13 6.5l2.7-1.3z"/></svg><span>Fixes as you type</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="3"/><rect x="5.5" y="9" width="6" height="6" rx="1.5"/><path d="M14.5 12h4"/></svg><span>Shows your language</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="18" height="17" rx="3.5"/><rect x="6" y="6" width="12" height="9.5" rx="2"/></svg><span>One-key fix</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M3 11h16M11 3c2.2 2.2 3.2 4.9 3.2 8M11 3c-2.2 2.2-3.2 4.9-3.2 8s1 5.8 3.2 8"/><circle class="fill" cx="18" cy="18" r="4.2"/><path d="M16.2 18l1.3 1.3 2.4-2.6"/></svg><span>Always the right language</span></li>
+        </ul>
       </div>
     </section>
 
     <section class="section reveal" id="features">
       <div class="container">
-        <p class="eyebrow">Features</p>
-        <h2>Two things LangHUD does best</h2>
-        <div class="feature-pair">
-          <article class="card feature-highlight">
-            <h3>Fix text typed in the wrong layout</h3>
-            <p>Typed a whole sentence in Hebrew letters when you meant English? Select it and press the hot key. LangHUD converts the selected text to the other keyboard layout and switches your keyboard, so you can keep typing. Press again to convert it back. Nothing selected? It converts the line you just typed.</p>
-            <p class="feature-example" dir="ltr"><span lang="he" dir="rtl">יקךךם &#39;םרךג</span> <span aria-hidden="true">&rarr;</span> <span lang="en">hello world</span></p>
-          </article>
-          <article class="card feature-highlight">
-            <h3>Hear which language you are typing in</h3>
-            <p>A short spoken cue says the keyboard language, for example &quot;English&quot; or &quot;Hebrew&quot;, when you start typing, switch apps or come back after a pause. You know without looking, and can turn it off any time.</p>
-            <p class="feature-example"><span aria-hidden="true">&#128264;</span> &quot;English&quot;</p>
-          </article>
-        </div>
-        <div class="grid feature-more">
-          <article class="card">
-            <h3>On-screen reminder</h3>
-            <p>A small card shows the language as you start typing, then fades away.</p>
-          </article>
-          <article class="card">
-            <h3>Language in the menu bar</h3>
-            <p>The menu bar icon shows the current layout, such as EN or ע, at a glance.</p>
-          </article>
-          <article class="card">
-            <h3>Private, and not a keylogger</h3>
-            <p>Text and keys are read on your Mac only. Nothing you type is recorded or sent anywhere, the apps you use are never sent, and LangHUD does not ask for Input Monitoring.</p>
-          </article>
-        </div>
+        <header class="section-head">
+          <p class="eyebrow eyebrow-pill"><span class="pill-dot" aria-hidden="true"></span>Features</p>
+          <h2><span class="title-a">Fix the wrong keyboard</span> <span class="title-b">Without retyping</span></h2>
+          <p class="section-sub">Every feature is built to keep you typing. Native to macOS, light, and private.</p>
+        </header>
+        <ol class="grid feature-grid">
+          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">01 /</span> Auto-correct</p><h3>Fixes as you type</h3><p>Type a word on the wrong keyboard and it comes out right: עברית, Русский, Українська, Български, Ελληνικά, العربية.</p><div class="card-visual v-fix" aria-hidden="true"><div class="mini-field"><s dir="auto">akuo</s><svg class="v-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg><b dir="auto">שלום</b></div><span class="keycap keycap-wide">Space</span></div></li>
+          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">02 /</span> Shortcut</p><h3>One key fixes the whole line</h3><p>Press the hot key and the line is converted, even a mixed one.</p><div class="card-visual v-line" aria-hidden="true"><div class="mini-field"><span dir="ltr">Hi akuo</span></div><span class="keycap">Your shortcut</span><div class="mini-field is-fixed"><span dir="ltr">Hi שלום</span></div></div></li>
+          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">03 /</span> Language card</p><h3>See your language as you start typing</h3><p>A small card next to your text cursor shows the keyboard language when you start typing, switch apps or come back after a pause, so you notice before you type a line of gibberish.</p><div class="card-visual v-card" aria-hidden="true"><div class="mini-field v-field-big"><span dir="auto">Hello</span><i class="v-caret"></i><span class="mini-hud"><b>EN</b>English</span></div></div></li>
+          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">04 /</span> Sound</p><h3>Hear it, too</h3><p>A short voice says &quot;English&quot; or &quot;Hebrew&quot; when you start typing, so you know without looking.</p><div class="card-visual v-sound" aria-hidden="true"><svg class="v-speaker" viewBox="0 0 48 48"><path class="fill" d="M8 19h7l10-8v26l-10-8H8z"/><path d="M31 18a8 8 0 0 1 0 12M35.5 13.5a14.5 14.5 0 0 1 0 21"/></svg><span class="bubble">English</span></div></li>
+          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">05 /</span> Every app</p><h3>Every app, its own keyboard</h3><p>Give each app its own keyboard language, and LangHUD switches to it when the app comes to the front.</p><div class="card-visual v-apps" aria-hidden="true"><span class="mini-win"><i></i><b>EN</b></span><span class="mini-win"><i></i><b>עב</b></span><span class="mini-win"><i></i><b>RU</b></span></div></li>
+          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">06 /</span> Privacy</p><h3>No Input Monitoring permission</h3><p>LangHUD works with Accessibility only, with no analytics or crash reports, and your text never leaves your Mac.</p><div class="card-visual v-privacy" aria-hidden="true"><svg class="v-mac" viewBox="0 0 64 48"><path d="M10 34V9a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v25M4 39h56"/><rect class="fill" x="26" y="18" width="12" height="10" rx="2"/><path d="M28.5 18v-3a3.5 3.5 0 0 1 7 0v3"/></svg><ul class="mini-settings"><li><span>Accessibility</span><i class="toggle is-on"></i></li><li><span>Input Monitoring</span><i class="toggle"></i></li></ul></div></li>
+        </ol>
       </div>
     </section>
 
-    <section class="section section-alt reveal" id="faq">
+    <section class="section reveal" id="how-it-works">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow eyebrow-pill"><span class="pill-dot" aria-hidden="true"></span>How it works</p>
+          <h2><span class="title-a">How LangHUD works</span> <span class="title-b">Three steps. No retyping</span></h2>
+        </header>
+        <ol class="steps-wide">
+          <li class="card step-wide">
+            <div class="step-head"><span class="step-badge" aria-hidden="true">01</span><h3>Just type</h3></div>
+            <p>Start typing and the card at your cursor shows your keyboard language.</p>
+            <div class="step-visual" aria-hidden="true">
+              <div class="v-card v-big"><div class="mini-field v-field-big"><span dir="auto">Hello</span><i class="v-caret"></i><span class="mini-hud"><b>EN</b>English</span></div></div>
+            </div>
+            <p class="step-caption">the card shows your language</p>
+          </li>
+          <li class="card step-wide">
+            <div class="step-head"><span class="step-badge" aria-hidden="true">02</span><h3>Wrong keyboard? It fixes itself</h3></div>
+            <p>Press Space after a word typed on the wrong keyboard, and it becomes the word you meant.</p>
+            <div class="step-visual" aria-hidden="true">
+              <div class="v-fix v-big"><div class="mini-field"><s dir="auto">akuo</s><svg class="v-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg><b dir="auto">שלום</b></div><span class="keycap keycap-wide">Space</span></div>
+            </div>
+            <p class="step-caption">auto-correct on Space</p>
+          </li>
+          <li class="card step-wide">
+            <div class="step-head"><span class="step-badge" aria-hidden="true">03</span><h3>Tap Shift twice</h3></div>
+            <p>Tap Shift twice and the whole line is converted.</p>
+            <div class="step-visual" aria-hidden="true">
+              <div class="v-keys v-big"><span class="keycap keycap-big"><b>⇧</b>shift</span><span class="keycap keycap-big"><b>⇧</b>shift</span><span class="v-times">×2</span></div>
+            </div>
+            <p class="step-caption">the whole line is converted</p>
+          </li>
+        </ol>
+        <!-- Demo recording slot removed until the new recording (#244) exists; see site/README.md to restore it. -->
+      </div>
+    </section>
+
+    <section class="section reveal" id="story">
       <div class="container narrow">
-        <p class="eyebrow">FAQ</p>
-        <h2>Questions and answers</h2>
-        <div class="faq-list">
-          <details>
-            <summary><h3>Is LangHUD a keylogger?</h3></summary>
-            <p>No. LangHUD does not record what you type and does not ask for the Input Monitoring permission that keyloggers need. It looks at the text field you are working in to notice that you started typing and to convert text you select (or, with nothing selected, the line you just typed), and, while auto-correct is on, at the keys of the word you are typing and the few words before it. Nothing is stored: those keys, and the words a fix replaced, live in memory only, briefly (at most a minute), and are never written to disk, logged or sent (and a word you undo, so it is not fixed again). The one thing on disk is the never-fix list on your Mac.</p>
-          </details>
-          <details>
-            <summary><h3>Does my text leave my Mac?</h3></summary>
-            <p>Never. Your typing, your text and the apps you use are never sent: no account, no analytics, no crash reports. LangHUD sends a license check (key, activation id, app version), asks langhud.app for updates, and sends a feedback report only when you write one and press Send.</p>
-          </details>
-          <details>
-            <summary><h3>Why does it need the Accessibility permission?</h3></summary>
-            <p>macOS lets an app see which text field you are in, and replace the text you selected, only with Accessibility. LangHUD explains this on first launch and opens the right page of System Settings for you. Without it, the menu bar icon still works.</p>
-          </details>
-          <details>
-            <summary><h3>How do I fix text typed in the wrong language?</h3></summary>
-            <p>Select the text, then press the hot key shown in LangHUD&#39;s Settings. The selection is converted to your other keyboard layout and the keyboard switches to match. With nothing selected, it converts the line you just typed.</p>
-          </details>
-          <details>
-            <summary><h3>Can I turn the spoken cue off?</h3></summary>
-            <p>Yes. The spoken cue, the on-screen reminder and the hot key each have their own switch in Settings.</p>
-          </details>
-          <details>
-            <summary><h3>Does it work in every app?</h3></summary>
-            <p>In most apps, yes. A few apps draw their own text in a way macOS cannot describe to other apps; LangHUD lists the ones it knows about in its Known Limitations window.</p>
-          </details>
-          <details>
-            <summary><h3>Which Macs are supported?</h3></summary>
-            <p>Any Mac, Apple silicon or Intel, running macOS 13 Ventura or later, with two or more keyboard languages turned on.</p>
-          </details>
-          <details>
-            <summary><h3>How much does it cost?</h3></summary>
-            <p>The HUD is free. There is a 14-day trial of the paid features (the spoken cue and text correction), then $10 one-time. One license covers up to 3 of your Macs, with free updates through 1.x.</p>
-          </details>
+        <header class="section-head">
+          <p class="eyebrow eyebrow-pill"><span class="pill-dot" aria-hidden="true"></span>From the maker</p>
+          <h2>Why I built LangHUD</h2>
+        </header>
+        <figure class="story-card">
+          <blockquote><p>I never look at the screen when I type. So I&#39;d finish a whole line, look up, and find gibberish: the keyboard was on the other language. Delete it all, switch, type it again. Sometimes it was just two words, and it still drove me crazy. So I built LangHUD. Problem solved.</p></blockquote>
+          <figcaption><img src="icon.png" alt="" width="40" height="40"><span>— Menny, maker of LangHUD</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-alt reveal" id="before-after">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow eyebrow-pill"><span class="pill-dot" aria-hidden="true"></span>Before and after</p>
+          <h2><span class="title-a">Without LangHUD, you retype</span> <span class="title-b">With LangHUD, you don&#39;t</span></h2>
+        </header>
+        <div class="grid ba-grid">
+          <div class="card ba-card ba-before">
+            <h3>Without LangHUD</h3>
+            <ul>
+              <li>You find out you were typing in the wrong language after a whole line of gibberish.</li>
+              <li>You delete the gibberish and type it all again.</li>
+              <li>You switch to the right keyboard layout by hand after fixing.</li>
+              <li>Every app opens on whatever keyboard was last on.</li>
+              <li>A switcher keeps changing words you meant, and you fight it.</li>
+              <li>Another monthly bill, just for a layout switcher.</li>
+            </ul>
+          </div>
+          <div class="card ba-card ba-after">
+            <h3>With LangHUD</h3>
+            <ul>
+              <li>The card and the voice tell you the language as you start typing.</li>
+              <li>Press Space or one key, and it becomes what you meant.</li>
+              <li>After a fix the keyboard switches to match, so you keep typing.</li>
+              <li>Each app can open on its own keyboard language.</li>
+              <li>Real words stay as they are. Backspace undoes the newest fix, and a word you undo twice is never fixed again.</li>
+              <li>One-time price after a 14-day free trial.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section reveal" id="pricing">
       <div class="container narrow">
-        <p class="eyebrow">Pricing</p>
-        <h2>Free HUD</h2>
+        <header class="section-head">
+          <p class="eyebrow eyebrow-pill"><span class="pill-dot" aria-hidden="true"></span>Pricing</p>
+          <h2><span class="title-a">One price</span> <span class="title-b">No subscription!</span></h2>
+        </header>
         <div class="card pricing-card">
-          <p class="section-lead price-lead">The HUD is free, always. The spoken cue and text correction need a license after the 14-day trial: $10 one-time, one license for up to 3 of your Macs.</p>
-          <p class="section-lead">Free updates through 1.x. Try everything free for 14 days before you pay.</p>
+          <p class="price-badge">Holiday price</p>
+          <p class="price-name">LangHUD</p>
+          <p class="price-amount"><bdi dir="ltr">$10</bdi> <small>one-time</small></p>
+          <p class="price-line">Holiday price: $10. From January 1: $14.99.</p>
+          <p class="section-lead price-lead">The HUD is free, always. The voice and the fixes need a license after the 14-day trial: $10 one-time, one license for up to 3 of your Macs.</p>
+          <ul class="checks">
+            <li>Auto-correct as you type</li>
+            <li>One-key fix for a line or a selection</li>
+            <li>Spoken language cue</li>
+            <li>Language card at your text cursor</li>
+            <li>Per-app keyboard languages</li>
+            <li>No Input Monitoring permission</li>
+          </ul>
+          <p class="section-lead price-details">Free updates through 1.x. Try everything free for 14 days before you pay.</p>
           <p class="button-row">
             <a class="button button-primary" id="buy" href="https://buy.polar.sh/polar_cl_NYMgdDzqyoY5HOzjG1NMYR5UtOABEoy1f4r3j02YFUn" rel="noopener noreferrer">Buy</a>
           </p>
+          <p class="price-trial"><a href="#download">Or download the free trial first</a></p>
         </div>
+      </div>
+      <div class="container included">
+        <h3 class="included-title">Everything included</h3>
+        <ul class="included-grid">
+          <li><span class="inc-tile inc-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4l10 8-4.5 1 2.5 5-2 1-2.5-5L8 17z"/><path d="M3.5 3.5l1.6 1.6M2.5 8.5h2.2M8.5 1.8V4"/></svg></span><h3>Click to check</h3><p>Click a text box and the card shows your keyboard language.</p></li>
+          <li><span class="inc-tile inc-brown" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="16" r="2.2"/></svg></span><h3>A sound per language</h3><p>Each language can have its own sound.</p></li>
+          <li><span class="inc-tile inc-gray" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><h3>Quiet in meetings</h3><p>Mutes itself while Focus or Do Not Disturb is on.</p></li>
+          <li><span class="inc-tile inc-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><rect x="14.5" y="5.6" width="4.5" height="2" rx="0.8"/></svg></span><h3>Language in the menu bar</h3><p>See the current language at a glance.</p></li>
+          <li><span class="inc-tile inc-brown" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M9.5 15.5h.01M12 15.5h.01M14.5 15.5h.01"/></svg></span><h3>Password-safe</h3><p>Never reads password fields.</p></li>
+          <li><span class="inc-tile inc-gray" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18v10.5H3zM3 9V5.5h6.5V9M9.5 5.5h6.5V9"/></svg></span><h3>Quiet on tab switches</h3><p>No card or sound when a browser tab switches.</p></li>
+          <li><span class="inc-tile inc-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3.5" width="10" height="6" rx="1.6"/><rect x="7" y="9" width="10" height="6" rx="1.6"/><rect x="11" y="14.5" width="10" height="6" rx="1.6"/></svg></span><h3>Three languages or more</h3><p>Press again to step to the next language.</p></li>
+          <li><span class="inc-tile inc-brown" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/></svg></span><h3>And more</h3><p>Free updates through 1.x.</p></li>
+        </ul>
       </div>
     </section>
 
-    <section class="section section-alt reveal" id="download">
-      <div class="container">
-        <p class="eyebrow">Download</p>
-        <h2>Get LangHUD <!-- version:start -->0.2.4<!-- version:end --></h2>
-        <p class="section-lead">One disk image for Macs with Apple silicon or Intel, running macOS 13 Ventura or later. LangHUD is also coming to the Mac App Store.</p>
-        <div class="button-row">
-          <a class="button button-primary" href="https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg">Download LangHUD.dmg</a>
-          <!-- Mac App Store slot: replace with Apple's official badge and the listing link once LangHUD is on the App Store. -->
-          <span class="button button-store" role="link" aria-disabled="true" title="LangHUD is coming to the Mac App Store">Mac App Store <small>(not live yet)</small></span>
-        </div>
-        <div class="grid setup">
-          <div class="note" id="install">
-            <h3>1. Install</h3>
-            <ol>
-              <li>Open <strong>LangHUD.dmg</strong> from your Downloads folder.</li>
-              <li>Drag <strong>LangHUD</strong> onto the <strong>Applications</strong> folder in the window that opens.</li>
-            </ol>
-          </div>
-          <div class="note" id="how-to-open">
-            <h3>2. Open it the first time</h3>
-            <ol>
-              <li>Open LangHUD from Applications. macOS says it cannot verify the developer; close the message.</li>
-              <li>Open <strong>System Settings &gt; Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong> next to LangHUD.</li>
-              <li>Confirm with <strong>Open</strong> (you may be asked for your password).</li>
-            </ol>
-            <p>On older versions of macOS: right-click (or Control-click) LangHUD in Applications, choose <strong>Open</strong>, then <strong>Open</strong> again.</p>
-          </div>
-          <div class="note" id="permissions">
-            <h3>3. Turn on Accessibility</h3>
-            <ol>
-              <li>On first launch LangHUD explains why it needs Accessibility and offers to open System Settings.</li>
-              <li>In <strong>System Settings &gt; Privacy &amp; Security &gt; Accessibility</strong>, turn on <strong>LangHUD</strong>.</li>
-            </ol>
-            <p>After installing an update, if LangHUD stops noticing your typing, turn its Accessibility switch off and on again.</p>
-          </div>
+    <section class="section section-alt reveal" id="faq">
+      <div class="container narrow">
+        <header class="section-head">
+          <p class="eyebrow eyebrow-pill"><span class="pill-dot" aria-hidden="true"></span>FAQ</p>
+          <h2>Frequently asked questions</h2>
+        </header>
+        <div class="faq-list">
+          <details>
+            <summary><h3>Does LangHUD need Input Monitoring? Is it a keylogger?</h3></summary>
+            <div class="faq-answer"><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><p>No and no. LangHUD does not ask for the Input Monitoring permission that keyloggers need; it works with Accessibility only. While auto-correct is on, it keeps the word you are typing and the few words before it in memory, plus the words a fix replaced for up to a minute so you can undo. Nothing is stored: those keys and words are never written to disk, logged or sent. The one thing kept on your Mac is the list of words you told it never to fix.</p></div>
+          </details>
+          <details>
+            <summary><h3>What does LangHUD send over the internet?</h3></summary>
+            <div class="faq-answer"><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg></span><p>Your typing, your text and the apps you use are never sent. LangHUD sends a license check (license key, activation id, app version), asks langhud.app for updates, and sends a feedback report only when you write one and press Send. No account, no analytics, no crash reports.</p></div>
+          </details>
+          <details>
+            <summary><h3>Does it autocorrect words typed in the wrong language as I type?</h3></summary>
+            <div class="faq-answer"><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18h9M4 14h6"/><path d="M17 3l1.3 2.7L21 7l-2.7 1.3L17 11l-1.3-2.7L13 7l2.7-1.3z"/></svg></span><p>Yes. Type a word on the wrong keyboard and press Space: it becomes the word you meant, and the keyboard switches. macOS checks both sides with its spell checker or built-in word list, so recognized real words stay as they are. Press the hot key right after to undo, or Backspace for the newest fix. Terminals and code editors are skipped.</p></div>
+          </details>
+          <details>
+            <summary><h3>Which languages and keyboard layouts does it work with?</h3></summary>
+            <div class="faq-answer"><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg></span><p>Auto-correct works between English and Hebrew, Russian, Ukrainian, Bulgarian, Greek or Arabic. The hot key converts between ABC, Ukrainian, Greek, Bulgarian, German, French, British, Hebrew, Russian and Arabic layouts.</p></div>
+          </details>
+          <details>
+            <summary><h3>Why does it need the Accessibility permission?</h3></summary>
+            <div class="faq-answer"><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3 5.5M12 14.5l3 5.5"/></svg></span><p>macOS lets an app see which text field you are in, and replace text in it, only with Accessibility. LangHUD explains this on first launch and opens the right page of System Settings for you.</p></div>
+          </details>
+          <details>
+            <summary><h3>Can I turn the voice off?</h3></summary>
+            <div class="faq-answer"><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9.5h3.5L13 6v12l-4.5-3.5H5z"/><path d="M16.5 9.5a3.5 3.5 0 0 1 0 5M19 7a7 7 0 0 1 0 10"/></svg></span><p>Yes. The voice, the card and the hot key each have their own switch. The voice also mutes itself while a Focus or Do Not Disturb is on, and one menu item mutes it for a meeting.</p></div>
+          </details>
+          <details>
+            <summary><h3>Does it work in every app?</h3></summary>
+            <div class="faq-answer"><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.6"/><rect x="13" y="4" width="8" height="7" rx="1.6"/><rect x="3" y="13" width="8" height="7" rx="1.6"/><rect x="13" y="13" width="8" height="7" rx="1.6"/></svg></span><p>In most apps, yes, including chat apps, browsers, Pages, Keynote and Numbers. A few apps draw their own text in a way macOS cannot describe to other apps; LangHUD lists the ones it knows about in its Known Limitations window.</p></div>
+          </details>
+          <details>
+            <summary><h3>Which Macs are supported?</h3></summary>
+            <div class="faq-answer"><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 16V6.5A1.5 1.5 0 0 1 6.5 5h11A1.5 1.5 0 0 1 19 6.5V16M2.5 19h19"/></svg></span><p>Any Mac, Apple silicon or Intel, running macOS 13 Ventura or later, with two or more keyboard languages turned on.</p></div>
+          </details>
+          <details>
+            <summary><h3>How much does it cost?</h3></summary>
+            <div class="faq-answer"><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5V5a1 1 0 0 1 1-1h7.5l8 8-8.5 8.5z"/><circle cx="8.5" cy="8.5" r="1.4"/></svg></span><p>The HUD is free. The voice and the fixes come with a 14-day trial, then $10 one-time. One license covers up to 3 of your Macs, with free updates through 1.x.</p></div>
+          </details>
         </div>
       </div>
     </section>
 
     <section class="section reveal" id="changelog">
       <div class="container narrow">
-        <p class="eyebrow">Changelog</p>
-        <h2>What&#39;s new</h2>
+        <header class="section-head">
+          <p class="eyebrow eyebrow-pill"><span class="pill-dot" aria-hidden="true"></span>Changelog</p>
+          <h2><span class="title-a">What&#39;s new</span> <span class="title-b">Every release, in plain words</span></h2>
+        </header>
         <!-- Release notes stay in English in every language. Generated from CHANGELOG.md by Scripts/update-site.sh (newest release only); edit CHANGELOG.md, not this block. -->
         <div class="release-list" lang="en" dir="ltr">
         <!-- changelog-latest:start -->
     <section class="release">
-      <h3>Version 0.2.4</h3>
+      <h3>Version 0.2.5</h3>
       <p class="release-date"><time datetime="2026-11-30">2026-11-30</time></p>
       <h4>Added</h4>
       <ul>
-        <li>LangHUD now speaks your Mac's language: Settings, the menu and the setup, license and feedback windows show in English, Hebrew, Russian, Arabic, Ukrainian or Greek. The translations are machine-made; if a word reads wrong, tell us with Send Feedback.</li>
+        <li>A new app icon.</li>
       </ul>
       <h4>Changed</h4>
       <ul>
-        <li>LangHUD uses less memory: it gives back what it no longer needs when you stop typing or close Settings.</li>
-      </ul>
-      <h4>Fixed</h4>
-      <ul>
-        <li>With three or more keyboards on, a word with a letter on the . , or ; key is now fixed as a whole word.</li>
-        <li>Greek auto-correct writes the word with its accent when there is only one right place for it.</li>
-        <li>Settings &gt; Speak now says the spoken cue is on by default, as it is.</li>
-        <li>In Terminal, cmux and other terminals the shortcut no longer types the conversion after the selected word (or twice); it beeps and changes nothing.</li>
+        <li>Tap Shift twice to fix the line you are on (or the selected text). It is on from the start; turn it off or pick another key in Settings.</li>
       </ul>
     </section>
         <!-- changelog-latest:end -->
@@ -290,18 +359,56 @@
         <p><a href="changelog.html">See every version in the full changelog</a></p>
       </div>
     </section>
+
+    <section class="section cta-section reveal" id="download">
+      <div class="container">
+        <div class="cta-card">
+          <p class="eyebrow">Download</p>
+          <h2>Stop retyping lines</h2>
+          <p class="section-lead">Try LangHUD free for 14 days. If you like it, it is $10, one-time.</p>
+          <div class="button-row">
+            <a class="button button-primary" href="https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg">Download LangHUD.dmg</a>
+            <a class="button button-secondary" href="#pricing">Buy</a>
+          </div>
+          <p class="cta-hint">LangHUD asks for Accessibility on first launch; it explains why.</p>
+        </div>
+        <p class="cta-privacy">Private by design: your text is read on your Mac and never sent anywhere. Not a keylogger.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <span>&copy; 2026 LangHUD</span>
-      <span>LangHUD by ENJENIUM</span>
-      <nav class="footer-links" aria-label="Footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="icon.png" alt="" width="28" height="28">LangHUD</a>
+        <p>Type in the right language. Fix it when you don&#39;t.</p>
+      </div>
+      <nav class="footer-col" aria-label="Product">
+        <h2>Product</h2>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#download">Download</a>
         <a href="changelog.html">Changelog</a>
+      </nav>
+      <nav class="footer-col footer-links" aria-label="Info">
+        <h2>Info</h2>
+        <a href="#faq">FAQ</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
+        <a href="#consent" data-consent-open>Cookie settings</a>
       </nav>
     </div>
+    <div class="container footer-base">
+      <span>&copy; 2026 LangHUD</span>
+      <span>LangHUD by ENJENIUM</span>
+    </div>
   </footer>
+  <div class="consent" id="consent" role="region" aria-label="Cookie choice" hidden>
+    <p>This site uses analytics cookies. <a href="privacy.html">Privacy</a></p>
+    <div class="consent-buttons">
+      <button type="button" class="button consent-choice" data-consent="denied">Reject</button>
+      <button type="button" class="button consent-choice" data-consent="granted">Accept</button>
+    </div>
+  </div>
 </body>
 </html>

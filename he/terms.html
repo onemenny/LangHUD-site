@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>תנאי השימוש של LangHUD</title>
-  <meta name="description" content="The terms for using LangHUD, the macOS menu bar app that helps you type in the right keyboard language.">
+  <meta name="description" content="תנאי השימוש ב-LangHUD, היישומון בשורת התפריטים של macOS שעוזר להקליד בשפת המקלדת הנכונה.">
   <meta name="langhud-languages" content="en,he,ru,ar,uk,el">
   <link rel="canonical" href="https://langhud.app/he/terms.html">
   <link rel="alternate" hreflang="en" href="https://langhud.app/terms.html">
@@ -23,18 +23,19 @@
   <meta property="og:locale:alternate" content="uk_UA">
   <meta property="og:locale:alternate" content="el_GR">
   <meta property="og:title" content="תנאי השימוש של LangHUD">
-  <meta property="og:description" content="The terms for using LangHUD, the macOS menu bar app that helps you type in the right keyboard language.">
+  <meta property="og:description" content="תנאי השימוש ב-LangHUD, היישומון בשורת התפריטים של macOS שעוזר להקליד בשפת המקלדת הנכונה.">
   <meta property="og:url" content="https://langhud.app/he/terms.html">
   <meta property="og:image" content="https://langhud.app/og-image.jpg">
-  <meta property="og:image:alt" content="The LangHUD reminder showing English above a text field">
+  <meta property="og:image:alt" content="התזכורת של LangHUD מציגה אנגלית מעל שדה טקסט">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="תנאי השימוש של LangHUD">
-  <meta name="twitter:description" content="The terms for using LangHUD, the macOS menu bar app that helps you type in the right keyboard language.">
+  <meta name="twitter:description" content="תנאי השימוש ב-LangHUD, היישומון בשורת התפריטים של macOS שעוזר להקליד בשפת המקלדת הנכונה.">
   <meta name="twitter:image" content="https://langhud.app/og-image.jpg">
-  <meta name="twitter:image:alt" content="The LangHUD reminder showing English above a text field">
-  <meta name="color-scheme" content="light dark">
+  <meta name="twitter:image:alt" content="התזכורת של LangHUD מציגה אנגלית מעל שדה טקסט">
+  <meta name="color-scheme" content="light">
   <link rel="icon" href="../icon.png">
   <link rel="stylesheet" href="../style.css">
+  <script src="../consent.js" data-ga-id="G-G4T422RRR8" defer></script>
   <script src="../site.js"></script>
 </head>
 <body>
@@ -42,23 +43,26 @@
   <header class="site-header">
     <div class="container">
       <a class="brand" href="index.html"><img src="../icon.png" alt="" width="28" height="28">LangHUD</a>
+      <nav class="site-nav" aria-label="ניווט">
+        <a href="index.html#features">יכולות</a>
+        <a href="index.html#how-it-works">איך זה עובד</a>
+        <a href="index.html#pricing">מחיר</a>
+        <a href="index.html#faq">שאלות</a>
+        <a href="changelog.html">מה חדש</a>
+      </nav>
       <div class="header-end">
-        <nav class="lang-menu" aria-label="שפה">
+        <details class="lang-picker">
+          <summary aria-label="שפה"><svg class="globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="lang-code">he</span></summary>
+          <nav class="lang-menu" aria-label="שפה">
           <a href="../terms.html" hreflang="en" lang="en" dir="ltr">English</a>
           <a href="terms.html" hreflang="he" lang="he" dir="rtl" aria-current="true">עברית</a>
           <a href="../ru/terms.html" hreflang="ru" lang="ru" dir="ltr">Русский</a>
           <a href="../ar/terms.html" hreflang="ar" lang="ar" dir="rtl">العربية</a>
           <a href="../uk/terms.html" hreflang="uk" lang="uk" dir="ltr">Українська</a>
           <a href="../el/terms.html" hreflang="el" lang="el" dir="ltr">Ελληνικά</a>
-        </nav>
-        <nav class="site-nav" aria-label="ניווט">
-          <a class="optional" href="index.html#how-it-works">איך זה עובד</a>
-          <a class="optional" href="index.html#features">יכולות</a>
-          <a class="optional" href="index.html#faq">שאלות</a>
-          <a class="optional" href="index.html#pricing">מחיר</a>
-          <a href="index.html#download">הורדה</a>
-          <a href="changelog.html">מה חדש</a>
-        </nav>
+          </nav>
+        </details>
+        <a class="header-cta" href="index.html#pricing"><img src="../icon.png" alt="" width="24" height="24"><span class="cta-long">קבלו את LangHUD</span><span class="cta-short">קבלו</span></a>
       </div>
     </div>
   </header>
@@ -77,15 +81,37 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <span>&copy; 2026 LangHUD</span>
-      <span>LangHUD by ENJENIUM</span>
-      <nav class="footer-links" aria-label="תחתית">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="../icon.png" alt="" width="28" height="28">LangHUD</a>
+        <p>מקלידים בשפה הנכונה. וכשלא, מתקנים.</p>
+      </div>
+      <nav class="footer-col" aria-label="המוצר">
+        <h2>המוצר</h2>
+        <a href="index.html#features">יכולות</a>
+        <a href="index.html#pricing">מחיר</a>
+        <a href="index.html#download">הורדה</a>
         <a href="changelog.html">מה חדש</a>
+      </nav>
+      <nav class="footer-col footer-links" aria-label="מידע">
+        <h2>מידע</h2>
+        <a href="index.html#faq">שאלות</a>
         <a href="privacy.html">פרטיות</a>
         <a href="terms.html" aria-current="page">תנאים</a>
+        <a href="#consent" data-consent-open>הגדרות עוגיות</a>
       </nav>
     </div>
+    <div class="container footer-base">
+      <span>&copy; 2026 LangHUD</span>
+      <span>LangHUD by ENJENIUM</span>
+    </div>
   </footer>
+  <div class="consent" id="consent" role="region" aria-label="בחירת עוגיות" hidden>
+    <p>האתר משתמש בעוגיות אנליטיקה. <a href="privacy.html">פרטיות</a></p>
+    <div class="consent-buttons">
+      <button type="button" class="button consent-choice" data-consent="denied">דחייה</button>
+      <button type="button" class="button consent-choice" data-consent="granted">אישור</button>
+    </div>
+  </div>
 </body>
 </html>

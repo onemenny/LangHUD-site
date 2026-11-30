@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LangHUD: מתקנים טקסט בפריסה הלא נכונה, ושומעים את שפת ההקלדה</title>
-  <meta name="description" content="LangHUD is a private macOS menu bar app for bilingual typing. It speaks the keyboard language as you type and fixes text typed in the wrong layout. Not a keylogger: nothing typed is recorded or sent.">
+  <title>LangHUD: מתקנים טקסט שהוקלד בפריסה הלא נכונה במק</title>
+  <meta name="description" content="מקלידים במק בשפה הלא נכונה? LangHUD מראה ואומר את שפת המקלדת, והופך ג׳יבריש מפריסה לא נכונה למילים שהתכוונתם אליהן.">
   <meta name="langhud-languages" content="en,he,ru,ar,uk,el">
   <link rel="canonical" href="https://langhud.app/he/">
   <link rel="alternate" hreflang="en" href="https://langhud.app/">
@@ -22,19 +22,20 @@
   <meta property="og:locale:alternate" content="ar_AR">
   <meta property="og:locale:alternate" content="uk_UA">
   <meta property="og:locale:alternate" content="el_GR">
-  <meta property="og:title" content="LangHUD: מתקנים טקסט בפריסה הלא נכונה, ושומעים את שפת ההקלדה">
-  <meta property="og:description" content="LangHUD is a private macOS menu bar app for bilingual typing. It speaks the keyboard language as you type and fixes text typed in the wrong layout. Not a keylogger: nothing typed is recorded or sent.">
+  <meta property="og:title" content="LangHUD: מתקנים טקסט שהוקלד בפריסה הלא נכונה במק">
+  <meta property="og:description" content="מקלידים במק בשפה הלא נכונה? LangHUD מראה ואומר את שפת המקלדת, והופך ג׳יבריש מפריסה לא נכונה למילים שהתכוונתם אליהן.">
   <meta property="og:url" content="https://langhud.app/he/">
   <meta property="og:image" content="https://langhud.app/og-image.jpg">
-  <meta property="og:image:alt" content="The LangHUD reminder showing English above a text field">
+  <meta property="og:image:alt" content="התזכורת של LangHUD מציגה אנגלית מעל שדה טקסט">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="LangHUD: מתקנים טקסט בפריסה הלא נכונה, ושומעים את שפת ההקלדה">
-  <meta name="twitter:description" content="LangHUD is a private macOS menu bar app for bilingual typing. It speaks the keyboard language as you type and fixes text typed in the wrong layout. Not a keylogger: nothing typed is recorded or sent.">
+  <meta name="twitter:title" content="LangHUD: מתקנים טקסט שהוקלד בפריסה הלא נכונה במק">
+  <meta name="twitter:description" content="מקלידים במק בשפה הלא נכונה? LangHUD מראה ואומר את שפת המקלדת, והופך ג׳יבריש מפריסה לא נכונה למילים שהתכוונתם אליהן.">
   <meta name="twitter:image" content="https://langhud.app/og-image.jpg">
-  <meta name="twitter:image:alt" content="The LangHUD reminder showing English above a text field">
-  <meta name="color-scheme" content="light dark">
+  <meta name="twitter:image:alt" content="התזכורת של LangHUD מציגה אנגלית מעל שדה טקסט">
+  <meta name="color-scheme" content="light">
   <link rel="icon" href="../icon.png">
   <link rel="stylesheet" href="../style.css">
+  <script src="../consent.js" data-ga-id="G-G4T422RRR8" defer></script>
   <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -47,242 +48,310 @@
     "url": "https://langhud.app/he/",
     "downloadUrl": "https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg",
     "image": "https://langhud.app/og-image.jpg",
-    "softwareVersion": "0.2.4"
+    "softwareVersion": "0.2.5"
   }
   </script>
   <script src="../site.js"></script>
+  <script src="../demo.js" defer></script>
 </head>
 <body>
+  <p class="promo-strip"><span class="promo-spark" aria-hidden="true"></span><span>מחיר חג ⁦$10⁩ · ⁦$14.99⁩ מ-1 בינואר</span> <a href="#pricing">למחיר</a><span class="promo-spark" aria-hidden="true"></span></p>
   <a class="skip-link" href="#main">דילוג לתוכן</a>
   <header class="site-header">
     <div class="container">
       <a class="brand" href="index.html"><img src="../icon.png" alt="" width="28" height="28">LangHUD</a>
+      <nav class="site-nav" aria-label="ניווט">
+        <a href="#features">יכולות</a>
+        <a href="#how-it-works">איך זה עובד</a>
+        <a href="#pricing">מחיר</a>
+        <a href="#faq">שאלות</a>
+        <a href="changelog.html">מה חדש</a>
+      </nav>
       <div class="header-end">
-        <nav class="lang-menu" aria-label="שפה">
+        <details class="lang-picker">
+          <summary aria-label="שפה"><svg class="globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="lang-code">he</span></summary>
+          <nav class="lang-menu" aria-label="שפה">
           <a href="../index.html" hreflang="en" lang="en" dir="ltr">English</a>
           <a href="index.html" hreflang="he" lang="he" dir="rtl" aria-current="true">עברית</a>
           <a href="../ru/index.html" hreflang="ru" lang="ru" dir="ltr">Русский</a>
           <a href="../ar/index.html" hreflang="ar" lang="ar" dir="rtl">العربية</a>
           <a href="../uk/index.html" hreflang="uk" lang="uk" dir="ltr">Українська</a>
           <a href="../el/index.html" hreflang="el" lang="el" dir="ltr">Ελληνικά</a>
-        </nav>
-        <nav class="site-nav" aria-label="ניווט">
-          <a class="optional" href="#how-it-works">איך זה עובד</a>
-          <a class="optional" href="#features">יכולות</a>
-          <a class="optional" href="#faq">שאלות</a>
-          <a class="optional" href="#pricing">מחיר</a>
-          <a href="#download">הורדה</a>
-          <a href="changelog.html">מה חדש</a>
-        </nav>
+          </nav>
+        </details>
+        <a class="header-cta" id="buy-header" data-buy href="https://buy.polar.sh/polar_cl_NYMgdDzqyoY5HOzjG1NMYR5UtOABEoy1f4r3j02YFUn" rel="noopener noreferrer"><img src="../icon.png" alt="" width="24" height="24"><span class="cta-long">קבלו את LangHUD</span><span class="cta-short">קבלו</span><span class="cta-price">⁦$10⁩</span></a>
       </div>
     </div>
   </header>
 
   <main id="main">
     <section class="hero">
-      <div class="container">
-        <img class="hero-icon" src="../icon.png" alt="LangHUD app icon" width="104" height="104">
-        <h1>כותבים בשפה הנכונה <span class="gradient-text">טעיתם? מתקנים</span></h1>
-        <div class="hud-stage" aria-hidden="true">
-          <div class="hud-demo">
-            <div class="hud hud-face" data-cycle="en"><span class="badge" lang="en">EN</span><span>אנגלית</span></div>
-            <div class="hud hud-face" data-cycle="he"><span class="badge" lang="he">עב</span><span>עברית</span></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">למקים שמקלידים בהם ביותר משפה אחת</p>
+          <h1>הקלדתם בשפה הלא נכונה? <span class="accent-text">LangHUD <span class="accent-brown">פשוט מתקן את זה</span></span></h1>
+          <p class="lead">מקלידים במקלדת הלא נכונה, ו־LangHUD הופך את הג׳יבריש למילה שהתכוונתם אליה, תוך כדי הקלדה. עברית, רוסית, אוקראינית, בולגרית, יוונית וערבית, לצד אנגלית.</p>
+          <div class="hero-actions">
+            <a class="button button-primary button-buy" id="buy-hero" data-buy href="https://buy.polar.sh/polar_cl_NYMgdDzqyoY5HOzjG1NMYR5UtOABEoy1f4r3j02YFUn" rel="noopener noreferrer">קניית LangHUD <span class="buy-sep" aria-hidden="true">&middot;</span> <span class="buy-price">⁦$10⁩</span></a>
+            <a class="button button-secondary" href="https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg">הורדת גרסת ניסיון חינם ל-14 יום</a>
           </div>
-          <div class="hud-field"><span class="hud-caret"></span><span class="hud-ghost"></span><span class="hud-ghost hud-ghost-short"></span></div>
+          <p class="hero-meta">גרסה <!-- version:start -->0.2.5<!-- version:end --> &middot; macOS 13 ומעלה &middot; Apple silicon או Intel</p>
         </div>
-        <p class="lead">LangHUD הוא יישומון קטן בשורת התפריטים, למי שמקליד בכמה שפות. הוא אומר איזו שפה פעילה ברגע שמתחילים להקליד, וממיר טקסט שהוקלד בפריסה הלא נכונה למה שהתכוונתם — בלחיצה אחת.</p>
-        <p class="hero-privacy">פרטי מהיסוד: הטקסט נקרא אצלכם במק, ולא נשלח לשום מקום. לא קי-לוגר.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#download">הורדה למק</a>
-          <a class="button button-secondary" href="#how-it-works">איך זה עובד</a>
-        </div>
-        <p class="hero-meta">גרסה <!-- version:start -->0.2.4<!-- version:end --> &middot; macOS 13 ומעלה &middot; Apple silicon או Intel</p>
-      </div>
-    </section>
 
-    <section class="section section-alt reveal" id="how-it-works">
-      <div class="container">
-        <p class="eyebrow">איך זה עובד</p>
-        <h2>עוזר שקט, בדיוק איפה שמקלידים</h2>
-        <p class="section-lead">LangHUD יושב בשורת התפריטים, ומדבר רק כשצריך.</p>
-        <ol class="grid steps">
-          <li class="card">
-            <span class="step-number" aria-hidden="true">1</span>
-            <h3>מתקינים ומאשרים נגישות</h3>
-            <p>גוררים את LangHUD אל יישומים, ומפעילים את הרשאת הנגישות כדי שיוכל לראות באיזה שדה אתם נמצאים.</p>
-          </li>
-          <li class="card">
-            <span class="step-number" aria-hidden="true">2</span>
-            <h3>מתחילים להקליד</h3>
-            <p>בכניסה לשדה, במעבר בין יישומים או בחזרה אחרי הפסקה, LangHUD אומר את שפת המקלדת ומראה אותה בכרטיס קטן.</p>
-          </li>
-          <li class="card">
-            <span class="step-number" aria-hidden="true">3</span>
-            <h3>הקלדתם לא נכון? מתקנים</h3>
-            <p>מסמנים את הטקסט ולוחצים על מקש הקיצור. LangHUD ממיר לפריסה השנייה ומחליף גם את המקלדת.</p>
-          </li>
-        </ol>
-        <!-- Demo video: static/media/demo.mp4 (H.264, muted); the poster image shows until it loads. -->
-        <figure class="demo">
-          <video muted autoplay loop playsinline preload="metadata" poster="../media/demo-poster.svg" aria-label="סרטון הדגמה של LangHUD">
-            <source src="../media/demo.mp4" type="video/mp4">
-          </video>
-          <figcaption class="demo-caption">הסרטון בדרך</figcaption>
-        </figure>
+        <div class="hero-demo" id="live-demo">
+          <div class="macbook" role="group" aria-label="הדגמה חיה: מילים שהוקלדו במקלדת הלא נכונה מתוקנות בלחיצה על רווח">
+            <div class="macbook-lid">
+              <div class="macbook-screen">
+                <div class="mac-menubar" aria-hidden="true">
+                  <span class="mac-menubar-dots"><i></i><i></i><i></i></span>
+                  <span class="mac-menubar-layout" data-demo-layout>EN</span>
+                </div>
+                <div class="mac-window">
+                  <div class="mac-window-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="mac-window-title">פתקים</span></div>
+                  <div class="demo-chips" role="group" aria-label="השפה השנייה שלכם">
+                    <button type="button" class="demo-chip" data-lang="he" aria-pressed="false" lang="he" dir="rtl">עברית</button>
+                    <button type="button" class="demo-chip" data-lang="ru" aria-pressed="false" lang="ru">Русский</button>
+                    <button type="button" class="demo-chip" data-lang="ar" aria-pressed="false" lang="ar" dir="rtl">العربية</button>
+                    <button type="button" class="demo-chip" data-lang="el" aria-pressed="false" lang="el">Ελληνικά</button>
+                  </div>
+                  <label class="demo-field" data-demo-box="he">
+                    <span class="demo-field-label">רציתם עברית, הקלדתם במקלדת אנגלית</span>
+                    <textarea rows="2" dir="auto" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="הקלידו כאן במקלדת הלא נכונה, ואז לחצו על רווח" data-sample="שלום מה נשמע" data-lang="he">שלום מה נשמע</textarea>
+                  </label>
+                  <label class="demo-field" data-demo-box="ru">
+                    <span class="demo-field-label">רציתם רוסית, הקלדתם במקלדת אנגלית</span>
+                    <textarea rows="2" dir="auto" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="הקלידו כאן במקלדת הלא נכונה, ואז לחצו על רווח" data-sample="Привет как дела" data-lang="ru">Привет как дела</textarea>
+                  </label>
+                  <div class="hud demo-hud" data-demo-hud aria-live="polite"><span class="badge" data-demo-badge></span><span data-demo-name></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="macbook-base" aria-hidden="true"></div>
+          </div>
+          <p class="demo-hint">נסו בעצמכם: ההדגמה רצה בדפדפן.</p>
+          <div hidden data-demo-words
+               data-card-en="English" data-card-he="עברית" data-card-ru="Русский" data-card-ar="العربية" data-card-el="Ελληνικά"
+               data-badge-en="EN" data-badge-he="עב" data-badge-ru="RU" data-badge-ar="ع" data-badge-el="EL"
+               data-meant-he="רציתם עברית, הקלדתם במקלדת אנגלית" data-meant-ru="רציתם רוסית, הקלדתם במקלדת אנגלית" data-meant-ar="רציתם ערבית, הקלדתם במקלדת אנגלית" data-meant-el="רציתם יוונית, הקלדתם במקלדת אנגלית"
+               data-sample-he="שלום מה נשמע" data-sample-ru="Привет как дела" data-sample-ar="السلام عليكم" data-sample-el="Καλημέρα τι κάνεις"></div>
+        </div>
+        <ul class="hero-keys">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h7M3 18h13M3 22h9"/><path d="M17 2.5l1.3 2.7 2.7 1.3-2.7 1.3L17 10.5l-1.3-2.7L13 6.5l2.7-1.3z"/></svg><span>מתקן תוך כדי הקלדה</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="3"/><rect x="5.5" y="9" width="6" height="6" rx="1.5"/><path d="M14.5 12h4"/></svg><span>מראה את השפה</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="18" height="17" rx="3.5"/><rect x="6" y="6" width="12" height="9.5" rx="2"/></svg><span>תיקון במקש אחד</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M3 11h16M11 3c2.2 2.2 3.2 4.9 3.2 8M11 3c-2.2 2.2-3.2 4.9-3.2 8s1 5.8 3.2 8"/><circle class="fill" cx="18" cy="18" r="4.2"/><path d="M16.2 18l1.3 1.3 2.4-2.6"/></svg><span>תמיד בשפה הנכונה</span></li>
+        </ul>
       </div>
     </section>
 
     <section class="section reveal" id="features">
       <div class="container">
-        <p class="eyebrow">יכולות</p>
-        <h2>שני הדברים ש-LangHUD עושה הכי טוב</h2>
-        <div class="feature-pair">
-          <article class="card feature-highlight">
-            <h3>מתקנים טקסט בפריסה הלא נכונה</h3>
-            <p>כתבתם משפט שלם בעברית כשהתכוונתם לאנגלית? מסמנים ולוחצים על מקש הקיצור. LangHUD ממיר את הבחירה לפריסה השנייה ומחליף את המקלדת, ואפשר להמשיך להקליד. לחיצה נוספת מחזירה את הטקסט. לא סימנתם? השורה שהקלדתם עכשיו מומרת.</p>
-            <p class="feature-example" dir="ltr"><span lang="he" dir="rtl">יקךךם &#39;םרךג</span> <span aria-hidden="true">&rarr;</span> <span lang="en">hello world</span></p>
-          </article>
-          <article class="card feature-highlight">
-            <h3>שומעים באיזו שפה מקלידים</h3>
-            <p>הקראה קצרה אומרת את שפת המקלדת, למשל «אנגלית» או «עברית», כשמתחילים להקליד, עוברים יישום או חוזרים אחרי הפסקה. יודעים בלי להסתכל, ואפשר לכבות בכל רגע.</p>
-            <p class="feature-example"><span aria-hidden="true">&#128264;</span> «עברית»</p>
-          </article>
-        </div>
-        <div class="grid feature-more">
-          <article class="card">
-            <h3>תזכורת על המסך</h3>
-            <p>כרטיס קטן מציג את השפה כשמתחילים להקליד, ואז נעלם.</p>
-          </article>
-          <article class="card">
-            <h3>השפה בשורת התפריטים</h3>
-            <p>האייקון מציג את הפריסה הנוכחית, למשל EN או עב.</p>
-          </article>
-          <article class="card">
-            <h3>פרטי, ולא קי-לוגר</h3>
-            <p>הטקסט והמקשים נקראים רק במק. שום דבר שאתם מקלידים לא מתועד ולא נשלח לשום מקום, האפליקציות שאתם משתמשים בהן לא נשלחות, ו-LangHUD לא מבקש ניטור קלט (Input Monitoring).</p>
-          </article>
-        </div>
+        <header class="section-head">
+          <p class="eyebrow eyebrow-pill"><span class="pill-dot" aria-hidden="true"></span>יכולות</p>
+          <h2><span class="title-a">מתקנים את המקלדת הלא נכונה</span> <span class="title-b">בלי להקליד מחדש</span></h2>
+          <p class="section-sub">כל תכונה נבנתה כדי שתמשיכו להקליד. אפליקציה נייטיב ל-macOS, קלה ופרטית.</p>
+        </header>
+        <ol class="grid feature-grid">
+          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">01 /</span> תיקון אוטומטי</p><h3>תיקון תוך כדי הקלדה</h3><p>מקלידים מילה במקלדת הלא נכונה, והיא יוצאת נכון: עברית, Русский, Українська, Български, Ελληνικά, العربية.</p><div class="card-visual v-fix" aria-hidden="true"><div class="mini-field"><s dir="auto">akuo</s><svg class="v-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg><b dir="auto">שלום</b></div><span class="keycap keycap-wide">רווח</span></div></li>
+          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">02 /</span> קיצור מקשים</p><h3>מקש אחד מתקן את כל השורה</h3><p>לוחצים על מקש הקיצור, והשורה מומרת, גם שורה מעורבת.</p><div class="card-visual v-line" aria-hidden="true"><div class="mini-field"><span dir="ltr">Hi akuo</span></div><span class="keycap">הקיצור שלכם</span><div class="mini-field is-fixed"><span dir="ltr">Hi שלום</span></div></div></li>
+          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">03 /</span> כרטיס שפה</p><h3>רואים את השפה כשמתחילים להקליד</h3><p>כרטיס קטן ליד הסמן מראה את שפת המקלדת כשמתחילים להקליד, עוברים בין יישומים או חוזרים אחרי הפסקה, כך ששמים לב לפני שמקלידים שורה שלמה של ג׳יבריש.</p><div class="card-visual v-card" aria-hidden="true"><div class="mini-field v-field-big"><span dir="auto">שלום</span><i class="v-caret"></i><span class="mini-hud"><b>עב</b>עברית</span></div></div></li>
+          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">04 /</span> צליל</p><h3>וגם שומעים</h3><p>קול קצר אומר &quot;אנגלית&quot; או &quot;עברית&quot; כשמתחילים להקליד, כך שיודעים בלי להסתכל.</p><div class="card-visual v-sound" aria-hidden="true"><svg class="v-speaker" viewBox="0 0 48 48"><path class="fill" d="M8 19h7l10-8v26l-10-8H8z"/><path d="M31 18a8 8 0 0 1 0 12M35.5 13.5a14.5 14.5 0 0 1 0 21"/></svg><span class="bubble">עברית</span></div></li>
+          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">05 /</span> כל אפליקציה</p><h3>לכל יישום מקלדת משלו</h3><p>קובעים לכל יישום שפת מקלדת משלו, ו-LangHUD עובר אליה כשהיישום עולה לחזית.</p><div class="card-visual v-apps" aria-hidden="true"><span class="mini-win"><i></i><b>EN</b></span><span class="mini-win"><i></i><b>עב</b></span><span class="mini-win"><i></i><b>RU</b></span></div></li>
+          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">06 /</span> פרטיות</p><h3>בלי הרשאת ניטור קלט</h3><p>LangHUD עובד רק עם הרשאת נגישות, בלי אנליטיקה ובלי דוחות קריסה, והטקסט שלכם לא יוצא מהמק.</p><div class="card-visual v-privacy" aria-hidden="true"><svg class="v-mac" viewBox="0 0 64 48"><path d="M10 34V9a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v25M4 39h56"/><rect class="fill" x="26" y="18" width="12" height="10" rx="2"/><path d="M28.5 18v-3a3.5 3.5 0 0 1 7 0v3"/></svg><ul class="mini-settings"><li><span>נגישות</span><i class="toggle is-on"></i></li><li><span>ניטור קלט</span><i class="toggle"></i></li></ul></div></li>
+        </ol>
       </div>
     </section>
 
-    <section class="section section-alt reveal" id="faq">
+    <section class="section reveal" id="how-it-works">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow eyebrow-pill"><span class="pill-dot" aria-hidden="true"></span>איך זה עובד</p>
+          <h2><span class="title-a">איך LangHUD עובד</span> <span class="title-b">שלושה צעדים. בלי להקליד מחדש</span></h2>
+        </header>
+        <ol class="steps-wide">
+          <li class="card step-wide">
+            <div class="step-head"><span class="step-badge" aria-hidden="true">01</span><h3>פשוט מקלידים</h3></div>
+            <p>מתחילים להקליד, והכרטיס ליד הסמן מראה את שפת המקלדת.</p>
+            <div class="step-visual" aria-hidden="true">
+              <div class="v-card v-big"><div class="mini-field v-field-big"><span dir="auto">שלום</span><i class="v-caret"></i><span class="mini-hud"><b>עב</b>עברית</span></div></div>
+            </div>
+            <p class="step-caption">הכרטיס מראה את השפה</p>
+          </li>
+          <li class="card step-wide">
+            <div class="step-head"><span class="step-badge" aria-hidden="true">02</span><h3>מקלדת לא נכונה? זה מתקן את עצמו</h3></div>
+            <p>לוחצים על רווח אחרי מילה שהוקלדה במקלדת הלא נכונה, והיא הופכת למילה שהתכוונתם אליה.</p>
+            <div class="step-visual" aria-hidden="true">
+              <div class="v-fix v-big"><div class="mini-field"><s dir="auto">akuo</s><svg class="v-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg><b dir="auto">שלום</b></div><span class="keycap keycap-wide">רווח</span></div>
+            </div>
+            <p class="step-caption">תיקון אוטומטי ברווח</p>
+          </li>
+          <li class="card step-wide">
+            <div class="step-head"><span class="step-badge" aria-hidden="true">03</span><h3>הקשה כפולה על Shift</h3></div>
+            <p>מקישים פעמיים על Shift, וכל השורה מומרת.</p>
+            <div class="step-visual" aria-hidden="true">
+              <div class="v-keys v-big"><span class="keycap keycap-big"><b>⇧</b>shift</span><span class="keycap keycap-big"><b>⇧</b>shift</span><span class="v-times">×2</span></div>
+            </div>
+            <p class="step-caption">כל השורה מומרת</p>
+          </li>
+        </ol>
+        <!-- Demo recording slot removed until the new recording (#244) exists; see site/README.md to restore it. -->
+      </div>
+    </section>
+
+    <section class="section reveal" id="story">
       <div class="container narrow">
-        <p class="eyebrow">שאלות</p>
-        <h2>שאלות ותשובות</h2>
-        <div class="faq-list">
-          <details>
-            <summary><h3>האם LangHUD הוא קי-לוגר?</h3></summary>
-            <p>לא. LangHUD לא מתעד מה שמקלידים, ולא מבקש את הרשאת ניטור הקלט (Input Monitoring) שקי-לוגרים צריכים. הוא מסתכל על השדה שבו עובדים כדי לזהות שהתחלתם להקליד וכדי להמיר טקסט שסימנתם (או, בלי בחירה, את השורה שהקלדתם עכשיו), וכשהתיקון האוטומטי פועל, גם על המקשים של המילה שאתם מקלידים ושל המילים הספורות שלפניה. שום דבר לא נשמר: המקשים האלה, והמילים שתיקון החליף, נמצאים רק בזיכרון, לזמן קצר (עד דקה), ולעולם לא נכתבים לדיסק, לא נרשמים ביומן ולא נשלחים (וגם מילה שביטלתם, כדי שלא תתוקן שוב). הדבר היחיד שנשמר בדיסק הוא רשימת המילים שלא לתקן אצלכם במק.</p>
-          </details>
-          <details>
-            <summary><h3>הטקסט יוצא מהמק?</h3></summary>
-            <p>אף פעם. ההקלדה, הטקסט והאפליקציות שאתם משתמשים בהן לא נשלחים: אין חשבון, אין אנליטיקה, אין דוחות קריסה. LangHUD שולח בדיקת רישיון (מפתח, מזהה הפעלה, גרסת האפליקציה), שואל את langhud.app אם יש עדכונים, ושולח דיווח משוב רק כשאתם כותבים אחד ולוחצים על Send.</p>
-          </details>
-          <details>
-            <summary><h3>למה צריך הרשאת נגישות?</h3></summary>
-            <p>רק עם נגישות macOS מרשה ליישום לראות באיזה שדה אתם נמצאים ולהחליף טקסט שסימנתם. LangHUD מסביר את זה בהפעלה הראשונה ופותח את העמוד הנכון בהגדרות המערכת. בלי זה, האייקון בשורת התפריטים עדיין עובד.</p>
-          </details>
-          <details>
-            <summary><h3>איך מתקנים טקסט שהוקלד בשפה הלא נכונה?</h3></summary>
-            <p>מסמנים את הטקסט ולוחצים על מקש הקיצור שמופיע בהגדרות. הבחירה מומרת לפריסה השנייה, והמקלדת עוברת אליה. בלי בחירה, השורה שהקלדתם עכשיו מומרת.</p>
-          </details>
-          <details>
-            <summary><h3>אפשר לכבות את ההקראה?</h3></summary>
-            <p>כן. ההקראה, התזכורת על המסך ומקש הקיצור — לכל אחד מתג משלו בהגדרות.</p>
-          </details>
-          <details>
-            <summary><h3>זה עובד בכל יישום?</h3></summary>
-            <p>ברוב היישומים, כן. כמה יישומים מציירים את הטקסט בעצמם בצורה ש-macOS לא יודע לתאר, ו-LangHUD מציג אותם בחלון המגבלות המוכרות.</p>
-          </details>
-          <details>
-            <summary><h3>אילו מקים נתמכים?</h3></summary>
-            <p>כל מק, Apple silicon או Intel, עם macOS 13 Ventura ומעלה, ולפחות שתי שפות מקלדת.</p>
-          </details>
-          <details>
-            <summary><h3>כמה זה עולה?</h3></summary>
-            <p>ה-HUD בחינם. 14 יום התנסות ביכולות בתשלום (ההקראה ותיקון הטקסט), ואז $10 פעם אחת. רישיון אחד לעד 3 מקים שלכם, עם עדכונים בחינם לאורך כל גרסה 1.x.</p>
-          </details>
+        <header class="section-head">
+          <p class="eyebrow eyebrow-pill"><span class="pill-dot" aria-hidden="true"></span>מהיוצר</p>
+          <h2>למה בניתי את LangHUD</h2>
+        </header>
+        <figure class="story-card">
+          <blockquote><p>אני אף פעם לא מסתכל על המסך כשאני מקליד. אז הייתי מסיים שורה שלמה, מרים את הראש ומוצא ג׳יבריש: המקלדת הייתה על השפה השנייה. למחוק הכול, להחליף שפה, להקליד מחדש. לפעמים אלה היו רק שתי מילים, וזה עדיין שיגע אותי. אז בניתי את LangHUD. הבעיה נפתרה.</p></blockquote>
+          <figcaption><img src="../icon.png" alt="" width="40" height="40"><span>— מני, היוצר של LangHUD</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-alt reveal" id="before-after">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow eyebrow-pill"><span class="pill-dot" aria-hidden="true"></span>לפני ואחרי</p>
+          <h2><span class="title-a">בלי LangHUD, מקלידים מחדש</span> <span class="title-b">עם LangHUD, לא</span></h2>
+        </header>
+        <div class="grid ba-grid">
+          <div class="card ba-card ba-before">
+            <h3>בלי LangHUD</h3>
+            <ul>
+              <li>מגלים שהקלדתם בשפה הלא נכונה רק אחרי שורה שלמה של ג׳יבריש.</li>
+              <li>מוחקים את הג׳יבריש ומקלידים הכול מחדש.</li>
+              <li>אחרי התיקון עוברים ידנית לפריסת המקלדת הנכונה.</li>
+              <li>כל יישום נפתח על המקלדת שהייתה פעילה אחרונה.</li>
+              <li>מחליף פריסות משנה שוב ושוב מילים שהתכוונתם אליהן, ואתם נלחמים בו.</li>
+              <li>עוד חיוב חודשי, רק בשביל מחליף פריסות.</li>
+            </ul>
+          </div>
+          <div class="card ba-card ba-after">
+            <h3>עם LangHUD</h3>
+            <ul>
+              <li>הכרטיס והקול אומרים לכם את השפה כשמתחילים להקליד.</li>
+              <li>לוחצים על רווח או על מקש אחד, והטקסט הופך למה שהתכוונתם.</li>
+              <li>אחרי תיקון המקלדת מתחלפת בהתאם, וממשיכים להקליד.</li>
+              <li>כל יישום יכול להיפתח בשפת מקלדת משלו.</li>
+              <li>מילים אמיתיות נשארות כמו שהן. מקש המחיקה מבטל את התיקון האחרון, ומילה שביטלתם פעמיים לא תתוקן שוב.</li>
+              <li>מחיר חד-פעמי אחרי 14 יום ניסיון בחינם.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section reveal" id="pricing">
       <div class="container narrow">
-        <p class="eyebrow">מחיר</p>
-        <h2>ה-HUD בחינם</h2>
+        <header class="section-head">
+          <p class="eyebrow eyebrow-pill"><span class="pill-dot" aria-hidden="true"></span>מחיר</p>
+          <h2><span class="title-a">מחיר אחד</span> <span class="title-b">בלי מנוי!</span></h2>
+        </header>
         <div class="card pricing-card">
-          <p class="section-lead price-lead">ה-HUD בחינם, תמיד. ההקראה ותיקון הטקסט דורשים רישיון אחרי 14 יום התנסות: $10 פעם אחת, רישיון אחד לעד 3 מקים שלכם.</p>
-          <p class="section-lead">עדכונים בחינם לאורך כל גרסה 1.x. נסו הכול בחינם 14 יום לפני שמשלמים.</p>
+          <p class="price-badge">מחיר חג</p>
+          <p class="price-name">LangHUD</p>
+          <p class="price-amount"><bdi dir="ltr">⁦$10⁩</bdi> <small>חד-פעמי</small></p>
+          <p class="price-line">מחיר חג: ⁦$10⁩. מ-1 בינואר: ⁦$14.99⁩.</p>
+          <p class="section-lead price-lead">ה-HUD בחינם, תמיד. הקול והתיקונים דורשים רישיון אחרי 14 יום ניסיון: ⁦$10⁩ פעם אחת, רישיון אחד לעד 3 מקים שלכם.</p>
+          <ul class="checks">
+            <li>תיקון אוטומטי תוך כדי הקלדה</li>
+            <li>תיקון שורה או טקסט מסומן במקש אחד</li>
+            <li>הכרזה קולית של השפה</li>
+            <li>כרטיס שפה ליד הסמן</li>
+            <li>שפת מקלדת לכל יישום</li>
+            <li>בלי הרשאת ניטור קלט</li>
+          </ul>
+          <p class="section-lead price-details">עדכונים בחינם לאורך כל גרסה 1.x. נסו הכול בחינם 14 יום לפני שמשלמים.</p>
           <p class="button-row">
             <a class="button button-primary" id="buy" href="https://buy.polar.sh/polar_cl_NYMgdDzqyoY5HOzjG1NMYR5UtOABEoy1f4r3j02YFUn" rel="noopener noreferrer">קנייה</a>
           </p>
+          <p class="price-trial"><a href="#download">או הורידו קודם את גרסת הניסיון החינמית</a></p>
         </div>
+      </div>
+      <div class="container included">
+        <h3 class="included-title">הכול כלול</h3>
+        <ul class="included-grid">
+          <li><span class="inc-tile inc-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4l10 8-4.5 1 2.5 5-2 1-2.5-5L8 17z"/><path d="M3.5 3.5l1.6 1.6M2.5 8.5h2.2M8.5 1.8V4"/></svg></span><h3>לחיצה לבדיקה</h3><p>לוחצים על שדה טקסט, והכרטיס מראה את שפת המקלדת.</p></li>
+          <li><span class="inc-tile inc-brown" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="16" r="2.2"/></svg></span><h3>צליל לכל שפה</h3><p>לכל שפה יכול להיות צליל משלה.</p></li>
+          <li><span class="inc-tile inc-gray" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><h3>שקט בפגישות</h3><p>משתתק מעצמו כשמצב ריכוז או ״נא לא להפריע״ פעילים.</p></li>
+          <li><span class="inc-tile inc-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><rect x="14.5" y="5.6" width="4.5" height="2" rx="0.8"/></svg></span><h3>השפה בשורת התפריטים</h3><p>רואים את השפה הנוכחית במבט אחד.</p></li>
+          <li><span class="inc-tile inc-brown" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M9.5 15.5h.01M12 15.5h.01M14.5 15.5h.01"/></svg></span><h3>בטוח לסיסמאות</h3><p>אף פעם לא קורא שדות סיסמה.</p></li>
+          <li><span class="inc-tile inc-gray" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18v10.5H3zM3 9V5.5h6.5V9M9.5 5.5h6.5V9"/></svg></span><h3>שקט במעבר בין לשוניות</h3><p>בלי כרטיס ובלי צליל כשעוברים בין לשוניות בדפדפן.</p></li>
+          <li><span class="inc-tile inc-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3.5" width="10" height="6" rx="1.6"/><rect x="7" y="9" width="10" height="6" rx="1.6"/><rect x="11" y="14.5" width="10" height="6" rx="1.6"/></svg></span><h3>שלוש שפות ויותר</h3><p>לוחצים שוב כדי לעבור לשפה הבאה.</p></li>
+          <li><span class="inc-tile inc-brown" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/></svg></span><h3>ועוד</h3><p>עדכונים בחינם לאורך כל גרסה 1.x.</p></li>
+        </ul>
       </div>
     </section>
 
-    <section class="section section-alt reveal" id="download">
-      <div class="container">
-        <p class="eyebrow">הורדה</p>
-        <h2>הורדת LangHUD <!-- version:start -->0.2.4<!-- version:end --></h2>
-        <p class="section-lead">קובץ אחד למק עם Apple silicon או Intel, עם macOS 13 Ventura ומעלה. LangHUD בדרך גם ל-Mac App Store.</p>
-        <div class="button-row">
-          <a class="button button-primary" href="https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg">הורדת LangHUD.dmg</a>
-          <!-- Mac App Store slot: replace with Apple's official badge and the listing link once LangHUD is on the App Store. -->
-          <span class="button button-store" role="link" aria-disabled="true" title="LangHUD is coming to the Mac App Store">Mac App Store <small>(עוד לא בחנות)</small></span>
-        </div>
-        <div class="grid setup">
-          <div class="note" id="install">
-            <h3>1. התקנה</h3>
-            <ol>
-              <li>פותחים את <strong>LangHUD.dmg</strong> מתיקיית ההורדות.</li>
-              <li>גוררים את <strong>LangHUD</strong> אל תיקיית היישומים בחלון שנפתח.</li>
-            </ol>
-          </div>
-          <div class="note" id="how-to-open">
-            <h3>2. פותחים בפעם הראשונה</h3>
-            <ol>
-              <li>פותחים את LangHUD מתוך יישומים. macOS מודיע שאי אפשר לאמת את המפתח; סוגרים את ההודעה.</li>
-              <li>פותחים <strong>הגדרות המערכת &gt; פרטיות ואבטחה</strong>, גוללים למטה ולוחצים על <strong>פתח בכל זאת</strong> ליד LangHUD.</li>
-              <li>מאשרים עם <strong>פתח</strong> (ייתכן שתתבקשו סיסמה).</li>
-            </ol>
-            <p>בגרסאות ישנות יותר: קליק ימני (או Control-קליק) על LangHUD ביישומים, בוחרים <strong>פתח</strong>, ואז <strong>פתח</strong> שוב.</p>
-          </div>
-          <div class="note" id="permissions">
-            <h3>3. מפעילים נגישות</h3>
-            <ol>
-              <li>בהפעלה הראשונה LangHUD מסביר למה צריך נגישות ומציע לפתוח את הגדרות המערכת.</li>
-              <li>ב<strong>הגדרות המערכת &gt; פרטיות ואבטחה &gt; נגישות</strong> מפעילים את <strong>LangHUD</strong>.</li>
-            </ol>
-            <p>אחרי עדכון, אם LangHUD מפסיק לזהות הקלדה, מכבים את מתג הנגישות ומדליקים אותו מחדש.</p>
-          </div>
+    <section class="section section-alt reveal" id="faq">
+      <div class="container narrow">
+        <header class="section-head">
+          <p class="eyebrow eyebrow-pill"><span class="pill-dot" aria-hidden="true"></span>שאלות</p>
+          <h2>שאלות נפוצות</h2>
+        </header>
+        <div class="faq-list">
+          <details>
+            <summary><h3>האם LangHUD צריך הרשאת ניטור קלט? האם הוא קי-לוגר?</h3></summary>
+            <div class="faq-answer"><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><p>לא ולא. LangHUD לא מבקש את הרשאת ניטור הקלט (Input Monitoring) שקי-לוגרים צריכים; הוא עובד רק עם נגישות. כשהתיקון האוטומטי פועל, הוא שומר בזיכרון את המילה שאתם מקלידים ואת המילים הספורות שלפניה, וגם את המילים שתיקון החליף, עד דקה, כדי שתוכלו לבטל. שום דבר לא נשמר: המקשים והמילים האלה לעולם לא נכתבים לדיסק, לא נרשמים ביומן ולא נשלחים. הדבר היחיד שנשמר במק שלכם הוא רשימת המילים שביקשתם לא לתקן אף פעם.</p></div>
+          </details>
+          <details>
+            <summary><h3>מה LangHUD שולח באינטרנט?</h3></summary>
+            <div class="faq-answer"><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg></span><p>ההקלדה, הטקסט והיישומים שאתם משתמשים בהם לא נשלחים אף פעם. LangHUD שולח בדיקת רישיון (מפתח רישיון, מזהה הפעלה, גרסת היישום), שואל את langhud.app אם יש עדכונים, ושולח דיווח משוב רק כשאתם כותבים אחד ולוחצים על Send. בלי חשבון, בלי אנליטיקה, בלי דוחות קריסה.</p></div>
+          </details>
+          <details>
+            <summary><h3>הוא מתקן אוטומטית מילים שהוקלדו בשפה הלא נכונה תוך כדי הקלדה?</h3></summary>
+            <div class="faq-answer"><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18h9M4 14h6"/><path d="M17 3l1.3 2.7L21 7l-2.7 1.3L17 11l-1.3-2.7L13 7l2.7-1.3z"/></svg></span><p>כן. מקלידים מילה במקלדת הלא נכונה ולוחצים על רווח: היא הופכת למילה שהתכוונתם אליה, והמקלדת מתחלפת. macOS בודק את שני הצדדים עם בודק האיות או רשימת המילים המובנית שלו, כך שמילים אמיתיות שהוא מכיר נשארות כמו שהן. לחיצה על מקש הקיצור מיד אחר כך מבטלת, ומקש המחיקה מבטל את התיקון האחרון. בטרמינלים ובעורכי קוד אין תיקון.</p></div>
+          </details>
+          <details>
+            <summary><h3>עם אילו שפות ופריסות מקלדת זה עובד?</h3></summary>
+            <div class="faq-answer"><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg></span><p>התיקון האוטומטי עובד בין אנגלית לבין עברית, רוסית, אוקראינית, בולגרית, יוונית או ערבית. מקש הקיצור ממיר בין הפריסות ABC, אוקראינית, יוונית, בולגרית, גרמנית, צרפתית, בריטית, עברית, רוסית וערבית.</p></div>
+          </details>
+          <details>
+            <summary><h3>למה צריך הרשאת נגישות?</h3></summary>
+            <div class="faq-answer"><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3 5.5M12 14.5l3 5.5"/></svg></span><p>רק עם נגישות macOS מרשה ליישום לראות באיזה שדה טקסט אתם נמצאים ולהחליף בו טקסט. LangHUD מסביר את זה בהפעלה הראשונה ופותח בשבילכם את העמוד הנכון בהגדרות המערכת.</p></div>
+          </details>
+          <details>
+            <summary><h3>אפשר לכבות את הקול?</h3></summary>
+            <div class="faq-answer"><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9.5h3.5L13 6v12l-4.5-3.5H5z"/><path d="M16.5 9.5a3.5 3.5 0 0 1 0 5M19 7a7 7 0 0 1 0 10"/></svg></span><p>כן. לקול, לכרטיס ולמקש הקיצור יש מתג נפרד לכל אחד. הקול גם משתתק מעצמו כשמצב ריכוז או ״נא לא להפריע״ פעיל, ופריט אחד בתפריט משתיק אותו לזמן פגישה.</p></div>
+          </details>
+          <details>
+            <summary><h3>זה עובד בכל יישום?</h3></summary>
+            <div class="faq-answer"><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.6"/><rect x="13" y="4" width="8" height="7" rx="1.6"/><rect x="3" y="13" width="8" height="7" rx="1.6"/><rect x="13" y="13" width="8" height="7" rx="1.6"/></svg></span><p>ברוב היישומים, כן, כולל יישומי צ׳אט, דפדפנים, Pages, Keynote ו-Numbers. כמה יישומים מציירים את הטקסט בעצמם בצורה ש-macOS לא יכול לתאר ליישומים אחרים; LangHUD מציג את אלה שהוא מכיר בחלון המגבלות המוכרות.</p></div>
+          </details>
+          <details>
+            <summary><h3>אילו מקים נתמכים?</h3></summary>
+            <div class="faq-answer"><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 16V6.5A1.5 1.5 0 0 1 6.5 5h11A1.5 1.5 0 0 1 19 6.5V16M2.5 19h19"/></svg></span><p>כל מק, Apple silicon או Intel, עם macOS 13 Ventura ומעלה, ולפחות שתי שפות מקלדת.</p></div>
+          </details>
+          <details>
+            <summary><h3>כמה זה עולה?</h3></summary>
+            <div class="faq-answer"><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5V5a1 1 0 0 1 1-1h7.5l8 8-8.5 8.5z"/><circle cx="8.5" cy="8.5" r="1.4"/></svg></span><p>ה-HUD בחינם. הקול והתיקונים כוללים 14 יום ניסיון, ואז ⁦$10⁩ פעם אחת. רישיון אחד מכסה עד 3 מקים שלכם, עם עדכונים בחינם לאורך כל גרסה 1.x.</p></div>
+          </details>
         </div>
       </div>
     </section>
 
     <section class="section reveal" id="changelog">
       <div class="container narrow">
-        <p class="eyebrow">מה חדש</p>
-        <h2>מה חדש</h2>
+        <header class="section-head">
+          <p class="eyebrow eyebrow-pill"><span class="pill-dot" aria-hidden="true"></span>מה חדש</p>
+          <h2><span class="title-a">מה חדש</span> <span class="title-b">כל גרסה, במילים פשוטות</span></h2>
+        </header>
         <!-- Release notes stay in English in every language. Generated from CHANGELOG.md by Scripts/update-site.sh (newest release only); edit CHANGELOG.md, not this block. -->
         <div class="release-list" lang="en" dir="ltr">
         <!-- changelog-latest:start -->
     <section class="release">
-      <h3>Version 0.2.4</h3>
+      <h3>Version 0.2.5</h3>
       <p class="release-date"><time datetime="2026-11-30">2026-11-30</time></p>
       <h4>Added</h4>
       <ul>
-        <li>LangHUD now speaks your Mac's language: Settings, the menu and the setup, license and feedback windows show in English, Hebrew, Russian, Arabic, Ukrainian or Greek. The translations are machine-made; if a word reads wrong, tell us with Send Feedback.</li>
+        <li>A new app icon.</li>
       </ul>
       <h4>Changed</h4>
       <ul>
-        <li>LangHUD uses less memory: it gives back what it no longer needs when you stop typing or close Settings.</li>
-      </ul>
-      <h4>Fixed</h4>
-      <ul>
-        <li>With three or more keyboards on, a word with a letter on the . , or ; key is now fixed as a whole word.</li>
-        <li>Greek auto-correct writes the word with its accent when there is only one right place for it.</li>
-        <li>Settings &gt; Speak now says the spoken cue is on by default, as it is.</li>
-        <li>In Terminal, cmux and other terminals the shortcut no longer types the conversion after the selected word (or twice); it beeps and changes nothing.</li>
+        <li>Tap Shift twice to fix the line you are on (or the selected text). It is on from the start; turn it off or pick another key in Settings.</li>
       </ul>
     </section>
         <!-- changelog-latest:end -->
@@ -290,18 +359,56 @@
         <p><a href="changelog.html">כל הגרסאות</a></p>
       </div>
     </section>
+
+    <section class="section cta-section reveal" id="download">
+      <div class="container">
+        <div class="cta-card">
+          <p class="eyebrow">הורדה</p>
+          <h2>די להקליד שורות מחדש</h2>
+          <p class="section-lead">נסו את LangHUD בחינם 14 יום. אם תאהבו, הוא עולה ⁦$10⁩, פעם אחת.</p>
+          <div class="button-row">
+            <a class="button button-primary" href="https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg">הורדת LangHUD.dmg</a>
+            <a class="button button-secondary" href="#pricing">קנייה</a>
+          </div>
+          <p class="cta-hint">LangHUD מבקש הרשאת נגישות בהפעלה הראשונה, ומסביר למה.</p>
+        </div>
+        <p class="cta-privacy">פרטי מהיסוד: הטקסט נקרא אצלכם במק, ולא נשלח לשום מקום. לא קי-לוגר.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <span>&copy; 2026 LangHUD</span>
-      <span>LangHUD by ENJENIUM</span>
-      <nav class="footer-links" aria-label="תחתית">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="../icon.png" alt="" width="28" height="28">LangHUD</a>
+        <p>מקלידים בשפה הנכונה. וכשלא, מתקנים.</p>
+      </div>
+      <nav class="footer-col" aria-label="המוצר">
+        <h2>המוצר</h2>
+        <a href="#features">יכולות</a>
+        <a href="#pricing">מחיר</a>
+        <a href="#download">הורדה</a>
         <a href="changelog.html">מה חדש</a>
+      </nav>
+      <nav class="footer-col footer-links" aria-label="מידע">
+        <h2>מידע</h2>
+        <a href="#faq">שאלות</a>
         <a href="privacy.html">פרטיות</a>
         <a href="terms.html">תנאים</a>
+        <a href="#consent" data-consent-open>הגדרות עוגיות</a>
       </nav>
     </div>
+    <div class="container footer-base">
+      <span>&copy; 2026 LangHUD</span>
+      <span>LangHUD by ENJENIUM</span>
+    </div>
   </footer>
+  <div class="consent" id="consent" role="region" aria-label="בחירת עוגיות" hidden>
+    <p>האתר משתמש בעוגיות אנליטיקה. <a href="privacy.html">פרטיות</a></p>
+    <div class="consent-buttons">
+      <button type="button" class="button consent-choice" data-consent="denied">דחייה</button>
+      <button type="button" class="button consent-choice" data-consent="granted">אישור</button>
+    </div>
+  </div>
 </body>
 </html>
