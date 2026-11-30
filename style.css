@@ -256,13 +256,6 @@ code {
   color: var(--promo-star);
 }
 
-.promo-strip a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  white-space: nowrap;
-}
-
 /* Header: logo at the start, section links in the middle, language and Buy at the end. */
 
 .site-header {
