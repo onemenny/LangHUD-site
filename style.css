@@ -1345,6 +1345,12 @@ html[dir="rtl"] .v-speaker {
   border-radius: 7px;
 }
 
+/* Never squeeze the button below its own text: long labels (ru, uk, el) cut the price off. */
+.header-cta,
+.header-cta > * {
+  flex-shrink: 0;
+}
+
 .cta-price {
   padding-inline-start: 10px;
   border-inline-start: 1px solid rgba(255, 255, 255, 0.4);
