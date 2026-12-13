@@ -5,6 +5,44 @@
     <description>LangHUD updates</description>
     <language>en</language>
     <item>
+      <title>LangHUD 0.2.6</title>
+      <pubDate>Sun, 13 Dec 2026 16:49:07 +0000</pubDate>
+      <sparkle:version>706</sparkle:version>
+      <sparkle:shortVersionString>0.2.6</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <description sparkle:format="markdown"><![CDATA[
+### Added
+
+- Auto-correct fixes the short Hebrew words את and תה on their own, as soon as you press Space.
+
+### Fixed
+
+- Clicking into a field on a web page that rebuilds its form shows the language card again.
+- Filling in a web form no longer says the keyboard language in the next field when you did not pause.
+
+- Bulgarian words with б (бил, добре, хляб) are now fixed by auto-correct.
+- With Russian or Ukrainian, auto-correct no longer changes a comma or bracket typed right before an English word.
+- Greek words fixed by auto-correct no longer get an old-style accent (τους, not τοὺς).
+- On macOS 27 the Settings window is centred again, and the menu-bar menu shows its icons.
+
+- In Chrome and Firefox, a search typed on the wrong keyboard right after Cmd-L is now fixed from its first word.
+- In an app you had just opened, the language reminder could stay silent until you switched away and back.
+
+### Changed
+
+- The menu-bar menu has an icon next to each item, and shows only one update item at a time.
+
+### Added
+
+- Typing only digits, like a verification code, no longer brings up the language reminder.
+
+- After a while, LangHUD asks once if you would like to say a word about it, and you can let us quote you on the site.
+
+- The trial-end screen shows how many lines you fixed.
+]]></description>
+      <enclosure url="https://github.com/onemenny/LangHUD-site/releases/download/v0.2.6/LangHUD.dmg" length="5964952" type="application/octet-stream" sparkle:edSignature="yrOUFG0zPy1SYJLez4ixnuYnxD+9x/c+zUY7KrDLKMOgoztiRI8h+BpZza7RiBlNVoS/L3IPnVaywOcqO6mYDw=="/>
+    </item>
+    <item>
       <title>LangHUD 0.2.5</title>
       <pubDate>Mon, 30 Nov 2026 17:20:04 +0000</pubDate>
       <sparkle:version>617</sparkle:version>
