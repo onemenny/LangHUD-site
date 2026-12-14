@@ -48,7 +48,7 @@
     "url": "https://langhud.app/ar/",
     "downloadUrl": "https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg",
     "image": "https://langhud.app/og-image.jpg",
-    "softwareVersion": "0.2.6"
+    "softwareVersion": "0.2.7"
   }
   </script>
   <script src="../site.js"></script>
@@ -97,7 +97,7 @@
             <a class="button button-primary button-buy" id="buy-hero" data-buy href="https://buy.polar.sh/polar_cl_NYMgdDzqyoY5HOzjG1NMYR5UtOABEoy1f4r3j02YFUn" rel="noopener noreferrer">اشترِ LangHUD <span class="buy-sep" aria-hidden="true">&middot;</span> <span class="buy-price">⁦$10⁩</span></a>
             <a class="button button-secondary" href="https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg">نزّل النسخة التجريبية المجانية لمدة 14 يومًا</a>
           </div>
-          <p class="hero-meta">الإصدار <!-- version:start -->0.2.6<!-- version:end --> &middot; macOS 13 أو أحدث &middot; Apple silicon أو Intel</p>
+          <p class="hero-meta">الإصدار <!-- version:start -->0.2.7<!-- version:end --> &middot; macOS 13 أو أحدث &middot; Apple silicon أو Intel</p>
         </div>
 
         <div class="hero-demo" id="live-demo">
@@ -345,40 +345,15 @@
         <div class="release-list" lang="en" dir="ltr">
         <!-- changelog-latest:start -->
     <section class="release">
-      <h3>Version 0.2.6</h3>
-      <p class="release-date"><time datetime="2026-12-13">2026-12-13</time></p>
+      <h3>Version 0.2.7</h3>
+      <p class="release-date"><time datetime="2026-12-14">2026-12-14</time></p>
       <h4>Added</h4>
       <ul>
-        <li>Auto-correct fixes the short Hebrew words את and תה on their own, as soon as you press Space.</li>
+        <li>The spoken language cue stays quiet when you pause and keep typing in the same app. It speaks again after you switch apps or the Mac wakes up. A new switch in Settings &gt; Speak turns this on or off.</li>
       </ul>
       <h4>Fixed</h4>
       <ul>
-        <li>Clicking into a field on a web page that rebuilds its form shows the language card again.</li>
-        <li>Filling in a web form no longer says the keyboard language in the next field when you did not pause.</li>
-      </ul>
-      <ul>
-        <li>Bulgarian words with б (бил, добре, хляб) are now fixed by auto-correct.</li>
-        <li>With Russian or Ukrainian, auto-correct no longer changes a comma or bracket typed right before an English word.</li>
-        <li>Greek words fixed by auto-correct no longer get an old-style accent (τους, not τοὺς).</li>
-        <li>On macOS 27 the Settings window is centred again, and the menu-bar menu shows its icons.</li>
-      </ul>
-      <ul>
-        <li>In Chrome and Firefox, a search typed on the wrong keyboard right after Cmd-L is now fixed from its first word.</li>
-        <li>In an app you had just opened, the language reminder could stay silent until you switched away and back.</li>
-      </ul>
-      <h4>Changed</h4>
-      <ul>
-        <li>The menu-bar menu has an icon next to each item, and shows only one update item at a time.</li>
-      </ul>
-      <h4>Added</h4>
-      <ul>
-        <li>Typing only digits, like a verification code, no longer brings up the language reminder.</li>
-      </ul>
-      <ul>
-        <li>After a while, LangHUD asks once if you would like to say a word about it, and you can let us quote you on the site.</li>
-      </ul>
-      <ul>
-        <li>The trial-end screen shows how many lines you fixed.</li>
+        <li>Auto-correct fixes Bulgarian words such as добре and България also when a Greek or another keyboard is turned on.</li>
       </ul>
     </section>
         <!-- changelog-latest:end -->
