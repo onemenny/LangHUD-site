@@ -153,8 +153,7 @@ body {
 
 p,
 li,
-figcaption,
-.placeholder-banner {
+figcaption {
   text-wrap: pretty;
 }
 
@@ -269,7 +268,7 @@ code {
   color: var(--promo-star);
 }
 
-/* Top block (home page): the holiday strip and the header stick to the top together, the strip
+/* Top block (home page): the launch-price strip and the header stick to the top together, the strip
    above the header. One sticky box, so the header always sits right under the strip whatever height
    the strip wraps to; the header inside it is no longer sticky on its own. */
 
@@ -2044,16 +2043,6 @@ html[dir="rtl"] .v-speaker {
 
 .page li + li {
   margin-block-start: 4px;
-}
-
-.placeholder-banner {
-  margin: 0 0 32px;
-  padding: 14px 18px;
-  border-radius: var(--radius-sm);
-  border: 1px dashed var(--accent);
-  background: var(--accent-soft);
-  color: var(--text);
-  font-size: 15px;
 }
 
 /* Footer: brand, then Product and Info columns, then the maker line. */

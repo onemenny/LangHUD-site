@@ -1,0 +1,35 @@
+# LangHUD
+
+> LangHUD is a macOS menu bar app that fixes text typed on the wrong keyboard layout and tells you which keyboard language is active as you type.
+
+Languages: auto-correct works between English and Hebrew, Russian, Ukrainian, Bulgarian, Greek or Arabic. The hot key converts between the ABC, British, German, French, Hebrew, Russian, Ukrainian, Bulgarian, Greek and Arabic layouts. The site and the app are in English, Hebrew, Russian, Arabic, Ukrainian and Greek.
+
+## What it does
+
+- Auto-correct as you type: type a word on the wrong keyboard and press Space; LangHUD turns it into the word you meant and switches the keyboard. The Mac's own spell checker or built-in word list checks both sides, so real words stay as they are. Press the hot key right after to undo, or Backspace for the newest fix. Terminals and code editors are skipped.
+- One-key fix: select text typed in the wrong layout and press the hot key, or double-tap Shift (on by default; Option or Command can be chosen instead). With nothing selected, the whole line the text cursor is in is converted.
+- Shows the language: a small card at the text cursor names the keyboard language when you start typing, switch apps, click in a text field or come back after a pause.
+- Speaks the language: a spoken cue says "English" or "Hebrew" when you start typing. It can be turned off, and it mutes itself during Focus or Do Not Disturb.
+- Per-app keyboard languages: give each app its own keyboard language; LangHUD switches to it when the app comes to the front.
+
+## Privacy
+
+- No Input Monitoring permission; LangHUD works with the Accessibility permission only.
+- Your text is read on your Mac and never sent anywhere. No analytics and no crash reports in the app.
+- The app sends a license check (license key, activation id, app version) to Polar, asks langhud.app for updates, and sends a feedback report only when you write one and press Send.
+
+## Price
+
+- The HUD card is free. Auto-correct, the hot key and the spoken cue come with a 14-day free trial, then a one-time license.
+- Launch price: $10 until January 31, 2027. From February 1, 2027: $14.99. One-time, no subscription.
+- One license covers up to 3 of your Macs, with free updates through 1.x.
+- Requires macOS 13 Ventura or later, Apple silicon or Intel.
+
+## Links
+
+- [Home page](https://langhud.app/)
+- [Download the 14-day free trial](https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg)
+- [FAQ](https://langhud.app/#faq)
+- [Changelog](https://langhud.app/changelog.html)
+- [Privacy](https://langhud.app/privacy.html)
+- [Terms of use](https://langhud.app/terms.html)

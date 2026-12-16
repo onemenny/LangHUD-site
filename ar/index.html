@@ -41,14 +41,36 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "LangHUD",
-    "description": "تطبيق في شريط القائمة في macOS يعرض لغة لوحة المفاتيح الحالية وينطقها أثناء الكتابة، ويحوّل النص المحدد المكتوب بلغة لوحة المفاتيح الخطأ. يُقرأ النص على جهاز Mac ولا يُرسل إلى أي مكان.",
+    "description": "تطبيق في شريط القائمة في macOS لمن يكتب بأكثر من لغة. يحوّل التصحيح التلقائي الكلمة المكتوبة بلوحة المفاتيح الخطأ إلى الكلمة التي قصدتها عند الضغط على مفتاح المسافة، بين الإنجليزية والعبرية أو الروسية أو الأوكرانية أو البلغارية أو اليونانية أو العربية. يحوّل مفتاح الاختصار أو النقر المزدوج على Shift النص المحدد أو السطر كله. وتُظهر بطاقة عند مؤشر الكتابة وتنبيه صوتي لغة لوحة المفاتيح الحالية. يُقرأ النص على جهاز Mac ولا يُرسل إلى أي مكان.",
     "inLanguage": "ar",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "macOS 13 أو أحدث",
     "url": "https://langhud.app/ar/",
     "downloadUrl": "https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg",
     "image": "https://langhud.app/og-image.jpg",
-    "softwareVersion": "0.2.7"
+    "offers": [
+      {"@type": "Offer", "price": "10.00", "priceCurrency": "USD", "priceValidUntil": "2027-01-31", "url": "https://langhud.app/ar/#pricing"},
+      {"@type": "Offer", "price": "14.99", "priceCurrency": "USD", "validFrom": "2027-02-01", "url": "https://langhud.app/ar/#pricing"}
+    ],
+    "softwareVersion": "0.2.8"
+  }
+  </script>
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "ar",
+    "mainEntity": [
+      {"@type": "Question", "name": "هل يحتاج LangHUD إلى إذن مراقبة الإدخال؟ هل هو برنامج تسجيل مفاتيح؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، ولا. لا يطلب LangHUD إذن مراقبة الإدخال (Input Monitoring) الذي تحتاجه برامج تسجيل المفاتيح، بل يعمل بإذن تسهيلات الاستخدام فقط. عندما يكون التصحيح التلقائي مفعّلًا، يحتفظ في الذاكرة بالكلمة التي تكتبها والكلمات القليلة التي قبلها، وبالكلمات التي استبدلها التصحيح لمدة تصل إلى دقيقة كي تتمكن من التراجع. لا يُخزَّن شيء: هذه المفاتيح والكلمات لا تُكتب أبدًا على القرص ولا تُسجَّل ولا تُرسل. الشيء الوحيد المحفوظ على جهاز Mac هو قائمة الكلمات التي طلبت منه ألا يصحّحها أبدًا."}},
+      {"@type": "Question", "name": "ماذا يرسل LangHUD عبر الإنترنت؟", "acceptedAnswer": {"@type": "Answer", "text": "لا تُرسل كتابتك ولا نصك ولا التطبيقات التي تستخدمها أبدًا. يرسل LangHUD فحص الترخيص (مفتاح الترخيص، ومعرّف التفعيل، وإصدار التطبيق)، ويطلب التحديثات من langhud.app، ولا يرسل تقرير ملاحظات إلا عندما تكتبه وتضغط Send. لا حساب، ولا تحليلات، ولا تقارير أعطال."}},
+      {"@type": "Question", "name": "هل يصحّح تلقائيًا الكلمات المكتوبة باللغة الخطأ أثناء الكتابة؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. اكتب كلمة بلوحة المفاتيح الخطأ واضغط مسافة: تصبح الكلمة التي قصدتها، وتتبدّل لوحة المفاتيح. يتحقق macOS من الجهتين بمدقّقه الإملائي أو بقائمة كلماته المدمجة، فتبقى الكلمات الحقيقية المعروفة كما هي. اضغط مفتاح الاختصار فورًا بعد ذلك للتراجع، أو مفتاح الحذف للتراجع عن أحدث تصحيح. ويتجاوز التطبيقُ الطرفيات ومحررات الشيفرة."}},
+      {"@type": "Question", "name": "ما اللغات وتخطيطات لوحة المفاتيح التي يعمل معها؟", "acceptedAnswer": {"@type": "Answer", "text": "يعمل التصحيح التلقائي بين الإنجليزية وبين العبرية أو الروسية أو الأوكرانية أو البلغارية أو اليونانية أو العربية. ويحوّل مفتاح الاختصار بين تخطيطات ABC والأوكرانية واليونانية والبلغارية والألمانية والفرنسية والبريطانية والعبرية والروسية والعربية."}},
+      {"@type": "Question", "name": "لماذا يحتاج إلى إذن تسهيلات الاستخدام؟", "acceptedAnswer": {"@type": "Answer", "text": "لا يسمح macOS لتطبيق بمعرفة حقل النص الذي أنت فيه، واستبدال النص فيه، إلا عبر تسهيلات الاستخدام. يشرح LangHUD ذلك عند التشغيل الأول ويفتح لك الصفحة الصحيحة في إعدادات النظام."}},
+      {"@type": "Question", "name": "هل يمكنني إيقاف الصوت؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. للصوت والبطاقة ومفتاح الاختصار مفتاح تشغيل خاص بكل منها. ويصمت الصوت تلقائيًا أثناء تفعيل التركيز أو عدم الإزعاج، وبند واحد في القائمة يكتمه أثناء اجتماع."}},
+      {"@type": "Question", "name": "هل يعمل في كل التطبيقات؟", "acceptedAnswer": {"@type": "Answer", "text": "في معظم التطبيقات، نعم، بما فيها تطبيقات المحادثة والمتصفحات وPages وKeynote وNumbers. بعض التطبيقات القليلة ترسم نصها بطريقة لا يستطيع macOS وصفها للتطبيقات الأخرى، ويذكر LangHUD ما يعرفه منها في نافذة القيود المعروفة."}},
+      {"@type": "Question", "name": "ما أجهزة Mac المدعومة؟", "acceptedAnswer": {"@type": "Answer", "text": "أي جهاز Mac، بمعالج Apple silicon أو Intel، يعمل بنظام macOS 13 Ventura أو أحدث، مع تفعيل لغتين أو أكثر للوحة المفاتيح."}},
+      {"@type": "Question", "name": "كم يكلف؟", "acceptedAnswer": {"@type": "Answer", "text": "الـ HUD مجاني. الصوت والتصحيحات متاحة بتجربة لمدة 14 يومًا، ثم ⁦$10⁩ مرة واحدة. ترخيص واحد يغطي حتى 3 من أجهزة Mac الخاصة بك، مع تحديثات مجانية طوال الإصدار ⁦1.x⁩."}}
+    ]
   }
   </script>
   <script src="../site.js"></script>
@@ -56,7 +78,7 @@
 </head>
 <body>
   <div class="site-top">
-  <p class="promo-strip"><span class="promo-spark" aria-hidden="true"></span><span>سعر الأعياد: ⁦$10⁩ · ابتداءً من ⁦1⁩ فبراير: ⁦$14.99⁩</span><span class="promo-spark" aria-hidden="true"></span></p>
+  <p class="promo-strip"><span class="promo-spark" aria-hidden="true"></span><span>سعر الإطلاق: ⁦$10⁩ · ابتداءً من ⁦1⁩ فبراير: ⁦$14.99⁩</span><span class="promo-spark" aria-hidden="true"></span></p>
   <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
   <header class="site-header">
     <div class="container">
@@ -97,7 +119,7 @@
             <a class="button button-primary button-buy" id="buy-hero" data-buy href="https://buy.polar.sh/polar_cl_NYMgdDzqyoY5HOzjG1NMYR5UtOABEoy1f4r3j02YFUn" rel="noopener noreferrer">اشترِ LangHUD <span class="buy-sep" aria-hidden="true">&middot;</span> <span class="buy-price">⁦$10⁩</span></a>
             <a class="button button-secondary" href="https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg">نزّل النسخة التجريبية المجانية لمدة 14 يومًا</a>
           </div>
-          <p class="hero-meta">الإصدار <!-- version:start -->0.2.7<!-- version:end --> &middot; macOS 13 أو أحدث &middot; Apple silicon أو Intel</p>
+          <p class="hero-meta">الإصدار <!-- version:start -->0.2.8<!-- version:end --> &middot; macOS 13 أو أحدث &middot; Apple silicon أو Intel</p>
         </div>
 
         <div class="hero-demo" id="live-demo">
@@ -158,7 +180,7 @@
           <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">02 /</span> اختصار لوحة المفاتيح</p><h3>مفتاح واحد يصحّح السطر كله</h3><p>اضغط مفتاح الاختصار فيُحوَّل السطر، حتى السطر المختلط.</p><div class="card-visual v-line" aria-hidden="true"><div class="mini-field"><span dir="ltr">Hi lvpfh</span></div><span class="keycap">اختصارك</span><div class="mini-field is-fixed"><span dir="ltr">Hi مرحبا</span></div></div></li>
           <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">03 /</span> بطاقة اللغة</p><h3>ترى لغتك عندما تبدأ الكتابة</h3><p>بطاقة صغيرة بجوار مؤشر النص تعرض لغة لوحة المفاتيح عندما تبدأ الكتابة أو تنتقل بين التطبيقات أو تعود بعد توقف، فتنتبه قبل أن تكتب سطرًا من الرموز بلا معنى.</p><div class="card-visual v-card" aria-hidden="true"><div class="mini-field v-field-big"><span dir="auto">مرحبا</span><i class="v-caret"></i><span class="mini-hud"><b>ع</b>العربية</span></div></div></li>
           <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">04 /</span> الصوت</p><h3>وتسمعها أيضًا</h3><p>صوت قصير يقول «English» أو «Hebrew» عندما تبدأ الكتابة، فتعرف اللغة دون أن تنظر.</p><div class="card-visual v-sound" aria-hidden="true"><svg class="v-speaker" viewBox="0 0 48 48"><path class="fill" d="M8 19h7l10-8v26l-10-8H8z"/><path d="M31 18a8 8 0 0 1 0 12M35.5 13.5a14.5 14.5 0 0 1 0 21"/></svg><span class="bubble">العربية</span></div></li>
-          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">05 /</span> كل تطبيق</p><h3>لكل تطبيق لوحة مفاتيحه</h3><p>اختر لكل تطبيق لغة لوحة مفاتيح خاصة به، وسيتحوّل إليها LangHUD عندما يصبح التطبيق في المقدمة.</p><div class="card-visual v-apps" aria-hidden="true"><span class="mini-win"><i></i><b>EN</b></span><span class="mini-win"><i></i><b>עב</b></span><span class="mini-win"><i></i><b>RU</b></span></div></li>
+          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">05 /</span> لكل تطبيق</p><h3>لكل تطبيق لوحة مفاتيحه</h3><p>اختر لكل تطبيق لغة لوحة مفاتيح خاصة به، وسيتحوّل إليها LangHUD عندما يصبح التطبيق في المقدمة.</p><div class="card-visual v-apps" aria-hidden="true"><span class="mini-win"><i></i><b>EN</b></span><span class="mini-win"><i></i><b>עב</b></span><span class="mini-win"><i></i><b>RU</b></span></div></li>
           <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">06 /</span> الخصوصية</p><h3>دون إذن مراقبة الإدخال</h3><p>يعمل LangHUD بإذن تسهيلات الاستخدام فقط، دون تحليلات ولا تقارير أعطال، ونصك لا يغادر جهاز Mac أبدًا.</p><div class="card-visual v-privacy" aria-hidden="true"><svg class="v-mac" viewBox="0 0 64 48"><path d="M10 34V9a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v25M4 39h56"/><rect class="fill" x="26" y="18" width="12" height="10" rx="2"/><path d="M28.5 18v-3a3.5 3.5 0 0 1 7 0v3"/></svg><ul class="mini-settings"><li><span>تسهيلات الاستخدام</span><i class="toggle is-on"></i></li><li><span>مراقبة الإدخال</span><i class="toggle"></i></li></ul></div></li>
         </ol>
       </div>
@@ -208,7 +230,7 @@
         </header>
         <figure class="story-card">
           <blockquote><p>لا أنظر أبدًا إلى الشاشة وأنا أكتب. فكنت أُنهي سطرًا كاملًا، ثم أرفع عينيّ فأجد كلامًا غير مفهوم: كانت لوحة المفاتيح على اللغة الأخرى. أحذف كل شيء، أبدّل اللغة، وأكتب من جديد. أحيانًا كانت مجرد كلمتين، ومع ذلك كان الأمر يُجنّنني. لذلك صنعتُ LangHUD. انحلّت المشكلة.</p></blockquote>
-          <figcaption><img src="../icon.png" alt="" width="40" height="40"><span>— ميني، صانع LangHUD</span></figcaption>
+          <figcaption><img src="../icon.png" alt="" width="40" height="40"><span>ميني، صانع LangHUD</span></figcaption>
         </figure>
       </div>
     </section>
@@ -253,10 +275,10 @@
           <h2><span class="title-a">سعر واحد</span> <span class="title-b">بلا اشتراك!</span></h2>
         </header>
         <div class="card pricing-card">
-          <p class="price-badge">سعر الأعياد</p>
+          <p class="price-badge">سعر الإطلاق</p>
           <p class="price-name">LangHUD</p>
           <p class="price-amount"><bdi dir="ltr">⁦$10⁩</bdi> <small>مرة واحدة</small></p>
-          <p class="price-line">سعر الأعياد: ⁦$10⁩. ابتداءً من ⁦1⁩ فبراير: ⁦$14.99⁩.</p>
+          <p class="price-line">سعر الإطلاق: ⁦$10⁩. ابتداءً من ⁦1⁩ فبراير: ⁦$14.99⁩.</p>
           <p class="section-lead price-lead">الـ HUD مجاني، دائمًا. يحتاج الصوت والتصحيحات إلى ترخيص بعد تجربة لمدة 14 يومًا: ⁦$10⁩ مرة واحدة، وترخيص واحد يغطي حتى 3 من أجهزة Mac الخاصة بك.</p>
           <ul class="checks">
             <li>تصحيح تلقائي أثناء الكتابة</li>
@@ -345,15 +367,21 @@
         <div class="release-list" lang="en" dir="ltr">
         <!-- changelog-latest:start -->
     <section class="release">
-      <h3>Version 0.2.7</h3>
-      <p class="release-date"><time datetime="2026-12-14">2026-12-14</time></p>
+      <h3>Version 0.2.8</h3>
+      <p class="release-date"><time datetime="2026-12-16">2026-12-16</time></p>
       <h4>Added</h4>
       <ul>
-        <li>The spoken language cue stays quiet when you pause and keep typing in the same app. It speaks again after you switch apps or the Mac wakes up. A new switch in Settings &gt; Speak turns this on or off.</li>
+        <li>Auto-correct leaves your own name alone: your Mac account name is on the "Never fix these words" list from the start.</li>
+        <li>A button ("Add a contact…") in Settings &gt; Auto-correct adds the names, company, address and e-mail words from a contact card you pick, so auto-correct does not touch them.</li>
       </ul>
-      <h4>Fixed</h4>
+      <h4>Changed</h4>
       <ul>
-        <li>Auto-correct fixes Bulgarian words such as добре and България also when a Greek or another keyboard is turned on.</li>
+        <li>The License tab shows a green check when LangHUD is licensed, with nothing else to fill in.</li>
+        <li>The download site has full terms of use in all six languages.</li>
+        <li>The feedback form shows clearly when a report is sending, sent (green check) or failed. After sending it comes to the front and closes itself after a short countdown.</li>
+        <li>Settings &gt; Speak: the "stay quiet in the same app" option and the HUD tab's "follow the caret" option are now checkboxes like their neighbours.</li>
+        <li>The "English → Hebrew" card after a fix now uses the color you picked for the language it switches to.</li>
+        <li>The download site calls the $10 price the launch price.</li>
       </ul>
     </section>
         <!-- changelog-latest:end -->
@@ -374,7 +402,7 @@
           </div>
           <p class="cta-hint">يطلب LangHUD إذن تسهيلات الاستخدام عند التشغيل الأول، ويشرح السبب.</p>
         </div>
-        <p class="cta-privacy">خاص من الأساس: يُقرأ نصك على جهاز Mac ولا يُرسل إلى أي مكان. ليس برنامج تسجيل مفاتيح.</p>
+        <p class="cta-privacy">خاص من الأساس: يُقرأ نصك على جهاز Mac ولا يُرسل إلى أي مكان.</p>
       </div>
     </section>
   </main>

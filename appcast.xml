@@ -5,6 +5,29 @@
     <description>LangHUD updates</description>
     <language>en</language>
     <item>
+      <title>LangHUD 0.2.8</title>
+      <pubDate>Wed, 16 Dec 2026 17:00:12 +0000</pubDate>
+      <sparkle:version>786</sparkle:version>
+      <sparkle:shortVersionString>0.2.8</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <description sparkle:format="markdown"><![CDATA[
+### Added
+
+- Auto-correct leaves your own name alone: your Mac account name is on the "Never fix these words" list from the start.
+- A button ("Add a contact…") in Settings > Auto-correct adds the names, company, address and e-mail words from a contact card you pick, so auto-correct does not touch them.
+
+### Changed
+
+- The License tab shows a green check when LangHUD is licensed, with nothing else to fill in.
+- The download site has full terms of use in all six languages.
+- The feedback form shows clearly when a report is sending, sent (green check) or failed. After sending it comes to the front and closes itself after a short countdown.
+- Settings > Speak: the "stay quiet in the same app" option and the HUD tab's "follow the caret" option are now checkboxes like their neighbours.
+- The "English → Hebrew" card after a fix now uses the color you picked for the language it switches to.
+- The download site calls the $10 price the launch price.
+]]></description>
+      <enclosure url="https://github.com/onemenny/LangHUD-site/releases/download/v0.2.8/LangHUD.dmg" length="6086539" type="application/octet-stream" sparkle:edSignature="E2ZFlCogI6i2Dp+DUbGpF8EWCA6eE4rWgcCka+D3p+Kdlxz0FhafEnDlDAyhBertTmY2F7Qv2ipReSDs8/3/DQ=="/>
+    </item>
+    <item>
       <title>LangHUD 0.2.7</title>
       <pubDate>Mon, 14 Dec 2026 21:28:14 +0000</pubDate>
       <sparkle:version>746</sparkle:version>

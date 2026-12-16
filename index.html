@@ -41,14 +41,36 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "LangHUD",
-    "description": "A macOS menu bar app that shows and speaks the active keyboard language as you type, and converts selected text typed in the wrong keyboard language. Text is read on your Mac and never sent anywhere.",
+    "description": "A macOS menu bar app for people who type in more than one language. Auto-correct turns a word typed on the wrong keyboard into the word you meant when you press Space, between English and Hebrew, Russian, Ukrainian, Bulgarian, Greek or Arabic. A hot key or a double tap of Shift converts the selected text or the whole line. A card at the text cursor and a spoken cue name the active keyboard language. Text is read on your Mac and never sent anywhere.",
     "inLanguage": "en",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "macOS 13 or later",
     "url": "https://langhud.app/",
     "downloadUrl": "https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg",
     "image": "https://langhud.app/og-image.jpg",
-    "softwareVersion": "0.2.7"
+    "offers": [
+      {"@type": "Offer", "price": "10.00", "priceCurrency": "USD", "priceValidUntil": "2027-01-31", "url": "https://langhud.app/#pricing"},
+      {"@type": "Offer", "price": "14.99", "priceCurrency": "USD", "validFrom": "2027-02-01", "url": "https://langhud.app/#pricing"}
+    ],
+    "softwareVersion": "0.2.8"
+  }
+  </script>
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+      {"@type": "Question", "name": "Does LangHUD need Input Monitoring? Is it a keylogger?", "acceptedAnswer": {"@type": "Answer", "text": "No and no. LangHUD does not ask for the Input Monitoring permission that keyloggers need; it works with Accessibility only. While auto-correct is on, it keeps the word you are typing and the few words before it in memory, plus the words a fix replaced for up to a minute so you can undo. Nothing is stored: those keys and words are never written to disk, logged or sent. The one thing kept on your Mac is the list of words you told it never to fix."}},
+      {"@type": "Question", "name": "What does LangHUD send over the internet?", "acceptedAnswer": {"@type": "Answer", "text": "Your typing, your text and the apps you use are never sent. LangHUD sends a license check (license key, activation id, app version), asks langhud.app for updates, and sends a feedback report only when you write one and press Send. No account, no analytics, no crash reports."}},
+      {"@type": "Question", "name": "Does it autocorrect words typed in the wrong language as I type?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type a word on the wrong keyboard and press Space: it becomes the word you meant, and the keyboard switches. macOS checks both sides with its spell checker or built-in word list, so recognized real words stay as they are. Press the hot key right after to undo, or Backspace for the newest fix. Terminals and code editors are skipped."}},
+      {"@type": "Question", "name": "Which languages and keyboard layouts does it work with?", "acceptedAnswer": {"@type": "Answer", "text": "Auto-correct works between English and Hebrew, Russian, Ukrainian, Bulgarian, Greek or Arabic. The hot key converts between ABC, Ukrainian, Greek, Bulgarian, German, French, British, Hebrew, Russian and Arabic layouts."}},
+      {"@type": "Question", "name": "Why does it need the Accessibility permission?", "acceptedAnswer": {"@type": "Answer", "text": "macOS lets an app see which text field you are in, and replace text in it, only with Accessibility. LangHUD explains this on first launch and opens the right page of System Settings for you."}},
+      {"@type": "Question", "name": "Can I turn the voice off?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The voice, the card and the hot key each have their own switch. The voice also mutes itself while a Focus or Do Not Disturb is on, and one menu item mutes it for a meeting."}},
+      {"@type": "Question", "name": "Does it work in every app?", "acceptedAnswer": {"@type": "Answer", "text": "In most apps, yes, including chat apps, browsers, Pages, Keynote and Numbers. A few apps draw their own text in a way macOS cannot describe to other apps; LangHUD lists the ones it knows about in its Known Limitations window."}},
+      {"@type": "Question", "name": "Which Macs are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Any Mac, Apple silicon or Intel, running macOS 13 Ventura or later, with two or more keyboard languages turned on."}},
+      {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The HUD is free. The voice and the fixes come with a 14-day trial, then $10 one-time. One license covers up to 3 of your Macs, with free updates through 1.x."}}
+    ]
   }
   </script>
   <script src="site.js"></script>
@@ -56,7 +78,7 @@
 </head>
 <body>
   <div class="site-top">
-  <p class="promo-strip"><span class="promo-spark" aria-hidden="true"></span><span>Holiday price $10 · $14.99 starting February 1</span><span class="promo-spark" aria-hidden="true"></span></p>
+  <p class="promo-strip"><span class="promo-spark" aria-hidden="true"></span><span>Launch price $10 · $14.99 starting February 1</span><span class="promo-spark" aria-hidden="true"></span></p>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container">
@@ -97,7 +119,7 @@
             <a class="button button-primary button-buy" id="buy-hero" data-buy href="https://buy.polar.sh/polar_cl_NYMgdDzqyoY5HOzjG1NMYR5UtOABEoy1f4r3j02YFUn" rel="noopener noreferrer">Buy LangHUD <span class="buy-sep" aria-hidden="true">&middot;</span> <span class="buy-price">$10</span></a>
             <a class="button button-secondary" href="https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg">Download 14-day free trial</a>
           </div>
-          <p class="hero-meta">Version <!-- version:start -->0.2.7<!-- version:end --> &middot; macOS 13 or later &middot; Apple silicon or Intel</p>
+          <p class="hero-meta">Version <!-- version:start -->0.2.8<!-- version:end --> &middot; macOS 13 or later &middot; Apple silicon or Intel</p>
         </div>
 
         <div class="hero-demo" id="live-demo">
@@ -158,7 +180,7 @@
           <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">02 /</span> Shortcut</p><h3>One key fixes the whole line</h3><p>Press the hot key and the line is converted, even a mixed one.</p><div class="card-visual v-line" aria-hidden="true"><div class="mini-field"><span dir="ltr">Hi akuo</span></div><span class="keycap">Your shortcut</span><div class="mini-field is-fixed"><span dir="ltr">Hi שלום</span></div></div></li>
           <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">03 /</span> Language card</p><h3>See your language as you start typing</h3><p>A small card next to your text cursor shows the keyboard language when you start typing, switch apps or come back after a pause, so you notice before you type a line of gibberish.</p><div class="card-visual v-card" aria-hidden="true"><div class="mini-field v-field-big"><span dir="auto">Hello</span><i class="v-caret"></i><span class="mini-hud"><b>EN</b>English</span></div></div></li>
           <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">04 /</span> Sound</p><h3>Hear it, too</h3><p>A short voice says &quot;English&quot; or &quot;Hebrew&quot; when you start typing, so you know without looking.</p><div class="card-visual v-sound" aria-hidden="true"><svg class="v-speaker" viewBox="0 0 48 48"><path class="fill" d="M8 19h7l10-8v26l-10-8H8z"/><path d="M31 18a8 8 0 0 1 0 12M35.5 13.5a14.5 14.5 0 0 1 0 21"/></svg><span class="bubble">English</span></div></li>
-          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">05 /</span> Every app</p><h3>Every app, its own keyboard</h3><p>Give each app its own keyboard language, and LangHUD switches to it when the app comes to the front.</p><div class="card-visual v-apps" aria-hidden="true"><span class="mini-win"><i></i><b>EN</b></span><span class="mini-win"><i></i><b>עב</b></span><span class="mini-win"><i></i><b>RU</b></span></div></li>
+          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">05 /</span> Per app</p><h3>Every app, its own keyboard</h3><p>Give each app its own keyboard language, and LangHUD switches to it when the app comes to the front.</p><div class="card-visual v-apps" aria-hidden="true"><span class="mini-win"><i></i><b>EN</b></span><span class="mini-win"><i></i><b>עב</b></span><span class="mini-win"><i></i><b>RU</b></span></div></li>
           <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">06 /</span> Privacy</p><h3>No Input Monitoring permission</h3><p>LangHUD works with Accessibility only, with no analytics or crash reports, and your text never leaves your Mac.</p><div class="card-visual v-privacy" aria-hidden="true"><svg class="v-mac" viewBox="0 0 64 48"><path d="M10 34V9a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v25M4 39h56"/><rect class="fill" x="26" y="18" width="12" height="10" rx="2"/><path d="M28.5 18v-3a3.5 3.5 0 0 1 7 0v3"/></svg><ul class="mini-settings"><li><span>Accessibility</span><i class="toggle is-on"></i></li><li><span>Input Monitoring</span><i class="toggle"></i></li></ul></div></li>
         </ol>
       </div>
@@ -208,7 +230,7 @@
         </header>
         <figure class="story-card">
           <blockquote><p>I never look at the screen when I type. So I&#39;d finish a whole line, look up, and find gibberish: the keyboard was on the other language. Delete it all, switch, type it again. Sometimes it was just two words, and it still drove me crazy. So I built LangHUD. Problem solved.</p></blockquote>
-          <figcaption><img src="icon.png" alt="" width="40" height="40"><span>— Menny, maker of LangHUD</span></figcaption>
+          <figcaption><img src="icon.png" alt="" width="40" height="40"><span>Menny, maker of LangHUD</span></figcaption>
         </figure>
       </div>
     </section>
@@ -253,10 +275,10 @@
           <h2><span class="title-a">One price</span> <span class="title-b">No subscription!</span></h2>
         </header>
         <div class="card pricing-card">
-          <p class="price-badge">Holiday price</p>
+          <p class="price-badge">Launch price</p>
           <p class="price-name">LangHUD</p>
           <p class="price-amount"><bdi dir="ltr">$10</bdi> <small>one-time</small></p>
-          <p class="price-line">Holiday price: $10. Starting February 1: $14.99.</p>
+          <p class="price-line">Launch price: $10. Starting February 1: $14.99.</p>
           <p class="section-lead price-lead">The HUD is free, always. The voice and the fixes need a license after the 14-day trial: $10 one-time, one license for up to 3 of your Macs.</p>
           <ul class="checks">
             <li>Auto-correct as you type</li>
@@ -345,15 +367,21 @@
         <div class="release-list" lang="en" dir="ltr">
         <!-- changelog-latest:start -->
     <section class="release">
-      <h3>Version 0.2.7</h3>
-      <p class="release-date"><time datetime="2026-12-14">2026-12-14</time></p>
+      <h3>Version 0.2.8</h3>
+      <p class="release-date"><time datetime="2026-12-16">2026-12-16</time></p>
       <h4>Added</h4>
       <ul>
-        <li>The spoken language cue stays quiet when you pause and keep typing in the same app. It speaks again after you switch apps or the Mac wakes up. A new switch in Settings &gt; Speak turns this on or off.</li>
+        <li>Auto-correct leaves your own name alone: your Mac account name is on the "Never fix these words" list from the start.</li>
+        <li>A button ("Add a contact…") in Settings &gt; Auto-correct adds the names, company, address and e-mail words from a contact card you pick, so auto-correct does not touch them.</li>
       </ul>
-      <h4>Fixed</h4>
+      <h4>Changed</h4>
       <ul>
-        <li>Auto-correct fixes Bulgarian words such as добре and България also when a Greek or another keyboard is turned on.</li>
+        <li>The License tab shows a green check when LangHUD is licensed, with nothing else to fill in.</li>
+        <li>The download site has full terms of use in all six languages.</li>
+        <li>The feedback form shows clearly when a report is sending, sent (green check) or failed. After sending it comes to the front and closes itself after a short countdown.</li>
+        <li>Settings &gt; Speak: the "stay quiet in the same app" option and the HUD tab's "follow the caret" option are now checkboxes like their neighbours.</li>
+        <li>The "English → Hebrew" card after a fix now uses the color you picked for the language it switches to.</li>
+        <li>The download site calls the $10 price the launch price.</li>
       </ul>
     </section>
         <!-- changelog-latest:end -->
@@ -374,7 +402,7 @@
           </div>
           <p class="cta-hint">LangHUD asks for Accessibility on first launch; it explains why.</p>
         </div>
-        <p class="cta-privacy">Private by design: your text is read on your Mac and never sent anywhere. Not a keylogger.</p>
+        <p class="cta-privacy">Private by design: your text is read on your Mac and never sent anywhere.</p>
       </div>
     </section>
   </main>

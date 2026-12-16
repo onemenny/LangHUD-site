@@ -41,14 +41,36 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "LangHUD",
-    "description": "Застосунок у рядку меню macOS: показує й озвучує мову клавіатури, коли ви друкуєте, і конвертує виділений текст, набраний не в тій розкладці. Текст читається на вашому Mac і ніколи нікуди не надсилається.",
+    "description": "Застосунок у рядку меню macOS для тих, хто друкує кількома мовами. Автовиправлення після пробілу перетворює слово, набране не в тій розкладці, на слово, яке ви мали на увазі: між англійською та івритом, російською, українською, болгарською, грецькою або арабською. Гаряча клавіша або подвійне натискання Shift конвертує виділений текст або весь рядок. Картка біля текстового курсора й озвучення називають поточну мову клавіатури. Текст читається на вашому Mac і ніколи нікуди не надсилається.",
     "inLanguage": "uk",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "macOS 13 або новіша",
     "url": "https://langhud.app/uk/",
     "downloadUrl": "https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg",
     "image": "https://langhud.app/og-image.jpg",
-    "softwareVersion": "0.2.7"
+    "offers": [
+      {"@type": "Offer", "price": "10.00", "priceCurrency": "USD", "priceValidUntil": "2027-01-31", "url": "https://langhud.app/uk/#pricing"},
+      {"@type": "Offer", "price": "14.99", "priceCurrency": "USD", "validFrom": "2027-02-01", "url": "https://langhud.app/uk/#pricing"}
+    ],
+    "softwareVersion": "0.2.8"
+  }
+  </script>
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "uk",
+    "mainEntity": [
+      {"@type": "Question", "name": "Чи потрібен LangHUD дозвіл «Контроль вводу»? Це кейлогер?", "acceptedAnswer": {"@type": "Answer", "text": "Ні й ні. LangHUD не просить дозволу «Контроль вводу» (Input Monitoring), який потрібен кейлогерам; він працює лише з Доступністю. Коли ввімкнено автовиправлення, він тримає в пам’яті слово, яке ви друкуєте, і кілька слів перед ним, а також слова, які замінило виправлення, щонайбільше хвилину, щоб ви могли його скасувати. Нічого не зберігається: ці клавіші й слова ніколи не записуються на диск, у журнал і нікуди не надсилаються. Єдине, що зберігається на вашому Mac, — список слів, які ви попросили ніколи не виправляти."}},
+      {"@type": "Question", "name": "Що LangHUD надсилає в інтернет?", "acceptedAnswer": {"@type": "Answer", "text": "Те, що ви набираєте, ваш текст і застосунки, якими ви користуєтеся, ніколи не надсилаються. LangHUD надсилає перевірку ліцензії (ключ ліцензії, ідентифікатор активації, версію застосунку), запитує в langhud.app оновлення й надсилає відгук лише тоді, коли ви його написали й натиснули Send. Без облікового запису, без аналітики, без звітів про збої."}},
+      {"@type": "Question", "name": "Чи виправляє він слова, набрані не тією мовою, просто під час друку?", "acceptedAnswer": {"@type": "Answer", "text": "Так. Наберіть слово не в тій розкладці й натисніть Пробіл: воно стане тим словом, яке ви хотіли написати, а розкладка перемкнеться. macOS перевіряє обидва варіанти своєю перевіркою правопису або вбудованим списком слів, тож розпізнані справжні слова лишаються як є. Щоб скасувати, одразу натисніть гарячу клавішу, а для останнього виправлення — Backspace. Термінали й редактори коду пропускаються."}},
+      {"@type": "Question", "name": "З якими мовами й розкладками клавіатури він працює?", "acceptedAnswer": {"@type": "Answer", "text": "Автовиправлення працює між англійською та івритом, російською, українською, болгарською, грецькою чи арабською. Гаряча клавіша перетворює текст між такими розкладками: ABC, українська, грецька, болгарська, німецька, французька, британська, іврит, російська та арабська."}},
+      {"@type": "Question", "name": "Навіщо йому Доступність?", "acceptedAnswer": {"@type": "Answer", "text": "macOS дозволяє застосунку бачити, в якому текстовому полі ви перебуваєте, і замінювати в ньому текст лише через Доступність. LangHUD пояснює це під час першого запуску й сам відкриває потрібний розділ Системних параметрів."}},
+      {"@type": "Question", "name": "Чи можна вимкнути голос?", "acceptedAnswer": {"@type": "Answer", "text": "Так. Голос, картка й гаряча клавіша мають окремі перемикачі. Крім того, голос сам вимикається, коли ввімкнено Зосередження або «Не турбувати», а один пункт меню вимикає його на час зустрічі."}},
+      {"@type": "Question", "name": "Чи працює він в усіх застосунках?", "acceptedAnswer": {"@type": "Answer", "text": "У більшості — так, зокрема в месенджерах, браузерах, Pages, Keynote і Numbers. Кілька застосунків самі малюють текст так, що macOS не може описати його іншим застосункам; LangHUD перелічує ті з них, які знає, у вікні «Відомі обмеження»."}},
+      {"@type": "Question", "name": "Які Mac підтримуються?", "acceptedAnswer": {"@type": "Answer", "text": "Будь-який Mac, Apple silicon або Intel, з macOS 13 Ventura або новішою та щонайменше двома ввімкненими мовами клавіатури."}},
+      {"@type": "Question", "name": "Скільки це коштує?", "acceptedAnswer": {"@type": "Answer", "text": "HUD безкоштовний. Голос і виправлення можна пробувати 14 днів, далі — $10 одноразово. Одна ліцензія покриває до 3 ваших Mac і включає безкоштовні оновлення всіх версій 1.x."}}
+    ]
   }
   </script>
   <script src="../site.js"></script>
@@ -56,7 +78,7 @@
 </head>
 <body>
   <div class="site-top">
-  <p class="promo-strip"><span class="promo-spark" aria-hidden="true"></span><span>Святкова ціна $10 · $14.99 з 1 лютого</span><span class="promo-spark" aria-hidden="true"></span></p>
+  <p class="promo-strip"><span class="promo-spark" aria-hidden="true"></span><span>Ціна запуску $10 · $14.99 з 1 лютого</span><span class="promo-spark" aria-hidden="true"></span></p>
   <a class="skip-link" href="#main">Перейти до вмісту</a>
   <header class="site-header">
     <div class="container">
@@ -97,7 +119,7 @@
             <a class="button button-primary button-buy" id="buy-hero" data-buy href="https://buy.polar.sh/polar_cl_NYMgdDzqyoY5HOzjG1NMYR5UtOABEoy1f4r3j02YFUn" rel="noopener noreferrer">Купити LangHUD <span class="buy-sep" aria-hidden="true">&middot;</span> <span class="buy-price">$10</span></a>
             <a class="button button-secondary" href="https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg">Завантажити безкоштовну пробну версію на 14 днів</a>
           </div>
-          <p class="hero-meta">Версія <!-- version:start -->0.2.7<!-- version:end --> &middot; macOS 13 або новіша &middot; Apple silicon або Intel</p>
+          <p class="hero-meta">Версія <!-- version:start -->0.2.8<!-- version:end --> &middot; macOS 13 або новіша &middot; Apple silicon або Intel</p>
         </div>
 
         <div class="hero-demo" id="live-demo">
@@ -158,7 +180,7 @@
           <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">02 /</span> Сполучення клавіш</p><h3>Одна клавіша виправляє весь рядок</h3><p>Натисніть гарячу клавішу, і рядок буде перетворено, навіть змішаний.</p><div class="card-visual v-line" aria-hidden="true"><div class="mini-field"><span dir="ltr">Hi ghbdsn</span></div><span class="keycap">Ваше сполучення</span><div class="mini-field is-fixed"><span dir="ltr">Hi привіт</span></div></div></li>
           <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">03 /</span> Картка мови</p><h3>Бачите мову, щойно починаєте друкувати</h3><p>Невелика картка біля текстового курсора показує мову клавіатури, коли ви починаєте друкувати, перемикаєте застосунки чи повертаєтеся після перерви, тож ви помітите це раніше, ніж наберете цілий рядок абракадабри.</p><div class="card-visual v-card" aria-hidden="true"><div class="mini-field v-field-big"><span dir="auto">Привіт</span><i class="v-caret"></i><span class="mini-hud"><b>UK</b>Українська</span></div></div></li>
           <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">04 /</span> Звук</p><h3>А ще чуєте її</h3><p>Короткий голос каже «English» чи «Hebrew», коли ви починаєте друкувати, тож ви знаєте мову, навіть не дивлячись.</p><div class="card-visual v-sound" aria-hidden="true"><svg class="v-speaker" viewBox="0 0 48 48"><path class="fill" d="M8 19h7l10-8v26l-10-8H8z"/><path d="M31 18a8 8 0 0 1 0 12M35.5 13.5a14.5 14.5 0 0 1 0 21"/></svg><span class="bubble">Українська</span></div></li>
-          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">05 /</span> Кожна програма</p><h3>Кожному застосунку своя розкладка</h3><p>Призначте кожному застосунку власну мову клавіатури, і LangHUD перемкнеться на неї, коли застосунок опиниться на передньому плані.</p><div class="card-visual v-apps" aria-hidden="true"><span class="mini-win"><i></i><b>EN</b></span><span class="mini-win"><i></i><b>עב</b></span><span class="mini-win"><i></i><b>RU</b></span></div></li>
+          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">05 /</span> Для кожного застосунку</p><h3>Кожному застосунку своя розкладка</h3><p>Призначте кожному застосунку власну мову клавіатури, і LangHUD перемкнеться на неї, коли застосунок опиниться на передньому плані.</p><div class="card-visual v-apps" aria-hidden="true"><span class="mini-win"><i></i><b>EN</b></span><span class="mini-win"><i></i><b>עב</b></span><span class="mini-win"><i></i><b>RU</b></span></div></li>
           <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">06 /</span> Приватність</p><h3>Без дозволу «Контроль вводу»</h3><p>LangHUD працює лише з Доступністю, без аналітики й звітів про збої, а ваш текст ніколи не залишає ваш Mac.</p><div class="card-visual v-privacy" aria-hidden="true"><svg class="v-mac" viewBox="0 0 64 48"><path d="M10 34V9a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v25M4 39h56"/><rect class="fill" x="26" y="18" width="12" height="10" rx="2"/><path d="M28.5 18v-3a3.5 3.5 0 0 1 7 0v3"/></svg><ul class="mini-settings"><li><span>Доступність</span><i class="toggle is-on"></i></li><li><span>Контроль вводу</span><i class="toggle"></i></li></ul></div></li>
         </ol>
       </div>
@@ -208,7 +230,7 @@
         </header>
         <figure class="story-card">
           <blockquote><p>Я ніколи не дивлюся на екран, коли друкую. Тож дописував цілий рядок, підводив очі — а там абракадабра: клавіатура була перемкнена на іншу мову. Стерти все, перемкнути, надрукувати знову. Іноді це були лише два слова, і все одно це доводило мене до сказу. Тож я створив LangHUD. Проблему розв’язано.</p></blockquote>
-          <figcaption><img src="../icon.png" alt="" width="40" height="40"><span>— Менні, творець LangHUD</span></figcaption>
+          <figcaption><img src="../icon.png" alt="" width="40" height="40"><span>Менні, творець LangHUD</span></figcaption>
         </figure>
       </div>
     </section>
@@ -253,10 +275,10 @@
           <h2><span class="title-a">Одна ціна</span> <span class="title-b">Без підписки!</span></h2>
         </header>
         <div class="card pricing-card">
-          <p class="price-badge">Святкова ціна</p>
+          <p class="price-badge">Ціна запуску</p>
           <p class="price-name">LangHUD</p>
           <p class="price-amount"><bdi dir="ltr">$10</bdi> <small>одноразово</small></p>
-          <p class="price-line">Святкова ціна: $10. З 1 лютого: $14.99.</p>
+          <p class="price-line">Ціна запуску: $10. З 1 лютого: $14.99.</p>
           <p class="section-lead price-lead">HUD безкоштовний, завжди. Для голосу й виправлень потрібна ліцензія після 14-денного пробного періоду: $10 одноразово, одна ліцензія на щонайбільше 3 ваші Mac.</p>
           <ul class="checks">
             <li>Автовиправлення під час друку</li>
@@ -345,15 +367,21 @@
         <div class="release-list" lang="en" dir="ltr">
         <!-- changelog-latest:start -->
     <section class="release">
-      <h3>Version 0.2.7</h3>
-      <p class="release-date"><time datetime="2026-12-14">2026-12-14</time></p>
+      <h3>Version 0.2.8</h3>
+      <p class="release-date"><time datetime="2026-12-16">2026-12-16</time></p>
       <h4>Added</h4>
       <ul>
-        <li>The spoken language cue stays quiet when you pause and keep typing in the same app. It speaks again after you switch apps or the Mac wakes up. A new switch in Settings &gt; Speak turns this on or off.</li>
+        <li>Auto-correct leaves your own name alone: your Mac account name is on the "Never fix these words" list from the start.</li>
+        <li>A button ("Add a contact…") in Settings &gt; Auto-correct adds the names, company, address and e-mail words from a contact card you pick, so auto-correct does not touch them.</li>
       </ul>
-      <h4>Fixed</h4>
+      <h4>Changed</h4>
       <ul>
-        <li>Auto-correct fixes Bulgarian words such as добре and България also when a Greek or another keyboard is turned on.</li>
+        <li>The License tab shows a green check when LangHUD is licensed, with nothing else to fill in.</li>
+        <li>The download site has full terms of use in all six languages.</li>
+        <li>The feedback form shows clearly when a report is sending, sent (green check) or failed. After sending it comes to the front and closes itself after a short countdown.</li>
+        <li>Settings &gt; Speak: the "stay quiet in the same app" option and the HUD tab's "follow the caret" option are now checkboxes like their neighbours.</li>
+        <li>The "English → Hebrew" card after a fix now uses the color you picked for the language it switches to.</li>
+        <li>The download site calls the $10 price the launch price.</li>
       </ul>
     </section>
         <!-- changelog-latest:end -->
@@ -374,7 +402,7 @@
           </div>
           <p class="cta-hint">Під час першого запуску LangHUD просить дозволу в Доступності й пояснює, навіщо.</p>
         </div>
-        <p class="cta-privacy">Конфіденційність закладено в основу: ваш текст читається на вашому Mac і ніколи нікуди не надсилається. Це не кейлогер.</p>
+        <p class="cta-privacy">Конфіденційність закладено в основу: ваш текст читається на вашому Mac і ніколи нікуди не надсилається.</p>
       </div>
     </section>
   </main>

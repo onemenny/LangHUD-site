@@ -41,14 +41,36 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "LangHUD",
-    "description": "Μια εφαρμογή γραμμής μενού του macOS που δείχνει και λέει δυνατά την ενεργή γλώσσα πληκτρολογίου καθώς πληκτρολογείτε, και μετατρέπει επιλεγμένο κείμενο που γράφτηκε σε λάθος διάταξη. Το κείμενο διαβάζεται στο Mac σας και δεν στέλνεται ποτέ πουθενά.",
+    "description": "Μια εφαρμογή γραμμής μενού του macOS για όσους γράφουν σε περισσότερες από μία γλώσσες. Η αυτόματη διόρθωση μετατρέπει μια λέξη που γράφτηκε σε λάθος πληκτρολόγιο στη λέξη που εννοούσατε μόλις πατήσετε Διάστημα, ανάμεσα στα αγγλικά και τα εβραϊκά, ρωσικά, ουκρανικά, βουλγαρικά, ελληνικά ή αραβικά. Ένα πλήκτρο συντόμευσης ή ένα διπλό πάτημα του Shift μετατρέπει το επιλεγμένο κείμενο ή ολόκληρη τη γραμμή. Μια κάρτα δίπλα στον δρομέα κειμένου και μια φωνητική ειδοποίηση λένε την ενεργή γλώσσα πληκτρολογίου. Το κείμενο διαβάζεται στο Mac σας και δεν στέλνεται ποτέ πουθενά.",
     "inLanguage": "el",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "macOS 13 ή νεότερο",
     "url": "https://langhud.app/el/",
     "downloadUrl": "https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg",
     "image": "https://langhud.app/og-image.jpg",
-    "softwareVersion": "0.2.7"
+    "offers": [
+      {"@type": "Offer", "price": "10.00", "priceCurrency": "USD", "priceValidUntil": "2027-01-31", "url": "https://langhud.app/el/#pricing"},
+      {"@type": "Offer", "price": "14.99", "priceCurrency": "USD", "validFrom": "2027-02-01", "url": "https://langhud.app/el/#pricing"}
+    ],
+    "softwareVersion": "0.2.8"
+  }
+  </script>
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "el",
+    "mainEntity": [
+      {"@type": "Question", "name": "Χρειάζεται το LangHUD Παρακολούθηση εισόδου; Είναι keylogger;", "acceptedAnswer": {"@type": "Answer", "text": "Όχι και όχι. Το LangHUD δεν ζητά την άδεια Παρακολούθησης εισόδου (Input Monitoring) που χρειάζονται τα keylogger· λειτουργεί μόνο με την Προσβασιμότητα. Όσο η αυτόματη διόρθωση είναι ενεργή, κρατά στη μνήμη τη λέξη που γράφετε και τις λίγες λέξεις πριν από αυτήν, καθώς και τις λέξεις που αντικατέστησε μια διόρθωση, για έως ένα λεπτό, ώστε να μπορείτε να την αναιρέσετε. Τίποτα δεν αποθηκεύεται: αυτά τα πλήκτρα και οι λέξεις δεν γράφονται ποτέ στον δίσκο, δεν καταγράφονται και δεν στέλνονται. Το μόνο που μένει στο Mac σας είναι η λίστα με τις λέξεις που του είπατε να μη διορθώνει ποτέ."}},
+      {"@type": "Question", "name": "Τι στέλνει το LangHUD μέσω του διαδικτύου;", "acceptedAnswer": {"@type": "Answer", "text": "Η πληκτρολόγησή σας, το κείμενό σας και οι εφαρμογές που χρησιμοποιείτε δεν στέλνονται ποτέ. Το LangHUD στέλνει έναν έλεγχο άδειας (κλειδί άδειας, αναγνωριστικό ενεργοποίησης, έκδοση εφαρμογής), ζητά από το langhud.app ενημερώσεις και στέλνει αναφορά σχολίων μόνο όταν τη γράψετε και πατήσετε Send. Χωρίς λογαριασμό, χωρίς αναλυτικά στοιχεία, χωρίς αναφορές σφαλμάτων."}},
+      {"@type": "Question", "name": "Διορθώνει αυτόματα, καθώς γράφω, λέξεις που γράφτηκαν σε λάθος γλώσσα;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι. Γράψτε μια λέξη στο λάθος πληκτρολόγιο και πατήστε Διάστημα: γίνεται η λέξη που θέλατε και το πληκτρολόγιο αλλάζει. Το macOS ελέγχει και τις δύο εκδοχές με τον ορθογραφικό του έλεγχο ή την ενσωματωμένη λίστα λέξεων, ώστε οι αναγνωρισμένες πραγματικές λέξεις να μένουν όπως είναι. Πατήστε το πλήκτρο συντόμευσης αμέσως μετά για αναίρεση ή Backspace για την πιο πρόσφατη διόρθωση. Τα τερματικά και οι επεξεργαστές κώδικα παραλείπονται."}},
+      {"@type": "Question", "name": "Με ποιες γλώσσες και διατάξεις πληκτρολογίου λειτουργεί;", "acceptedAnswer": {"@type": "Answer", "text": "Η αυτόματη διόρθωση λειτουργεί ανάμεσα στα αγγλικά και τα εβραϊκά, ρωσικά, ουκρανικά, βουλγαρικά, ελληνικά ή αραβικά. Το πλήκτρο συντόμευσης μετατρέπει ανάμεσα στις διατάξεις ABC, ουκρανική, ελληνική, βουλγαρική, γερμανική, γαλλική, βρετανική, εβραϊκή, ρωσική και αραβική."}},
+      {"@type": "Question", "name": "Γιατί χρειάζεται την άδεια Προσβασιμότητας;", "acceptedAnswer": {"@type": "Answer", "text": "Το macOS επιτρέπει σε μια εφαρμογή να βλέπει σε ποιο πεδίο κειμένου βρίσκεστε και να αντικαθιστά κείμενο σε αυτό μόνο μέσω της Προσβασιμότητας. Το LangHUD το εξηγεί στην πρώτη εκκίνηση και σας ανοίγει τη σωστή σελίδα των Ρυθμίσεων συστήματος."}},
+      {"@type": "Question", "name": "Μπορώ να απενεργοποιήσω τη φωνή;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι. Η φωνή, η κάρτα και το πλήκτρο συντόμευσης έχουν το καθένα τον δικό του διακόπτη. Η φωνή σιγεί επίσης μόνη της όσο είναι ενεργή μια Συγκέντρωση ή το «Μην ενοχλείτε», και ένα στοιχείο του μενού τη σιγάζει για μια σύσκεψη."}},
+      {"@type": "Question", "name": "Λειτουργεί σε όλες τις εφαρμογές;", "acceptedAnswer": {"@type": "Answer", "text": "Στις περισσότερες εφαρμογές ναι, μεταξύ αυτών εφαρμογές συνομιλίας, προγράμματα περιήγησης, Pages, Keynote και Numbers. Λίγες εφαρμογές σχεδιάζουν το κείμενό τους με τρόπο που το macOS δεν μπορεί να περιγράψει σε άλλες εφαρμογές· το LangHUD αναφέρει όσες γνωρίζει στο παράθυρο Γνωστοί περιορισμοί."}},
+      {"@type": "Question", "name": "Ποια Mac υποστηρίζονται;", "acceptedAnswer": {"@type": "Answer", "text": "Κάθε Mac, Apple silicon ή Intel, με macOS 13 Ventura ή νεότερο και δύο ή περισσότερες ενεργοποιημένες γλώσσες πληκτρολογίου."}},
+      {"@type": "Question", "name": "Πόσο κοστίζει;", "acceptedAnswer": {"@type": "Answer", "text": "Το HUD είναι δωρεάν. Η φωνή και οι διορθώσεις έχουν δοκιμαστική περίοδο 14 ημερών και μετά κοστίζουν $10 εφάπαξ. Μία άδεια καλύπτει έως 3 Mac σας, με δωρεάν ενημερώσεις για όλες τις εκδόσεις 1.x."}}
+    ]
   }
   </script>
   <script src="../site.js"></script>
@@ -56,7 +78,7 @@
 </head>
 <body>
   <div class="site-top">
-  <p class="promo-strip"><span class="promo-spark" aria-hidden="true"></span><span>Γιορτινή τιμή $10 · $14.99 από 1 Φεβρουαρίου</span><span class="promo-spark" aria-hidden="true"></span></p>
+  <p class="promo-strip"><span class="promo-spark" aria-hidden="true"></span><span>Τιμή λανσαρίσματος $10 · $14.99 από 1 Φεβρουαρίου</span><span class="promo-spark" aria-hidden="true"></span></p>
   <a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
   <header class="site-header">
     <div class="container">
@@ -97,7 +119,7 @@
             <a class="button button-primary button-buy" id="buy-hero" data-buy href="https://buy.polar.sh/polar_cl_NYMgdDzqyoY5HOzjG1NMYR5UtOABEoy1f4r3j02YFUn" rel="noopener noreferrer">Αγορά LangHUD <span class="buy-sep" aria-hidden="true">&middot;</span> <span class="buy-price">$10</span></a>
             <a class="button button-secondary" href="https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg">Λήψη δωρεάν δοκιμής 14 ημερών</a>
           </div>
-          <p class="hero-meta">Έκδοση <!-- version:start -->0.2.7<!-- version:end --> &middot; macOS 13 ή νεότερο &middot; Apple silicon ή Intel</p>
+          <p class="hero-meta">Έκδοση <!-- version:start -->0.2.8<!-- version:end --> &middot; macOS 13 ή νεότερο &middot; Apple silicon ή Intel</p>
         </div>
 
         <div class="hero-demo" id="live-demo">
@@ -158,7 +180,7 @@
           <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">02 /</span> Συντόμευση</p><h3>Ένα πλήκτρο διορθώνει όλη τη γραμμή</h3><p>Πατήστε το πλήκτρο συντόμευσης και η γραμμή μετατρέπεται, ακόμη και μια μεικτή.</p><div class="card-visual v-line" aria-hidden="true"><div class="mini-field"><span dir="ltr">Hi geia</span></div><span class="keycap">Η συντόμευσή σας</span><div class="mini-field is-fixed"><span dir="ltr">Hi γεια</span></div></div></li>
           <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">03 /</span> Κάρτα γλώσσας</p><h3>Δείτε τη γλώσσα σας μόλις αρχίσετε να γράφετε</h3><p>Μια μικρή κάρτα δίπλα στον δρομέα κειμένου δείχνει τη γλώσσα πληκτρολογίου όταν αρχίζετε να γράφετε, αλλάζετε εφαρμογή ή επιστρέφετε μετά από παύση, ώστε να το προσέξετε πριν γράψετε μια ολόκληρη ακατάληπτη γραμμή.</p><div class="card-visual v-card" aria-hidden="true"><div class="mini-field v-field-big"><span dir="auto">Γεια</span><i class="v-caret"></i><span class="mini-hud"><b>EL</b>Ελληνικά</span></div></div></li>
           <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">04 /</span> Ήχος</p><h3>Και την ακούτε</h3><p>Μια σύντομη φωνή λέει «English» ή «Hebrew» μόλις αρχίσετε να γράφετε, για να ξέρετε χωρίς να κοιτάξετε.</p><div class="card-visual v-sound" aria-hidden="true"><svg class="v-speaker" viewBox="0 0 48 48"><path class="fill" d="M8 19h7l10-8v26l-10-8H8z"/><path d="M31 18a8 8 0 0 1 0 12M35.5 13.5a14.5 14.5 0 0 1 0 21"/></svg><span class="bubble">Ελληνικά</span></div></li>
-          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">05 /</span> Κάθε εφαρμογή</p><h3>Κάθε εφαρμογή με το δικό της πληκτρολόγιο</h3><p>Ορίστε σε κάθε εφαρμογή τη δική της γλώσσα πληκτρολογίου, και το LangHUD αλλάζει σε αυτήν όταν η εφαρμογή έρχεται στο προσκήνιο.</p><div class="card-visual v-apps" aria-hidden="true"><span class="mini-win"><i></i><b>EN</b></span><span class="mini-win"><i></i><b>עב</b></span><span class="mini-win"><i></i><b>RU</b></span></div></li>
+          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">05 /</span> Ανά εφαρμογή</p><h3>Κάθε εφαρμογή με το δικό της πληκτρολόγιο</h3><p>Ορίστε σε κάθε εφαρμογή τη δική της γλώσσα πληκτρολογίου, και το LangHUD αλλάζει σε αυτήν όταν η εφαρμογή έρχεται στο προσκήνιο.</p><div class="card-visual v-apps" aria-hidden="true"><span class="mini-win"><i></i><b>EN</b></span><span class="mini-win"><i></i><b>עב</b></span><span class="mini-win"><i></i><b>RU</b></span></div></li>
           <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">06 /</span> Απόρρητο</p><h3>Χωρίς άδεια Παρακολούθησης εισόδου</h3><p>Το LangHUD λειτουργεί μόνο με την Προσβασιμότητα, χωρίς αναλυτικά στοιχεία ή αναφορές σφαλμάτων, και το κείμενό σας δεν φεύγει ποτέ από το Mac σας.</p><div class="card-visual v-privacy" aria-hidden="true"><svg class="v-mac" viewBox="0 0 64 48"><path d="M10 34V9a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v25M4 39h56"/><rect class="fill" x="26" y="18" width="12" height="10" rx="2"/><path d="M28.5 18v-3a3.5 3.5 0 0 1 7 0v3"/></svg><ul class="mini-settings"><li><span>Προσβασιμότητα</span><i class="toggle is-on"></i></li><li><span>Παρακολούθηση εισόδου</span><i class="toggle"></i></li></ul></div></li>
         </ol>
       </div>
@@ -208,7 +230,7 @@
         </header>
         <figure class="story-card">
           <blockquote><p>Δεν κοιτάζω ποτέ την οθόνη όταν πληκτρολογώ. Έτσι τελείωνα μια ολόκληρη γραμμή, σήκωνα το βλέμμα και έβλεπα ακαταλαβίστικα: το πληκτρολόγιο ήταν στην άλλη γλώσσα. Σβήσιμο, αλλαγή γλώσσας, πληκτρολόγηση από την αρχή. Μερικές φορές ήταν μόνο δύο λέξεις, και πάλι με τρέλαινε. Γι’ αυτό έφτιαξα το LangHUD. Το πρόβλημα λύθηκε.</p></blockquote>
-          <figcaption><img src="../icon.png" alt="" width="40" height="40"><span>— Menny, δημιουργός του LangHUD</span></figcaption>
+          <figcaption><img src="../icon.png" alt="" width="40" height="40"><span>Menny, δημιουργός του LangHUD</span></figcaption>
         </figure>
       </div>
     </section>
@@ -253,10 +275,10 @@
           <h2><span class="title-a">Μία τιμή</span> <span class="title-b">Χωρίς συνδρομή!</span></h2>
         </header>
         <div class="card pricing-card">
-          <p class="price-badge">Γιορτινή τιμή</p>
+          <p class="price-badge">Τιμή λανσαρίσματος</p>
           <p class="price-name">LangHUD</p>
           <p class="price-amount"><bdi dir="ltr">$10</bdi> <small>εφάπαξ</small></p>
-          <p class="price-line">Γιορτινή τιμή: $10. Από 1 Φεβρουαρίου: $14.99.</p>
+          <p class="price-line">Τιμή λανσαρίσματος: $10. Από 1 Φεβρουαρίου: $14.99.</p>
           <p class="section-lead price-lead">Το HUD είναι δωρεάν, πάντα. Η φωνή και οι διορθώσεις χρειάζονται άδεια μετά τη δοκιμαστική περίοδο 14 ημερών: $10 εφάπαξ, μία άδεια για έως 3 Mac σας.</p>
           <ul class="checks">
             <li>Αυτόματη διόρθωση καθώς γράφετε</li>
@@ -345,15 +367,21 @@
         <div class="release-list" lang="en" dir="ltr">
         <!-- changelog-latest:start -->
     <section class="release">
-      <h3>Version 0.2.7</h3>
-      <p class="release-date"><time datetime="2026-12-14">2026-12-14</time></p>
+      <h3>Version 0.2.8</h3>
+      <p class="release-date"><time datetime="2026-12-16">2026-12-16</time></p>
       <h4>Added</h4>
       <ul>
-        <li>The spoken language cue stays quiet when you pause and keep typing in the same app. It speaks again after you switch apps or the Mac wakes up. A new switch in Settings &gt; Speak turns this on or off.</li>
+        <li>Auto-correct leaves your own name alone: your Mac account name is on the "Never fix these words" list from the start.</li>
+        <li>A button ("Add a contact…") in Settings &gt; Auto-correct adds the names, company, address and e-mail words from a contact card you pick, so auto-correct does not touch them.</li>
       </ul>
-      <h4>Fixed</h4>
+      <h4>Changed</h4>
       <ul>
-        <li>Auto-correct fixes Bulgarian words such as добре and България also when a Greek or another keyboard is turned on.</li>
+        <li>The License tab shows a green check when LangHUD is licensed, with nothing else to fill in.</li>
+        <li>The download site has full terms of use in all six languages.</li>
+        <li>The feedback form shows clearly when a report is sending, sent (green check) or failed. After sending it comes to the front and closes itself after a short countdown.</li>
+        <li>Settings &gt; Speak: the "stay quiet in the same app" option and the HUD tab's "follow the caret" option are now checkboxes like their neighbours.</li>
+        <li>The "English → Hebrew" card after a fix now uses the color you picked for the language it switches to.</li>
+        <li>The download site calls the $10 price the launch price.</li>
       </ul>
     </section>
         <!-- changelog-latest:end -->
@@ -374,7 +402,7 @@
           </div>
           <p class="cta-hint">Το LangHUD ζητά την άδεια Προσβασιμότητας στην πρώτη εκκίνηση και εξηγεί γιατί.</p>
         </div>
-        <p class="cta-privacy">Απόρρητο εκ σχεδιασμού: το κείμενό σας διαβάζεται στο Mac σας και δεν στέλνεται ποτέ πουθενά. Το LangHUD δεν είναι keylogger.</p>
+        <p class="cta-privacy">Απόρρητο εκ σχεδιασμού: το κείμενό σας διαβάζεται στο Mac σας και δεν στέλνεται ποτέ πουθενά.</p>
       </div>
     </section>
   </main>
