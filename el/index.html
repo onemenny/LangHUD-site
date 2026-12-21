@@ -52,7 +52,7 @@
       {"@type": "Offer", "price": "10.00", "priceCurrency": "USD", "priceValidUntil": "2027-01-31", "url": "https://langhud.app/el/#pricing"},
       {"@type": "Offer", "price": "14.99", "priceCurrency": "USD", "validFrom": "2027-02-01", "url": "https://langhud.app/el/#pricing"}
     ],
-    "softwareVersion": "0.2.9"
+    "softwareVersion": "0.2.10"
   }
   </script>
   <script type="application/ld+json">
@@ -67,7 +67,7 @@
       {"@type": "Question", "name": "Με ποιες γλώσσες και διατάξεις πληκτρολογίου λειτουργεί;", "acceptedAnswer": {"@type": "Answer", "text": "Η αυτόματη διόρθωση λειτουργεί ανάμεσα στα αγγλικά και τα εβραϊκά, ρωσικά, ουκρανικά, βουλγαρικά, ελληνικά ή αραβικά. Το πλήκτρο συντόμευσης μετατρέπει ανάμεσα στις διατάξεις ABC, ουκρανική, ελληνική, βουλγαρική, γερμανική, γαλλική, βρετανική, εβραϊκή, ρωσική και αραβική."}},
       {"@type": "Question", "name": "Γιατί χρειάζεται την άδεια Προσβασιμότητας;", "acceptedAnswer": {"@type": "Answer", "text": "Το macOS επιτρέπει σε μια εφαρμογή να βλέπει σε ποιο πεδίο κειμένου βρίσκεστε και να αντικαθιστά κείμενο σε αυτό μόνο μέσω της Προσβασιμότητας. Το LangHUD το εξηγεί στην πρώτη εκκίνηση και σας ανοίγει τη σωστή σελίδα των Ρυθμίσεων συστήματος."}},
       {"@type": "Question", "name": "Μπορώ να απενεργοποιήσω τη φωνή;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι. Η φωνή, η κάρτα και το πλήκτρο συντόμευσης έχουν το καθένα τον δικό του διακόπτη. Η φωνή σιγεί επίσης μόνη της όσο είναι ενεργή μια Συγκέντρωση ή το «Μην ενοχλείτε», και ένα στοιχείο του μενού τη σιγάζει για μια σύσκεψη."}},
-      {"@type": "Question", "name": "Λειτουργεί σε όλες τις εφαρμογές;", "acceptedAnswer": {"@type": "Answer", "text": "Στις περισσότερες εφαρμογές ναι, μεταξύ αυτών εφαρμογές συνομιλίας, προγράμματα περιήγησης, Pages, Keynote και Numbers. Λίγες εφαρμογές σχεδιάζουν το κείμενό τους με τρόπο που το macOS δεν μπορεί να περιγράψει σε άλλες εφαρμογές· το LangHUD αναφέρει όσες γνωρίζει στο παράθυρο Γνωστοί περιορισμοί."}},
+      {"@type": "Question", "name": "Λειτουργεί σε όλες τις εφαρμογές;", "acceptedAnswer": {"@type": "Answer", "text": "Στις περισσότερες εφαρμογές ναι, μεταξύ αυτών εφαρμογές συνομιλίας, προγράμματα περιήγησης, Pages, Keynote και Numbers. Λίγες εφαρμογές σχεδιάζουν το κείμενό τους με τρόπο που το macOS δεν μπορεί να περιγράψει σε άλλες εφαρμογές."}},
       {"@type": "Question", "name": "Ποια Mac υποστηρίζονται;", "acceptedAnswer": {"@type": "Answer", "text": "Κάθε Mac, Apple silicon ή Intel, με macOS 13 Ventura ή νεότερο και δύο ή περισσότερες ενεργοποιημένες γλώσσες πληκτρολογίου."}},
       {"@type": "Question", "name": "Πόσο κοστίζει;", "acceptedAnswer": {"@type": "Answer", "text": "Το HUD είναι δωρεάν. Η φωνή και οι διορθώσεις έχουν δοκιμαστική περίοδο 14 ημερών και μετά κοστίζουν $10 εφάπαξ. Μία άδεια καλύπτει έως 3 Mac σας, με δωρεάν ενημερώσεις για όλες τις εκδόσεις 1.x."}}
     ]
@@ -82,7 +82,7 @@
   <a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="index.html"><img src="../icon.png" alt="" width="28" height="28">LangHUD</a>
+      <a class="brand" href="./"><img src="../icon.png" alt="" width="28" height="28">LangHUD</a>
       <nav class="site-nav" aria-label="Κύριο μενού">
         <a href="#features">Δυνατότητες</a>
         <a href="#how-it-works">Πώς λειτουργεί</a>
@@ -94,12 +94,12 @@
         <details class="lang-picker">
           <summary aria-label="Γλώσσα"><svg class="globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="lang-code">el</span></summary>
           <nav class="lang-menu" aria-label="Γλώσσα">
-          <a href="../index.html" hreflang="en" lang="en" dir="ltr">English</a>
-          <a href="../he/index.html" hreflang="he" lang="he" dir="rtl">עברית</a>
-          <a href="../ru/index.html" hreflang="ru" lang="ru" dir="ltr">Русский</a>
-          <a href="../ar/index.html" hreflang="ar" lang="ar" dir="rtl">العربية</a>
-          <a href="../uk/index.html" hreflang="uk" lang="uk" dir="ltr">Українська</a>
-          <a href="index.html" hreflang="el" lang="el" dir="ltr" aria-current="true">Ελληνικά</a>
+          <a href="../" hreflang="en" lang="en" dir="ltr">English</a>
+          <a href="../he/" hreflang="he" lang="he" dir="rtl">עברית</a>
+          <a href="../ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a>
+          <a href="../ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a>
+          <a href="../uk/" hreflang="uk" lang="uk" dir="ltr">Українська</a>
+          <a href="./" hreflang="el" lang="el" dir="ltr" aria-current="true">Ελληνικά</a>
           </nav>
         </details>
         <a class="header-cta" id="buy-header" data-buy href="https://buy.polar.sh/polar_cl_NYMgdDzqyoY5HOzjG1NMYR5UtOABEoy1f4r3j02YFUn" rel="noopener noreferrer"><img src="../icon.png" alt="" width="24" height="24"><span class="cta-long">Αγορά LangHUD</span><span class="cta-short">Αγορά</span><span class="cta-price">$10</span></a>
@@ -119,7 +119,7 @@
             <a class="button button-primary button-buy" id="buy-hero" data-buy href="https://buy.polar.sh/polar_cl_NYMgdDzqyoY5HOzjG1NMYR5UtOABEoy1f4r3j02YFUn" rel="noopener noreferrer">Αγορά LangHUD <span class="buy-sep" aria-hidden="true">&middot;</span> <span class="buy-price">$10</span></a>
             <a class="button button-secondary" href="https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg">Λήψη δωρεάν δοκιμής 14 ημερών</a>
           </div>
-          <p class="hero-meta">Έκδοση <!-- version:start -->0.2.9<!-- version:end --> &middot; macOS 13 ή νεότερο &middot; Apple silicon ή Intel</p>
+          <p class="hero-meta">Έκδοση <!-- version:start -->0.2.10<!-- version:end --> &middot; macOS 13 ή νεότερο &middot; Apple silicon ή Intel</p>
         </div>
 
         <div class="hero-demo" id="live-demo">
@@ -177,7 +177,7 @@
         </header>
         <ol class="grid feature-grid">
           <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">01 /</span> Αυτόματη διόρθωση</p><h3>Διορθώνει καθώς γράφετε</h3><p>Γράψτε μια λέξη σε λάθος πληκτρολόγιο και βγαίνει σωστά: עברית, Русский, Українська, Български, Ελληνικά, العربية.</p><div class="card-visual v-fix" aria-hidden="true"><div class="mini-field"><s dir="auto">geia</s><svg class="v-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg><b dir="auto">γεια</b></div><span class="keycap keycap-wide">Διάστημα</span></div></li>
-          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">02 /</span> Συντόμευση</p><h3>Ένα πλήκτρο διορθώνει όλη τη γραμμή</h3><p>Πατήστε το πλήκτρο συντόμευσης και η γραμμή μετατρέπεται, ακόμη και μια μεικτή.</p><div class="card-visual v-line" aria-hidden="true"><div class="mini-field"><span dir="ltr">Hi geia</span></div><span class="keycap">Η συντόμευσή σας</span><div class="mini-field is-fixed"><span dir="ltr">Hi γεια</span></div></div></li>
+          <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">02 /</span> Συντόμευση</p><h3>Ένα πλήκτρο διορθώνει όλη τη γραμμή</h3><p>Πατήστε το πλήκτρο συντόμευσης και η γραμμή μετατρέπεται, ακόμη και μια μεικτή.</p><div class="card-visual v-line" aria-hidden="true"><div class="mini-field"><span dir="rtl">מבין akuo</span></div><span class="keycap">Η συντόμευσή σας</span><div class="mini-field is-fixed"><span dir="rtl">מבין שלום</span></div></div></li>
           <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">03 /</span> Κάρτα γλώσσας</p><h3>Δείτε τη γλώσσα σας μόλις αρχίσετε να γράφετε</h3><p>Μια μικρή κάρτα δίπλα στον δρομέα κειμένου δείχνει τη γλώσσα πληκτρολογίου όταν αρχίζετε να γράφετε, αλλάζετε εφαρμογή ή επιστρέφετε μετά από παύση, ώστε να το προσέξετε πριν γράψετε μια ολόκληρη ακατάληπτη γραμμή.</p><div class="card-visual v-card" aria-hidden="true"><div class="mini-field v-field-big"><span dir="auto">Γεια</span><i class="v-caret"></i><span class="mini-hud"><b>EL</b>Ελληνικά</span></div></div></li>
           <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">04 /</span> Ήχος</p><h3>Και την ακούτε</h3><p>Μια σύντομη φωνή λέει «English» ή «Hebrew» μόλις αρχίσετε να γράφετε, για να ξέρετε χωρίς να κοιτάξετε.</p><div class="card-visual v-sound" aria-hidden="true"><svg class="v-speaker" viewBox="0 0 48 48"><path class="fill" d="M8 19h7l10-8v26l-10-8H8z"/><path d="M31 18a8 8 0 0 1 0 12M35.5 13.5a14.5 14.5 0 0 1 0 21"/></svg><span class="bubble">Ελληνικά</span></div></li>
           <li class="card feature-card"><p class="card-tag"><span class="tag-number" aria-hidden="true">05 /</span> Ανά εφαρμογή</p><h3>Κάθε εφαρμογή με το δικό της πληκτρολόγιο</h3><p>Ορίστε σε κάθε εφαρμογή τη δική της γλώσσα πληκτρολογίου, και το LangHUD αλλάζει σε αυτήν όταν η εφαρμογή έρχεται στο προσκήνιο.</p><div class="card-visual v-apps" aria-hidden="true"><span class="mini-win"><i></i><b>EN</b></span><span class="mini-win"><i></i><b>עב</b></span><span class="mini-win"><i></i><b>RU</b></span></div></li>
@@ -343,7 +343,7 @@
           </details>
           <details>
             <summary><h3>Λειτουργεί σε όλες τις εφαρμογές;</h3></summary>
-            <div class="faq-answer"><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.6"/><rect x="13" y="4" width="8" height="7" rx="1.6"/><rect x="3" y="13" width="8" height="7" rx="1.6"/><rect x="13" y="13" width="8" height="7" rx="1.6"/></svg></span><p>Στις περισσότερες εφαρμογές ναι, μεταξύ αυτών εφαρμογές συνομιλίας, προγράμματα περιήγησης, Pages, Keynote και Numbers. Λίγες εφαρμογές σχεδιάζουν το κείμενό τους με τρόπο που το macOS δεν μπορεί να περιγράψει σε άλλες εφαρμογές· το LangHUD αναφέρει όσες γνωρίζει στο παράθυρο Γνωστοί περιορισμοί.</p></div>
+            <div class="faq-answer"><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.6"/><rect x="13" y="4" width="8" height="7" rx="1.6"/><rect x="3" y="13" width="8" height="7" rx="1.6"/><rect x="13" y="13" width="8" height="7" rx="1.6"/></svg></span><p>Στις περισσότερες εφαρμογές ναι, μεταξύ αυτών εφαρμογές συνομιλίας, προγράμματα περιήγησης, Pages, Keynote και Numbers. Λίγες εφαρμογές σχεδιάζουν το κείμενό τους με τρόπο που το macOS δεν μπορεί να περιγράψει σε άλλες εφαρμογές.</p></div>
           </details>
           <details>
             <summary><h3>Ποια Mac υποστηρίζονται;</h3></summary>
@@ -367,11 +367,15 @@
         <div class="release-list" lang="en" dir="ltr">
         <!-- changelog-latest:start -->
     <section class="release">
-      <h3>Version 0.2.9</h3>
-      <p class="release-date"><time datetime="2026-12-17">2026-12-17</time></p>
+      <h3>Version 0.2.10</h3>
+      <p class="release-date"><time datetime="2026-12-21">2026-12-21</time></p>
       <h4>Fixed</h4>
       <ul>
-        <li>Auto-correct leaves English alone in e-mail and web-address fields on web pages.</li>
+        <li>Auto-correct uses your Mac's spelling dictionary even when it was not ready when LangHUD started, so common words like יאללה are fixed.</li>
+      </ul>
+      <h4>Changed</h4>
+      <ul>
+        <li>Download site: the home page's mixed-line example now shows a real mixed line, and the FAQ no longer mentions a Known Limitations window.</li>
       </ul>
     </section>
         <!-- changelog-latest:end -->
@@ -400,7 +404,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="index.html"><img src="../icon.png" alt="" width="28" height="28">LangHUD</a>
+        <a class="brand" href="./"><img src="../icon.png" alt="" width="28" height="28">LangHUD</a>
         <p>Γράψτε στη σωστή γλώσσα. Κι αν όχι, διορθώστε το.</p>
       </div>
       <nav class="footer-col" aria-label="Προϊόν">
