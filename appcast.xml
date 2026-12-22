@@ -5,6 +5,19 @@
     <description>LangHUD updates</description>
     <language>en</language>
     <item>
+      <title>LangHUD 0.2.13</title>
+      <pubDate>Tue, 22 Dec 2026 10:57:15 +0000</pubDate>
+      <sparkle:version>870</sparkle:version>
+      <sparkle:shortVersionString>0.2.13</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <description sparkle:format="markdown"><![CDATA[
+### Fixed
+
+- In Chrome, the shortcut and the double tap fix the whole line you are typing on even when nothing is selected.
+]]></description>
+      <enclosure url="https://github.com/onemenny/LangHUD-site/releases/download/v0.2.13/LangHUD.dmg" length="6132622" type="application/octet-stream" sparkle:edSignature="tyXRx9YlRLr/fPiZViQ8aCLW7ixPDguAtKbvXgAZjyXBHh6D46KwuyEwvohxE5q+0ulFnSN1e3hcaH/jViVACg=="/>
+    </item>
+    <item>
       <title>LangHUD 0.2.12</title>
       <pubDate>Tue, 22 Dec 2026 10:15:56 +0000</pubDate>
       <sparkle:version>864</sparkle:version>
