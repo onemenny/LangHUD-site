@@ -2045,6 +2045,86 @@ html[dir="rtl"] .v-speaker {
   margin-block-start: 4px;
 }
 
+/* Problem-answer pages (templates/problem.html): question and answer next to a video, then short text */
+
+.problem-hero .hero-grid {
+  grid-template-areas: "copy demo";
+}
+
+.problem-hero h1 {
+  margin-block-end: 20px;
+  font-size: var(--step-3);
+  line-height: 1.12;
+}
+
+.problem-hero .hero-copy p {
+  margin: 0 0 14px;
+  color: var(--hero-muted);
+}
+
+.problem-hero .hero-copy .problem-byline {
+  font-size: var(--step--1);
+}
+
+.problem-video {
+  margin: 0;
+}
+
+.problem-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  box-shadow: var(--shadow);
+}
+
+.problem-video figcaption {
+  margin-block-start: 10px;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.problem-section {
+  padding-block: 64px;
+}
+
+.section.problem-cta {
+  padding-block: 0;
+}
+
+.problem-body h2 {
+  margin-block: 44px 12px;
+  font-size: var(--step-2);
+  line-height: 1.25;
+}
+
+.problem-body h2:first-child {
+  margin-block-start: 0;
+}
+
+.problem-body p,
+.problem-body li {
+  margin: 0 0 16px;
+  color: var(--text-muted);
+}
+
+.problem-body ul {
+  margin: 0;
+  padding-inline-start: 22px;
+}
+
+.problem-body li {
+  margin-block-end: 8px;
+}
+
+.problem-body li::marker {
+  color: var(--accent);
+}
+
 /* Footer: brand, then Product and Info columns, then the maker line. */
 
 .site-footer {
@@ -2197,6 +2277,11 @@ html[dir="rtl"] .v-speaker {
     grid-template-columns: 1fr;
     grid-template-areas: "copy" "keys" "demo";
     gap: 48px;
+  }
+
+  .problem-hero .hero-grid {
+    grid-template-areas: "copy" "demo";
+    gap: 32px;
   }
 
   .hero-keys {

@@ -127,6 +127,38 @@
     });
   }
 
+  // Problem-page videos: they play, silent, only while on screen. The page ships them with controls,
+  // so they still work without this file, with reduced motion (poster and controls, nothing plays by
+  // itself) and when the browser refuses to play. The controls also come back when a video ends or is
+  // clicked; from then on the visitor starts it, and it only pauses by itself off screen.
+  function playVideosInView() {
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var video = entry.target;
+        if (!entry.isIntersecting) {
+          video.pause();
+        } else if (!video.controls) {
+          var started = video.play();
+          if (started) {
+            started.catch(function (error) {
+              // Scrolling away before it starts is an AbortError; anything else means it will not play.
+              if (error.name !== "AbortError") video.controls = true;
+            });
+          }
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll("video[data-play-in-view]").forEach(function (video) {
+      video.controls = false;
+      var showControls = function () { video.controls = true; };
+      video.addEventListener("ended", showControls);
+      video.addEventListener("click", showControls);
+      observer.observe(video);
+    });
+  }
+
   // Runs from the end of <head>, before the body is parsed, so a redirect happens before the first
   // paint. The rest waits for the body.
   if (chooseLanguage()) return;
@@ -134,9 +166,11 @@
     document.addEventListener("DOMContentLoaded", function () {
       bindLanguageMenu();
       enhance();
+      playVideosInView();
     });
   } else {
     bindLanguageMenu();
     enhance();
+    playVideosInView();
   }
 })();
