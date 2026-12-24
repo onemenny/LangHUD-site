@@ -159,18 +159,131 @@
     });
   }
 
+  // Early users' quotes (English home page): the list of cards becomes a carousel, one card at a time.
+  // It moves by itself, except while the pointer is over it, focus is inside it or the tab is hidden,
+  // never with reduced motion, and not again once the visitor has moved it.
+  function bindQuotes() {
+    var section = document.querySelector(".early-quotes");
+    if (!section) return;
+    var stage = section.querySelector(".container");
+    var list = section.querySelector(".quote-list");
+    var cards = Array.prototype.slice.call(list.children);
+    var dots = Array.prototype.slice.call(section.querySelectorAll(".quote-dot"));
+    var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var interval = 7000;
+    var swipeDistance = 40;
+    var current = 0;
+    var timer = null;
+    var hovered = false;
+    var focused = false;
+    var driven = false;
+    var touch = null;
+
+    function show(index) {
+      current = (index + cards.length) % cards.length;
+      cards.forEach(function (card, i) {
+        card.classList.toggle("is-current", i === current);
+        card.classList.toggle("is-before", i < current);
+      });
+      dots.forEach(function (dot, i) {
+        if (i === current) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+    }
+
+    // Starts or stops the timer for the present state. A screen reader hears a new card only while
+    // the carousel is not moving by itself.
+    function schedule() {
+      clearTimeout(timer);
+      timer = null;
+      if (!motion.matches && !driven && !hovered && !focused && !document.hidden) {
+        timer = setTimeout(function () {
+          show(current + 1);
+          schedule();
+        }, interval);
+      }
+      list.setAttribute("aria-live", timer === null ? "polite" : "off");
+    }
+
+    function drive(index) {
+      driven = true;
+      schedule();
+      show(index);
+    }
+
+    section.setAttribute("aria-roledescription", section.getAttribute("data-carousel"));
+    cards.forEach(function (card) {
+      card.setAttribute("role", "group");
+      card.setAttribute("aria-roledescription", section.getAttribute("data-slide"));
+      card.setAttribute("aria-label", card.getAttribute("data-label"));
+    });
+
+    section.querySelector("[data-quote-previous]").addEventListener("click", function () { drive(current - 1); });
+    section.querySelector("[data-quote-next]").addEventListener("click", function () { drive(current + 1); });
+    dots.forEach(function (dot, i) {
+      dot.addEventListener("click", function () { drive(i); });
+    });
+    stage.addEventListener("keydown", function (event) {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      drive(current + (event.key === "ArrowRight" ? 1 : -1));
+    });
+
+    stage.addEventListener("pointerenter", function (event) {
+      if (event.pointerType === "touch") return;
+      hovered = true;
+      schedule();
+    });
+    stage.addEventListener("pointerleave", function () {
+      hovered = false;
+      schedule();
+    });
+    stage.addEventListener("focusin", function () {
+      focused = true;
+      schedule();
+    });
+    stage.addEventListener("focusout", function (event) {
+      focused = stage.contains(event.relatedTarget);
+      schedule();
+    });
+    document.addEventListener("visibilitychange", schedule);
+    motion.addEventListener("change", schedule);
+
+    // Swipe: the stylesheet leaves vertical scrolling and pinching to the browser, which then cancels
+    // the pointer, so only a sideways move ends here.
+    list.addEventListener("pointerdown", function (event) {
+      if (event.pointerType === "mouse" || !event.isPrimary) return;
+      touch = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    });
+    list.addEventListener("pointercancel", function () { touch = null; });
+    list.addEventListener("pointerup", function (event) {
+      if (!touch || touch.id !== event.pointerId) return;
+      var x = event.clientX - touch.x;
+      var y = event.clientY - touch.y;
+      touch = null;
+      if (Math.abs(x) >= swipeDistance && Math.abs(x) > Math.abs(y)) drive(current + (x < 0 ? 1 : -1));
+    });
+
+    schedule();
+  }
+
   // Runs from the end of <head>, before the body is parsed, so a redirect happens before the first
   // paint. The rest waits for the body.
   if (chooseLanguage()) return;
+  // Set before the body is parsed, so the quotes never show as a tall list first and then collapse.
+  root.classList.add("js-quotes");
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       bindLanguageMenu();
       enhance();
       playVideosInView();
+      bindQuotes();
     });
   } else {
     bindLanguageMenu();
     enhance();
     playVideosInView();
+    bindQuotes();
   }
 })();

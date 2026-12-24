@@ -1619,36 +1619,138 @@ html[dir="rtl"] .v-speaker {
   border-radius: 10px;
 }
 
-/* Early users' quotes (English page only): a quiet block that sits close under the story card. */
+/* Early users' quotes (English page only), close under the story card. Each quote is a .story-card, the
+   same card as the maker's. Without site.js they are a plain list; with it (js-quotes on the page) they
+   share one grid cell, so every card is as tall as the tallest and nothing below moves. */
 
 .early-quotes {
   margin-block-start: calc(28px - var(--space-section));
   padding-block-end: var(--space-section);
 }
 
-.early-quotes figure {
-  margin-block: 0;
-}
-
 .quote-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-  gap: 18px 32px;
+  gap: 20px;
 }
 
-.quote-list blockquote {
-  margin: 0;
-  padding-inline-start: 14px;
-  border-inline-start: 2px solid var(--warm);
-}
-
-.quote-list p {
+.early-quotes .story-card {
+  display: flex;
+  flex-direction: column;
   margin: 0;
 }
 
 .early-quotes figcaption {
+  margin-block-start: auto;
+  padding-block-start: 22px;
+}
+
+/* Two overlapping marks: the credit belongs to both people together, never to one of them. */
+.quote-mark {
+  display: flex;
+  flex: none;
+}
+
+.quote-mark span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--bg-elevated);
+  border-radius: 50%;
+  background: var(--button-bg);
+  color: var(--on-warm);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.quote-mark span + span {
+  margin-inline-start: -10px;
+}
+
+.quote-controls {
+  display: none;
+}
+
+.js-quotes .quote-list {
+  touch-action: pan-y pinch-zoom;
+}
+
+.js-quotes .quote-list .story-card {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  translate: 16px 0;
+  transition: opacity 0.18s ease-out, translate 0.18s ease-out, visibility 0s 0.18s;
+}
+
+.js-quotes .quote-list .story-card.is-before {
+  translate: -16px 0;
+}
+
+.js-quotes .quote-list .story-card.is-current {
+  visibility: visible;
+  opacity: 1;
+  translate: none;
+  transition: opacity 0.4s var(--ease-out) 0.12s, translate 0.4s var(--ease-out) 0.12s, visibility 0s;
+}
+
+.js-quotes .quote-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
   margin-block-start: 18px;
-  color: var(--text-muted);
+}
+
+.quote-arrow,
+.quote-dot {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.quote-arrow {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--bg-elevated);
+}
+
+.quote-arrow:hover {
+  background: var(--accent-soft);
+}
+
+.quote-arrow:focus-visible {
+  border-radius: 50%;
+}
+
+.quote-dots {
+  display: flex;
+}
+
+.quote-dot {
+  width: 28px;
+  height: 28px;
+}
+
+.quote-dot::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--text-muted);
+  border-radius: 999px;
+}
+
+.quote-dot[aria-current="true"]::before {
+  width: 20px;
+  border-color: var(--brand-brown);
+  background: var(--brand-brown);
 }
 
 /* Before and after */
@@ -2536,7 +2638,9 @@ html[dir="rtl"] .v-speaker {
   .demo-hud,
   .js-reveal .reveal,
   .js-reveal .reveal .grid > *,
-  .js-reveal .reveal .feature-pair > * {
+  .js-reveal .reveal .feature-pair > *,
+  .js-quotes .quote-list .story-card,
+  .js-quotes .quote-list .story-card.is-current {
     transition: none;
     animation: none;
   }
