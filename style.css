@@ -1644,7 +1644,7 @@ html[dir="rtl"] .v-speaker {
   padding-block-start: 22px;
 }
 
-/* Two overlapping marks: the credit belongs to both people together, never to one of them. */
+/* One round mark with the initial of the person the card is credited to. */
 .quote-mark {
   display: flex;
   flex: none;
@@ -1662,10 +1662,6 @@ html[dir="rtl"] .v-speaker {
   font-size: 15px;
   font-weight: 700;
   line-height: 1;
-}
-
-.quote-mark span + span {
-  margin-inline-start: -10px;
 }
 
 .quote-controls {
