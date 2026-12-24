@@ -1619,6 +1619,38 @@ html[dir="rtl"] .v-speaker {
   border-radius: 10px;
 }
 
+/* Early users' quotes (English page only): a quiet block that sits close under the story card. */
+
+.early-quotes {
+  margin-block-start: calc(28px - var(--space-section));
+  padding-block-end: var(--space-section);
+}
+
+.early-quotes figure {
+  margin-block: 0;
+}
+
+.quote-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 18px 32px;
+}
+
+.quote-list blockquote {
+  margin: 0;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid var(--warm);
+}
+
+.quote-list p {
+  margin: 0;
+}
+
+.early-quotes figcaption {
+  margin-block-start: 18px;
+  color: var(--text-muted);
+}
+
 /* Before and after */
 
 .ba-grid {

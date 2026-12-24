@@ -52,7 +52,7 @@
       {"@type": "Offer", "price": "10.00", "priceCurrency": "USD", "priceValidUntil": "2027-01-31", "url": "https://langhud.app/uk/#pricing"},
       {"@type": "Offer", "price": "14.99", "priceCurrency": "USD", "validFrom": "2027-02-01", "url": "https://langhud.app/uk/#pricing"}
     ],
-    "softwareVersion": "0.2.13"
+    "softwareVersion": "0.2.14"
   }
   </script>
   <script type="application/ld+json">
@@ -119,7 +119,7 @@
             <a class="button button-primary button-buy" id="buy-hero" data-buy href="https://buy.polar.sh/polar_cl_NYMgdDzqyoY5HOzjG1NMYR5UtOABEoy1f4r3j02YFUn" rel="noopener noreferrer">Купити LangHUD <span class="buy-sep" aria-hidden="true">&middot;</span> <span class="buy-price">$10</span></a>
             <a class="button button-secondary" href="https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg">Завантажити безкоштовну пробну версію на 14 днів</a>
           </div>
-          <p class="hero-meta">Версія <!-- version:start -->0.2.13<!-- version:end --> &middot; macOS 13 або новіша &middot; Apple silicon або Intel</p>
+          <p class="hero-meta">Версія <!-- version:start -->0.2.14<!-- version:end --> &middot; macOS 13 або новіша &middot; Apple silicon або Intel</p>
         </div>
 
         <div class="hero-demo" id="live-demo">
@@ -367,11 +367,12 @@
         <div class="release-list" lang="en" dir="ltr">
         <!-- changelog-latest:start -->
     <section class="release">
-      <h3>Version 0.2.13</h3>
-      <p class="release-date"><time datetime="2026-12-22">2026-12-22</time></p>
+      <h3>Version 0.2.14</h3>
+      <p class="release-date"><time datetime="2026-12-24">2026-12-24</time></p>
       <h4>Fixed</h4>
       <ul>
-        <li>In Chrome, the shortcut and the double tap fix the whole line you are typing on even when nothing is selected.</li>
+        <li>In TextEdit and other Mac apps with spelling correction on, fixing a line with nothing selected now works when macOS changes the last word at the same moment.</li>
+        <li>In VS Code, fixing a line with nothing selected no longer adds the fixed text next to the original.</li>
       </ul>
     </section>
         <!-- changelog-latest:end -->
