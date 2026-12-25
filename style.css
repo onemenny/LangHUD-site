@@ -1313,9 +1313,8 @@ html[dir="rtl"] .v-speaker {
   inset-inline-start: 14px;
 }
 
-/* The menu's "Get LangHUD" button: the icon, the label and (on the home page) the price, white on
-   near-black #1c1c1e: the owner's one exception to "no black", this button only (SiteColorPolicyTests).
-   On a phone only "Get" and the price. */
+/* The menu's main button, "Try free for 14 days" (the download): the icon and the label, in the same
+   amber as the hero's main button (owner 2026-12-25: no black anywhere). On a phone the short label. */
 .header-cta {
   display: inline-flex;
   align-items: center;
@@ -1324,18 +1323,18 @@ html[dir="rtl"] .v-speaker {
   padding-block: 6px;
   padding-inline: 8px 18px;
   border-radius: 999px;
-  background: #1c1c1e;
-  color: #ffffff;
+  background: var(--button-bg);
+  color: var(--button-text);
   font-weight: 700;
   white-space: nowrap;
-  box-shadow: 0 6px 16px rgba(var(--shade), 0.25);
+  box-shadow: 0 6px 16px var(--button-glow);
   transition: transform 0.2s var(--ease-out), box-shadow 0.2s ease;
 }
 
 .header-cta:hover {
   text-decoration: none;
   transform: translateY(-1px);
-  box-shadow: 0 10px 22px rgba(var(--shade), 0.3);
+  box-shadow: 0 10px 22px var(--button-glow);
 }
 
 .header-cta img {
@@ -1619,13 +1618,14 @@ html[dir="rtl"] .v-speaker {
   border-radius: 10px;
 }
 
-/* Early users' quotes (English page only), close under the story card. Each quote is a .story-card, the
-   same card as the maker's. Without site.js they are a plain list; with it (js-quotes on the page) they
-   share one grid cell, so every card is as tall as the tallest and nothing below moves. */
+/* Reviews: the early users' quotes, under the maker's story with their own heading, on every language's
+   home page. Each quote is a .story-card, the same card as the maker's. Without site.js they are a plain
+   list and the controls are not shown; with it (js-quotes on the page) they share one grid cell, so every
+   card is as tall as the tallest and nothing below moves. The quotes are English (lang="en" dir="ltr"),
+   so on a right-to-left page their text and credit row still read left to right inside the card. */
 
-.early-quotes {
-  margin-block-start: calc(28px - var(--space-section));
-  padding-block-end: var(--space-section);
+.early-quotes.section {
+  padding-block-start: 0;
 }
 
 .quote-list {
@@ -1637,6 +1637,11 @@ html[dir="rtl"] .v-speaker {
   display: flex;
   flex-direction: column;
   margin: 0;
+}
+
+/* The same gap under the heading as under the maker's heading (the story card's own top margin). */
+.early-quotes .quote-stage {
+  margin-block-start: 28px;
 }
 
 .early-quotes figcaption {
@@ -1693,10 +1698,51 @@ html[dir="rtl"] .v-speaker {
 
 .js-quotes .quote-controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 10px 18px;
   margin-block-start: 18px;
+}
+
+.quote-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Pause/Play: a visible button, its word is its name; the icon shows what a press does. */
+.quote-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-block: 0;
+  padding-inline: 14px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  color: var(--text);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.quote-toggle:hover {
+  background: var(--accent-soft);
+}
+
+.quote-toggle:focus-visible {
+  border-radius: 999px;
+}
+
+.quote-toggle-play,
+.quote-toggle.is-paused .quote-toggle-pause {
+  display: none;
+}
+
+.quote-toggle.is-paused .quote-toggle-play {
+  display: inline;
 }
 
 .quote-arrow,
@@ -1747,6 +1793,23 @@ html[dir="rtl"] .v-speaker {
   width: 20px;
   border-color: var(--brand-brown);
   background: var(--brand-brown);
+}
+
+/* Right to left: the next card comes in from the left, and the arrows point the page's way. */
+.js-quotes[dir="rtl"] .quote-list .story-card {
+  translate: -16px 0;
+}
+
+.js-quotes[dir="rtl"] .quote-list .story-card.is-before {
+  translate: 16px 0;
+}
+
+.js-quotes[dir="rtl"] .quote-list .story-card.is-current {
+  translate: none;
+}
+
+html[dir="rtl"] .quote-arrow svg {
+  scale: -1 1;
 }
 
 /* Before and after */
@@ -2393,6 +2456,453 @@ html[dir="rtl"] .v-speaker {
 }
 
 /* Small screens */
+
+/* The menu's second button, Buy: a quiet outline beside the main "Try free" button. */
+.header-buy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.header-buy:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+/* The line under a main download button: the macOS minimum and the price in force. */
+.price-note {
+  margin: 12px 0 0;
+  color: var(--hero-muted);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.pricing-card .price-note {
+  margin-block-start: 14px;
+}
+
+/* Install steps. Without site.js they sit on the page under the download (#install); with it they
+   are out of the layout and open as a panel (a modal dialog) right after a download click. */
+.js-install .install-section {
+  display: none;
+}
+
+.install-card {
+  padding: 40px 36px;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow);
+}
+
+.install-card .section-head {
+  margin-block-end: 28px;
+}
+
+.install-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.install-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 16px 0 0;
+  color: var(--text);
+  font-size: var(--step-0);
+  line-height: 1.45;
+}
+
+.install-small {
+  margin: 8px 0 0;
+  padding-inline-start: 42px;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  line-height: 1.4;
+}
+
+.art-open {
+  justify-content: center;
+  position: relative;
+}
+
+.art-pointer {
+  position: absolute;
+  inset-block-start: 34px;
+  inset-inline-start: calc(50% + 8px);
+}
+
+/* The drag arrow keeps its size in a narrow column. */
+.art-arrow {
+  flex: none;
+  width: 26px;
+}
+
+.install-note {
+  margin: 26px 0 0;
+  color: var(--text-muted);
+  text-align: center;
+  font-weight: 600;
+}
+
+.install-number {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--button-bg);
+  color: var(--button-text);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* The small pictures: a disk image, the disk image's window (the app, an arrow in the reading
+   direction, the Applications folder) and LangHUD's Accessibility window, with the app's own words. */
+.install-art {
+  display: grid;
+  place-items: center;
+  height: 176px;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--warm-soft);
+}
+
+.install-art svg {
+  fill: none;
+  stroke: var(--brand-brown);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.install-art .art-fill {
+  fill: #ffd84d;
+  stroke: var(--brand-brown);
+}
+
+.art-file,
+.art-item {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.art-label {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.art-window {
+  width: min(260px, 100%);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.art-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-block-end: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.art-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.art-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f5c46a;
+}
+
+.art-dots i:first-child {
+  background: #e6a23c;
+}
+
+.art-drag {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 4px;
+  padding: 16px 6px;
+}
+
+.art-drag img {
+  border-radius: 9px;
+}
+
+html[dir="rtl"] .art-arrow {
+  transform: scaleX(-1);
+}
+
+.art-body {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 14px 14px 16px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.art-body img {
+  border-radius: 8px;
+}
+
+.art-button {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 7px;
+  background: var(--button-bg);
+  color: var(--button-text);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.install-dialog {
+  width: min(980px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 28px;
+  background: transparent;
+}
+
+.install-dialog::backdrop {
+  background: rgba(var(--shade), 0.45);
+}
+
+.install-dialog .install-card {
+  margin: 0;
+  box-shadow: var(--shadow-lg);
+}
+
+.install-close {
+  display: flex;
+  margin-block-start: 28px;
+  margin-inline: auto;
+}
+
+/* The buyers' page (thanks.html). */
+.thanks-hero {
+  padding-block: 0 8px;
+  text-align: center;
+}
+
+.thanks-hero .lead {
+  margin: 14px auto 0;
+  max-width: 600px;
+  color: var(--text-muted);
+  font-size: var(--step-1);
+}
+
+.thanks-download {
+  margin: 30px 0 0;
+}
+
+.button-big {
+  min-height: 60px;
+  padding-inline: 40px;
+  font-size: 20px;
+}
+
+.thanks-installed {
+  margin: 18px 0 0;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.thanks-hero .price-note {
+  margin-block-start: 14px;
+}
+
+.thanks-section {
+  padding-block: 40px 0;
+}
+
+.thanks-section .install-steps {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block-start: 22px;
+}
+
+/* The legal pages space list items 4 px apart (.page li + li); grid steps line up by the grid gap. */
+.page .install-step {
+  margin-block-start: 0;
+  color: var(--text);
+}
+
+.thanks-key {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  align-items: center;
+  gap: 28px;
+  margin-block-start: 18px;
+}
+
+.thanks-key-steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-inline-start: 22px;
+}
+
+.key-art {
+  height: auto;
+}
+
+.art-settings {
+  width: min(300px, 100%);
+}
+
+.art-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px 0;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.art-tabs span {
+  padding: 4px 10px;
+  border-radius: 7px;
+  color: var(--text-muted);
+}
+
+.art-tabs .is-on {
+  background: var(--warm-soft);
+  color: var(--text);
+}
+
+.art-form {
+  justify-items: stretch;
+  text-align: start;
+}
+
+.art-field-label {
+  font-weight: 650;
+}
+
+.art-field-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.art-field {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 5px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: start;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 980px) {
+  .install-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+
+  .thanks-key {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .install-card {
+    padding: 22px 16px;
+  }
+
+  .install-card .section-head {
+    margin-block-end: 14px;
+  }
+
+  /* Four steps fit a phone's panel: each step is a small picture beside its text. */
+  .install-steps,
+  .thanks-section .install-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .install-step {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: center;
+  }
+
+  .install-step .install-art {
+    grid-row: span 2;
+    height: 96px;
+    padding: 6px;
+  }
+
+  .install-art > * {
+    zoom: 0.5;
+  }
+
+  .install-text {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  .install-small {
+    padding-inline-start: 0;
+  }
+
+  .install-note {
+    margin-block-start: 14px;
+  }
+
+  .install-close {
+    margin-block-start: 14px;
+  }
+
+  /* No room for two buttons beside the brand and the language menu on a phone: the menu keeps the
+     main one, and the hero's Buy is right under it. */
+  .header-buy {
+    display: none;
+  }
+
+  .button-big {
+    width: 100%;
+  }
+}
 
 @media (max-width: 1080px) {
   .site-nav {

@@ -26,7 +26,7 @@
   <meta name="twitter:image:alt" content="The LangHUD reminder showing English above a text field">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="style.css?v=d039d897">
+  <link rel="stylesheet" href="style.css?v=b69ba857">
   <script src="consent.js?v=e14f7f33" data-ga-id="G-G4T422RRR8" defer></script>
   <script type="application/ld+json">
 {
@@ -40,7 +40,7 @@
     ]
   }
   </script>
-  <script src="site.js?v=178858cc"></script>
+  <script src="site.js?v=4d190868"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
           <a href="el/" hreflang="el" lang="el" dir="ltr">Ελληνικά</a>
           </nav>
         </details>
-        <a class="header-cta" href="./#pricing"><img src="icon.png" alt="" width="24" height="24"><span class="cta-long">Get LangHUD</span><span class="cta-short">Get</span></a>
+        <a class="header-cta" id="download-header" data-download href="https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg"><img src="icon.png" alt="" width="24" height="24"><span class="cta-long">Try free for 14 days</span><span class="cta-short">Try free</span></a><a class="header-buy" href="./#pricing">Buy</a>
       </div>
     </div>
   </header>
@@ -113,8 +113,69 @@
           <h2>What it costs</h2>
           <p class="section-lead">The language card is free. The fixes: 14 days free, then a one-time license.</p>
           <div class="button-row">
-            <a class="button button-primary" href="https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg">Download LangHUD.dmg</a>
+            <a class="button button-primary" data-download href="https://github.com/onemenny/LangHUD-site/releases/latest/download/LangHUD.dmg">Download LangHUD.dmg</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section install-section" id="install" data-install-panel data-close="Close">
+      <div class="container">
+        <div class="install-card" role="group" aria-labelledby="install-title">
+          <header class="section-head">
+            <h2 id="install-title">Now install LangHUD</h2>
+          </header>
+        <ol class="install-steps">
+          <li class="install-step">
+            <div class="install-art" aria-hidden="true">
+              <div class="art-file">
+                <svg viewBox="0 0 64 64" width="56" height="56"><rect class="art-line" x="10" y="14" width="44" height="36" rx="7"/><ellipse class="art-fill" cx="32" cy="32" rx="11" ry="11"/><circle class="art-line" cx="32" cy="32" r="3"/><path class="art-line" d="M18 44h6"/></svg>
+                <span class="art-label">LangHUD.dmg</span>
+              </div>
+            </div>
+            <p class="install-text"><span class="install-number" aria-hidden="true">1</span><span>Open the LangHUD.dmg file you just downloaded.</span></p>
+          </li>
+          <li class="install-step">
+            <div class="install-art" aria-hidden="true">
+              <div class="art-window">
+                <div class="art-bar"><span class="art-dots"><i></i><i></i><i></i></span><span>LangHUD</span></div>
+                <div class="art-drag">
+                  <span class="art-item"><img src="icon.png" alt="" width="40" height="40"><span class="art-label">LangHUD</span></span>
+                  <svg class="art-arrow" viewBox="0 0 48 24" width="48" height="24"><path d="M4 12h36M32 5l8 7-8 7"/></svg>
+                  <span class="art-item"><svg viewBox="0 0 48 40" width="44" height="38"><path class="art-fill" d="M4 8a3 3 0 0 1 3-3h11l4 4h19a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path class="art-line" d="M17 28l7-13 7 13M19.5 23.5h9"/></svg><span class="art-label">Applications</span></span>
+                </div>
+              </div>
+            </div>
+            <p class="install-text"><span class="install-number" aria-hidden="true">2</span><span>Drag LangHUD into the Applications folder.</span></p>
+          </li>
+          <li class="install-step">
+            <div class="install-art" aria-hidden="true">
+              <div class="art-window">
+                <div class="art-bar"><span class="art-dots"><i></i><i></i><i></i></span><span>Applications</span></div>
+                <div class="art-drag art-open">
+                  <span class="art-item"><img src="icon.png" alt="" width="40" height="40"><span class="art-label">LangHUD</span></span>
+                  <svg class="art-pointer" viewBox="0 0 24 24" width="22" height="22"><path class="art-fill" d="M5 3l14 8-6 1.6L10 19z"/></svg>
+                </div>
+              </div>
+            </div>
+            <p class="install-text"><span class="install-number" aria-hidden="true">3</span><span>Open LangHUD from Applications.</span></p>
+            <p class="install-small">If macOS asks about an app downloaded from the internet, click Open.</p>
+          </li>
+          <li class="install-step">
+            <div class="install-art" aria-hidden="true">
+              <div class="art-window art-dialog">
+                <div class="art-bar"><span class="art-dots"><i></i><i></i><i></i></span></div>
+                <div class="art-body">
+                  <img src="icon.png" alt="" width="32" height="32">
+                  <b>LangHUD needs Accessibility access</b>
+                  <span class="art-button">Open System Settings</span>
+                </div>
+              </div>
+            </div>
+            <p class="install-text"><span class="install-number" aria-hidden="true">4</span><span>Turn on Accessibility when LangHUD asks: click Open System Settings, then turn on LangHUD.</span></p>
+          </li>
+        </ol>
+          <p class="install-note">The 14-day trial starts when you first open LangHUD. No account, no card.</p>
         </div>
       </div>
     </section>

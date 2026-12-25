@@ -7,6 +7,16 @@
   var root = document.documentElement;
   var storageKey = "langhud-lang";
 
+  // The buyers' page (thanks.html, its script tag marked data-private-page). A safety net: should a
+  // link to it ever carry an order id or a login token in its address, the address keeps only its
+  // path before anything else runs, so the token is not in the history, a bookmark, a shared link or
+  // the language redirect below. The
+  // page itself loads nothing from another site and sends no referrer. Nothing here reads or logs it.
+  var ownScript = document.currentScript;
+  if (ownScript && ownScript.hasAttribute("data-private-page") && (location.search || location.hash) && window.history && history.replaceState) {
+    history.replaceState(null, "", location.pathname);
+  }
+
   function listedLanguages() {
     var meta = document.querySelector('meta[name="langhud-languages"]');
     var value = meta ? meta.getAttribute("content") || "" : "";
@@ -159,24 +169,67 @@
     });
   }
 
+  // Install steps: the page carries them as a section under the download (#install), which is all a
+  // visitor without this script sees. With it, the section is out of the layout and opens as a panel
+  // right after a click on any download link; the click itself still downloads the file. The panel's
+  // Close word comes from the section's data-close.
+  function bindInstall() {
+    var section = document.querySelector("[data-install-panel]");
+    if (!section) return;
+    var card = section.querySelector(".install-card");
+    var dialog = document.createElement("dialog");
+    if (typeof dialog.showModal !== "function") {
+      root.classList.remove("js-install");
+      return;
+    }
+    dialog.className = "install-dialog";
+    dialog.setAttribute("aria-labelledby", "install-title");
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "button button-secondary install-close";
+    close.textContent = section.getAttribute("data-close");
+    close.addEventListener("click", function () { dialog.close(); });
+    dialog.appendChild(card);
+    card.appendChild(close);
+    // A click on the dimmed backdrop (outside the card) closes the panel too.
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+    document.body.appendChild(dialog);
+    function open() {
+      if (!dialog.open) dialog.showModal();
+    }
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest ? event.target.closest("a[data-download]") : null;
+      if (link && !event.defaultPrevented) open();
+    });
+    if (location.hash === "#install") open();
+  }
+
   // Early users' quotes (English home page): the list of cards becomes a carousel, one card at a time.
   // It moves by itself, except while the pointer is over it, focus is inside it or the tab is hidden,
   // never with reduced motion, and not again once the visitor has moved it.
   function bindQuotes() {
     var section = document.querySelector(".early-quotes");
     if (!section) return;
-    var stage = section.querySelector(".container");
+    var stage = section.querySelector(".quote-stage");
     var list = section.querySelector(".quote-list");
     var cards = Array.prototype.slice.call(list.children);
     var dots = Array.prototype.slice.call(section.querySelectorAll(".quote-dot"));
+    var toggle = section.querySelector("[data-quote-toggle]");
+    var toggleLabel = toggle.querySelector("span");
     var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var interval = 7000;
+    var rtl = window.getComputedStyle(section).direction === "rtl";
+    var interval = 6000;
     var swipeDistance = 40;
     var current = 0;
     var timer = null;
+    // Moves by itself only while playing. With reduced motion it starts stopped, and only the visitor's
+    // own press of Play starts it (the cards then switch at once: the stylesheet drops the transition).
+    var playing = !motion.matches;
     var hovered = false;
     var focused = false;
-    var driven = false;
+    var touched = false;
     var touch = null;
 
     function show(index) {
@@ -196,18 +249,25 @@
     function schedule() {
       clearTimeout(timer);
       timer = null;
-      if (!motion.matches && !driven && !hovered && !focused && !document.hidden) {
+      if (playing && !hovered && !focused && !touched && !document.hidden) {
         timer = setTimeout(function () {
           show(current + 1);
           schedule();
         }, interval);
       }
-      list.setAttribute("aria-live", timer === null ? "polite" : "off");
+      list.setAttribute("aria-live", playing ? "off" : "polite");
     }
 
-    function drive(index) {
-      driven = true;
+    function setPlaying(value) {
+      playing = value;
+      toggle.classList.toggle("is-paused", !playing);
+      toggleLabel.textContent = section.getAttribute(playing ? "data-pause" : "data-play");
       schedule();
+    }
+
+    // Arrows, dots, keys and swipes stop the movement: the visitor is reading now. Play starts it again.
+    function drive(index) {
+      setPlaying(false);
       show(index);
     }
 
@@ -218,16 +278,23 @@
       card.setAttribute("aria-label", card.getAttribute("data-label"));
     });
 
+    toggle.addEventListener("click", function () {
+      // An explicit Play wins over the pointer and focus that pressed it.
+      hovered = false;
+      focused = false;
+      setPlaying(!playing);
+    });
     section.querySelector("[data-quote-previous]").addEventListener("click", function () { drive(current - 1); });
     section.querySelector("[data-quote-next]").addEventListener("click", function () { drive(current + 1); });
     dots.forEach(function (dot, i) {
       dot.addEventListener("click", function () { drive(i); });
     });
+    // On a right-to-left page the next card is to the left: Left goes forward, Right goes back.
     stage.addEventListener("keydown", function (event) {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
-      drive(current + (event.key === "ArrowRight" ? 1 : -1));
+      drive(current + ((event.key === "ArrowRight") !== rtl ? 1 : -1));
     });
 
     stage.addEventListener("pointerenter", function (event) {
@@ -239,19 +306,35 @@
       hovered = false;
       schedule();
     });
-    stage.addEventListener("focusin", function () {
+    // Focus coming in from outside holds the movement; moving between the controls does not undo a Play.
+    stage.addEventListener("focusin", function (event) {
+      if (stage.contains(event.relatedTarget)) return;
       focused = true;
       schedule();
     });
     stage.addEventListener("focusout", function (event) {
-      focused = stage.contains(event.relatedTarget);
+      if (stage.contains(event.relatedTarget)) return;
+      focused = false;
       schedule();
     });
     document.addEventListener("visibilitychange", schedule);
-    motion.addEventListener("change", schedule);
+    motion.addEventListener("change", function () {
+      if (motion.matches) setPlaying(false);
+    });
 
-    // Swipe: the stylesheet leaves vertical scrolling and pinching to the browser, which then cancels
-    // the pointer, so only a sideways move ends here.
+    // Touch holds the movement while a finger is down. Swipe: the stylesheet leaves vertical scrolling
+    // and pinching to the browser, which then cancels the pointer, so only a sideways move ends here.
+    stage.addEventListener("pointerdown", function (event) {
+      if (event.pointerType === "mouse") return;
+      touched = true;
+      schedule();
+    });
+    function release() {
+      touched = false;
+      schedule();
+    }
+    stage.addEventListener("pointerup", release);
+    stage.addEventListener("pointercancel", release);
     list.addEventListener("pointerdown", function (event) {
       if (event.pointerType === "mouse" || !event.isPrimary) return;
       touch = { id: event.pointerId, x: event.clientX, y: event.clientY };
@@ -262,28 +345,33 @@
       var x = event.clientX - touch.x;
       var y = event.clientY - touch.y;
       touch = null;
-      if (Math.abs(x) >= swipeDistance && Math.abs(x) > Math.abs(y)) drive(current + (x < 0 ? 1 : -1));
+      if (Math.abs(x) >= swipeDistance && Math.abs(x) > Math.abs(y)) drive(current + ((x < 0) !== rtl ? 1 : -1));
     });
 
-    schedule();
+    setPlaying(playing);
   }
+
 
   // Runs from the end of <head>, before the body is parsed, so a redirect happens before the first
   // paint. The rest waits for the body.
   if (chooseLanguage()) return;
-  // Set before the body is parsed, so the quotes never show as a tall list first and then collapse.
+  // Set before the body is parsed, so the quotes never show as a tall list first and then collapse,
+  // and the install steps never show in the page before they move into their panel.
   root.classList.add("js-quotes");
+  root.classList.add("js-install");
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       bindLanguageMenu();
       enhance();
       playVideosInView();
       bindQuotes();
+      bindInstall();
     });
   } else {
     bindLanguageMenu();
     enhance();
     playVideosInView();
     bindQuotes();
+    bindInstall();
   }
 })();
