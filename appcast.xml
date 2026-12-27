@@ -5,6 +5,22 @@
     <description>LangHUD updates</description>
     <language>en</language>
     <item>
+      <title>LangHUD 0.2.15</title>
+      <pubDate>Sun, 27 Dec 2026 09:54:57 +0000</pubDate>
+      <sparkle:version>992</sparkle:version>
+      <sparkle:shortVersionString>0.2.15</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <description sparkle:format="markdown"><![CDATA[
+### Fixed
+
+- Auto-correct now also fixes a first word that is a name the Hebrew dictionary does not know (a car brand, for example) when the words after it are fixed.
+- In VS Code, pressing the shortcut while the suggestion list is open no longer adds the fixed word next to the original.
+- The first word of a sentence typed on the wrong keyboard is now fixed with the rest, also when macOS spell correction changed it first.
+- Tapping Shift twice right after typing now also works reliably with auto-correct off, and typing capitals no longer sets it off by mistake.
+]]></description>
+      <enclosure url="https://github.com/onemenny/LangHUD-site/releases/download/v0.2.15/LangHUD.dmg" length="6174490" type="application/octet-stream" sparkle:edSignature="O7lQecgQF5k7Hv5wFGuKjMhHyIo4EJ2tIL7nQZ64uUzyCrlzwWfxGU8voywK0vdOXvO5khXKqntODms/MQEOAA=="/>
+    </item>
+    <item>
       <title>LangHUD 0.2.14</title>
       <pubDate>Thu, 24 Dec 2026 15:47:28 +0000</pubDate>
       <sparkle:version>894</sparkle:version>

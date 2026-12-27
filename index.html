@@ -52,7 +52,7 @@
       {"@type": "Offer", "price": "10.00", "priceCurrency": "USD", "priceValidUntil": "2027-01-31", "url": "https://langhud.app/#pricing"},
       {"@type": "Offer", "price": "14.99", "priceCurrency": "USD", "validFrom": "2027-02-01", "url": "https://langhud.app/#pricing"}
     ],
-    "softwareVersion": "0.2.14"
+    "softwareVersion": "0.2.15"
   }
   </script>
   <script type="application/ld+json">
@@ -120,7 +120,7 @@
             <a class="button button-secondary button-buy" id="buy-hero" data-buy href="https://buy.polar.sh/polar_cl_NYMgdDzqyoY5HOzjG1NMYR5UtOABEoy1f4r3j02YFUn" rel="noopener noreferrer">Buy LangHUD <span class="buy-sep" aria-hidden="true">&middot;</span> <span class="buy-price">$10</span></a>
           </div>
           <p class="price-note">macOS 13 or later &middot; Launch price $10 · $14.99 starting February 1</p>
-          <p class="hero-meta">Version <!-- version:start -->0.2.14<!-- version:end --> &middot; Apple silicon or Intel</p>
+          <p class="hero-meta">Version <!-- version:start -->0.2.15<!-- version:end --> &middot; Apple silicon or Intel</p>
         </div>
 
         <div class="hero-demo" id="live-demo">
@@ -421,12 +421,14 @@
         <div class="release-list" lang="en" dir="ltr">
         <!-- changelog-latest:start -->
     <section class="release">
-      <h3>Version 0.2.14</h3>
-      <p class="release-date"><time datetime="2026-12-24">2026-12-24</time></p>
+      <h3>Version 0.2.15</h3>
+      <p class="release-date"><time datetime="2026-12-27">2026-12-27</time></p>
       <h4>Fixed</h4>
       <ul>
-        <li>In TextEdit and other Mac apps with spelling correction on, fixing a line with nothing selected now works when macOS changes the last word at the same moment.</li>
-        <li>In VS Code, fixing a line with nothing selected no longer adds the fixed text next to the original.</li>
+        <li>Auto-correct now also fixes a first word that is a name the Hebrew dictionary does not know (a car brand, for example) when the words after it are fixed.</li>
+        <li>In VS Code, pressing the shortcut while the suggestion list is open no longer adds the fixed word next to the original.</li>
+        <li>The first word of a sentence typed on the wrong keyboard is now fixed with the rest, also when macOS spell correction changed it first.</li>
+        <li>Tapping Shift twice right after typing now also works reliably with auto-correct off, and typing capitals no longer sets it off by mistake.</li>
       </ul>
     </section>
         <!-- changelog-latest:end -->
