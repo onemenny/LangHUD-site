@@ -207,8 +207,9 @@
   }
 
   // Early users' quotes (English home page): the list of cards becomes a carousel, one card at a time.
-  // It moves by itself, except while the pointer is over it, focus is inside it or the tab is hidden,
-  // never with reduced motion, and not again once the visitor has moved it.
+  // It moves by itself every few seconds and loops, except while the pointer is over it, keyboard focus is
+  // inside it, a finger is on it or the tab is hidden, and never with reduced motion. Moving it by hand
+  // (arrow, dot, key, swipe) does not stop it: it carries on from the card the visitor chose.
   function bindQuotes() {
     var section = document.querySelector(".early-quotes");
     if (!section) return;
@@ -216,17 +217,14 @@
     var list = section.querySelector(".quote-list");
     var cards = Array.prototype.slice.call(list.children);
     var dots = Array.prototype.slice.call(section.querySelectorAll(".quote-dot"));
-    var toggle = section.querySelector("[data-quote-toggle]");
-    var toggleLabel = toggle.querySelector("span");
     var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     var rtl = window.getComputedStyle(section).direction === "rtl";
-    var interval = 6000;
+    var interval = 3000;
     var swipeDistance = 40;
     var current = 0;
     var timer = null;
-    // Moves by itself only while playing. With reduced motion it starts stopped, and only the visitor's
-    // own press of Play starts it (the cards then switch at once: the stylesheet drops the transition).
-    var playing = !motion.matches;
+    // With reduced motion it never moves by itself: only the visitor moves it, and the cards switch at
+    // once (the stylesheet drops the transition).
     var hovered = false;
     var focused = false;
     var touched = false;
@@ -249,26 +247,19 @@
     function schedule() {
       clearTimeout(timer);
       timer = null;
-      if (playing && !hovered && !focused && !touched && !document.hidden) {
+      if (!motion.matches && !hovered && !focused && !touched && !document.hidden) {
         timer = setTimeout(function () {
           show(current + 1);
           schedule();
         }, interval);
       }
-      list.setAttribute("aria-live", playing ? "off" : "polite");
+      list.setAttribute("aria-live", timer ? "off" : "polite");
     }
 
-    function setPlaying(value) {
-      playing = value;
-      toggle.classList.toggle("is-paused", !playing);
-      toggleLabel.textContent = section.getAttribute(playing ? "data-pause" : "data-play");
-      schedule();
-    }
-
-    // Arrows, dots, keys and swipes stop the movement: the visitor is reading now. Play starts it again.
+    // Arrows, dots, keys and swipes show the chosen card and restart the wait, so it carries on from there.
     function drive(index) {
-      setPlaying(false);
       show(index);
+      schedule();
     }
 
     section.setAttribute("aria-roledescription", section.getAttribute("data-carousel"));
@@ -278,12 +269,6 @@
       card.setAttribute("aria-label", card.getAttribute("data-label"));
     });
 
-    toggle.addEventListener("click", function () {
-      // An explicit Play wins over the pointer and focus that pressed it.
-      hovered = false;
-      focused = false;
-      setPlaying(!playing);
-    });
     section.querySelector("[data-quote-previous]").addEventListener("click", function () { drive(current - 1); });
     section.querySelector("[data-quote-next]").addEventListener("click", function () { drive(current + 1); });
     dots.forEach(function (dot, i) {
@@ -306,10 +291,11 @@
       hovered = false;
       schedule();
     });
-    // Focus coming in from outside holds the movement; moving between the controls does not undo a Play.
+    // Keyboard focus coming in from outside holds the movement. A button pressed with the mouse or a
+    // finger keeps focus, but that is no keyboard reader: it does not hold, so the carousel carries on
+    // once the pointer has left.
     stage.addEventListener("focusin", function (event) {
-      if (stage.contains(event.relatedTarget)) return;
-      focused = true;
+      focused = event.target.matches(":focus-visible");
       schedule();
     });
     stage.addEventListener("focusout", function (event) {
@@ -318,9 +304,7 @@
       schedule();
     });
     document.addEventListener("visibilitychange", schedule);
-    motion.addEventListener("change", function () {
-      if (motion.matches) setPlaying(false);
-    });
+    motion.addEventListener("change", schedule);
 
     // Touch holds the movement while a finger is down. Swipe: the stylesheet leaves vertical scrolling
     // and pinching to the browser, which then cancels the pointer, so only a sideways move ends here.
@@ -348,7 +332,7 @@
       if (Math.abs(x) >= swipeDistance && Math.abs(x) > Math.abs(y)) drive(current + ((x < 0) !== rtl ? 1 : -1));
     });
 
-    setPlaying(playing);
+    schedule();
   }
 
 

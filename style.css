@@ -1343,6 +1343,22 @@ html[dir="rtl"] .v-speaker {
   border-radius: 7px;
 }
 
+/* A button that lifts on hover must keep the pointer on it. A pointer resting on its lower edge is outside
+   the lifted box, so it un-hovers, drops back and hovers again, and the cursor flickers between hand and
+   arrow. An invisible strip under the button, as tall as the lift, moves with it and closes that gap. */
+.header-cta,
+.button-primary {
+  position: relative;
+}
+
+.header-cta::after,
+.button-primary::after {
+  content: "";
+  position: absolute;
+  inset-block: 0 -2px;
+  inset-inline: 0;
+}
+
 /* Never squeeze the button below its own text: long labels (ru, uk, el) cut the price off. */
 .header-cta,
 .header-cta > * {
@@ -1709,40 +1725,6 @@ html[dir="rtl"] .v-speaker {
   display: flex;
   align-items: center;
   gap: 14px;
-}
-
-/* Pause/Play: a visible button, its word is its name; the icon shows what a press does. */
-.quote-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding-block: 0;
-  padding-inline: 14px 18px;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: var(--bg-elevated);
-  color: var(--text);
-  font: inherit;
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.quote-toggle:hover {
-  background: var(--accent-soft);
-}
-
-.quote-toggle:focus-visible {
-  border-radius: 999px;
-}
-
-.quote-toggle-play,
-.quote-toggle.is-paused .quote-toggle-pause {
-  display: none;
-}
-
-.quote-toggle.is-paused .quote-toggle-play {
-  display: inline;
 }
 
 .quote-arrow,
